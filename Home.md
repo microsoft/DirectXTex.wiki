@@ -4,3 +4,6 @@ See this [blog post](http://blogs.msdn.com/b/chuckw/archive/2011/10/28/directxte
 
 # CodePlex
 DirectXTex is hosted on [CodePlex](http://go.microsoft.com/fwlink/?LinkId=248926). See that website for documentation, issues tracking, and discussions.
+
+# Porting from D3DX
+See [this post](http://blogs.msdn.com/b/chuckw/archive/2013/08/21/living-without-d3dx.aspx) for a complete listing of D3DX equivalents.
