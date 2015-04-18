@@ -2,6 +2,8 @@ DirectXTex, a shared source library for reading and writing DDS files, and perfo
 
 See this [blog post](http://blogs.msdn.com/b/chuckw/archive/2011/10/28/directxtex.aspx) for an overview.
 
+[[DirectXTex]] library
+
 # CodePlex
 DirectXTex is hosted on [CodePlex](http://go.microsoft.com/fwlink/?LinkId=248926). See that website for documentation, issues tracking, and discussions.
 
