@@ -31,13 +31,13 @@ Gamefest 2010 - [Block Compression Smorgasbord](http://download.microsoft.com/do
 # MSDN
 [DDS Programmer's Guide](http://msdn.microsoft.com/en-us/library/bb943991.aspx)
 
-# Block compression
 [Compressed Texture Resources (Direct3D 9)](http://msdn.microsoft.com/en-us/library/bb204843.aspx)
 
 [Block Compression (Direct3D 10)](http://msdn.microsoft.com/en-us/library/bb694531.aspx)
 
 [Texture Block Compression in Direct3D 11](http://msdn.microsoft.com/en-us/library/windows/desktop/hh308955.aspx)
 
+# Block compression
 [Understanding BCn Texture Compression Formats](http://www.reedbeta.com/blog/2012/02/12/understanding-bcn-texture-compression-formats/)
 
 [BC1, BC2, and BC3 use the S3 Texture Compression (S3TC) algorithm](http://en.wikipedia.org/wiki/S3_Texture_Compression)
