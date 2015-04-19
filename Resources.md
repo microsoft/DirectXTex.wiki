@@ -55,7 +55,7 @@ BC5 algorithm from "Real-Time Normal Map DXT Compression" by JMP van Waveren & I
 # Intel ISPC compressors
 [BC6H](https://software.intel.com/en-us/articles/fast-ispc-texture-compressor-update)
 
-[BC7](http://software.intel.com/en-us/articles/fast-ispc-texture-compressor) [link]([url:http://gamma.cs.unc.edu/FasTC/)
+[BC7](http://software.intel.com/en-us/articles/fast-ispc-texture-compressor) [link](http://gamma.cs.unc.edu/FasTC/)
 
 # Gamma correct rendering
 [Gamma-correct rendering](http://molecularmusings.wordpress.com/2011/11/21/gamma-correct-rendering/)
