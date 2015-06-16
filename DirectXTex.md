@@ -8,6 +8,21 @@ The majority of the header files here are intended for internal implementation o
 # Namespace
 All the functions in the library are in the **DirectX** C++ namespace.
 
+# Functions
+## DDS I/O Functions
+* **GetMetadataFromDDSMemory** - Extracts the metadata from a DDS file in memory
+* **GetMetadataFromDDSFile** - Extracts the metadata from a DDS file on disk
+* **LoadFromDDSMemory** - Loads image data from a DDS file in memory
+* **LoadFromDDSFile** - Loads image data from a DDS file on disk
+* **SaveToDDSMemory** - Creates a DDS file in memory
+* **SaveToDDSFile** - Creates a DDS file on disk
+
+## TGA I/O Functions
+## WIC I/O Functions
+## Texture Functions
+## Direct3D 11 Helper Functions
+## Utility Functions
+
 # Adding to a VS solution
 In your application's solution, right-click on the Solution and use "Add \ Existing Project..." to add the appropriate .vcxproj file to your solution.
 
