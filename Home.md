@@ -10,6 +10,8 @@ See this [blog post](http://blogs.msdn.com/b/chuckw/archive/2011/10/28/directxte
 
 [[Texassemble]] utility
 
+Supporting code: **DDSTextureLoader**, **WICTextureLoader**, **ScreenGrab**
+
 [[Resources]]
 
 # CodePlex
