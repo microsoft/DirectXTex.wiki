@@ -1,0 +1,1 @@
+This DirectXTex sample is a simple Direct3D 11-based viewer for DDS files. For array textures or volume maps, the ``<`` and ``>`` keyboard keys will show different images contained in the DDS. The ``1`` through ``0`` keys can also be used to jump to a specific image index.
