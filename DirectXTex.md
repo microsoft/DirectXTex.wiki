@@ -1,6 +1,6 @@
 The DirectXTex library includes a full-featured DDS reader and writer including legacy format conversions, a TGA reader and writer, a WIC-based bitmap reader and writer (BMP, JPEG, PNG, TIFF, and HD Photo), and various texture processing functions. This is intended primarily for tool usage.
 
-_The library assumes that the client code will have already called CoInitialize, CoInitializeEx, or Windows::Foundation::Initialize as needed by the application before calling any DirectXTex routines_
+_The library assumes that the client code will have already called ``CoInitialize``, ``CoInitializeEx``, or ``Windows::Foundation::Initialize`` as needed by the application before calling any DirectXTex routines_
 
 # Headers
 The majority of the header files here are intended for internal implementation of the library only (BC.h, DDS.h, DirectXTexP.h, and scoped.h). Only **DirectXTex.h** (and **DirectXTex.inl**) is meant as a 'public' header for the library.
@@ -18,9 +18,45 @@ All the functions in the library are in the **DirectX** C++ namespace.
 * **SaveToDDSFile** - Creates a DDS file on disk
 
 ## TGA I/O Functions
+* **GetMetadataFromTGAMemory** - Extracts the metadata from a TGA file in memory
+* **GetMetadataFromTGAFile** - Extracts the metadata from a TGA file on disk
+* **LoadFromTGAMemory** - Loads image data from a TGA file in memory
+* **LoadFromTGAFile** - Loads image data from a TGA file on disk
+* **SaveToTGAMemory** - Creates a TGA file in memory
+* **SaveToTGAFile** - Creates a TGA file on disk
+
+_There are special functions for ``tga`` files because they are commonly used as a texture source format, and are not supported by the built-in WIC codecs._
+
 ## WIC I/O Functions
+* **GetMetadataFromWICMemory** - Extracts the metadata from a WIC-supported file in memory
+* **GetMetadataFromWICFile** - Extracts the metadata from a WIC-supported file on disk
+* **LoadFromWICMemory** - Loads image data from a WIC-supported file in memory
+* **LoadFromWICFile** - Loads image data from a WIC-supported file on disk
+* **SaveToWICMemory** - Creates a WIC-supported file in memory
+* **SaveToWICFile** - Creates a WIC-supported file on disk
+
+_WIC includes built-in codecs for ``bmp``, ``png``, ``gif``, ``tiff``, ``jpeg``, and JPEG-XR._
+
 ## Texture Functions
+* **FlipRotate** - Flip and/or rotate image or set of images
+* **Resize** - Resize an image or set of images
+* **Convert** - Convert an image or set of images from one pixel format to another
+* **ConvertToSinglePlane** - Converts a planar image or set of images to a single-plane pixel format
+* **GenerateMipMaps** - Generates mipmaps for an image or a set of images
+* **GenerateMipMaps3D** - Generates mipmaps for a 3D volume texture from a set of images representing the slices
+* **PremultiplyAlpha** - This converts an image assuming the original is not using premultiplied alpha into a premultiplied alpha version of the same image
+* **Compress** - Compresses an image or set of images to a BC format
+* **Decompress** - Decompresses a BC format to a non-BC format image
+* **ComputeNormalMap** - Converts a height-map to a normal-map
+* **CopyRectangle** - Copies a rectangle from a soure image to a destination image. Does not support block compressed formats
+* **ComputeMSE** - Computes the mean-squared error for each component based on two input images
+
 ## Direct3D 11 Helper Functions
+* **IsSupportedTexture** - Returns true if the given texture metadata is supported by the device
+* **CreateTexture** / **CreateTextureEx** - Creates a Direct3D 11 resource from a set of images
+* **CreateShaderResourceView** / **CreateShaderResourceViewEx** - Creates a Direct3D 11 resource and shader resource view from a set of images
+* **CaptureTexture** - Captures a Direct3D 11 render target and returns an image.
+
 ## Utility Functions
 
 # Adding to a VS solution
