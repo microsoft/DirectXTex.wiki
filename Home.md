@@ -17,7 +17,7 @@ Supporting code: **DDSTextureLoader**, **WICTextureLoader**, **ScreenGrab**
 [[Resources]]
 
 # CodePlex
-DirectXTex is hosted on [CodePlex](http://directxtex.codeplex.com/). See that website for documentation, issues tracking, and discussions.
+DirectXTex was formerly hosted on [CodePlex](http://directxtex.codeplex.com/).
 
 # Porting from D3DX
 See [this post](http://blogs.msdn.com/b/chuckw/archive/2013/08/21/living-without-d3dx.aspx) for a complete listing of D3DX equivalents.
