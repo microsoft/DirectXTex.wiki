@@ -58,7 +58,9 @@ _WIC includes built-in codecs for ``bmp``, ``png``, ``gif``, ``tiff``, ``jpeg``,
 * **CaptureTexture** - Captures a Direct3D 11 render target and returns an image.
 
 ## Utility Functions
-* **GetWICCodec** - Returns a WIC GUID for a given file container given a simple enumeration value. This function is optional and you can instead use the WIC container GUID directly instead.
+These functions provide utility functionality when working with DXGI_FORMATs throughout the library.
+
+* [[GetWICCodec]] - Returns a WIC GUID for a given file container given a simple enumeration value. This function is optional and you can instead use the WIC container GUID directly instead.
 * **IsValid** - Returns false if the DXGI format is unknown.
 * **IsCompressed** - Returns true if the DXGI format is a block compressed format.
 * **IsPacked** - Returns true if the DXGI format is a 'packed' format (such as 4:2:2 video formats)
@@ -71,8 +73,8 @@ _WIC includes built-in codecs for ``bmp``, ``png``, ``gif``, ``tiff``, ``jpeg``,
 * **HasAlpha** - Returns true of the DXGI format includes an alpha channel. Note that BC1 formats return true because they have a 'transparency bit' trick in the encoding to handle 1-bit alpha.
 * **BitsPerPixel** - Returns the bits-per-pixel for a given DXGI format. For example, it returns 32 for ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 * **BitsPerColor** - Returns the color-depth (aka bit-depth) for a given DXGI format. For formats with a mix of different channel sizes, it returns the color-depth of the largest channel. For example, it returns 10 for ``DXGI_FORMAT_R10G10B10A2_UNORM``.
-* **ComputePitch** - Returns both the row and slice pitch for a given width, height, and DXGI format. It supports a number of flags for overriding the default byte-alignment usually used by DDS files and Direct3D 11 resources.
-* **ComputeScanlines** - Returns the number of horizontal scanlines in an image given the DXGI format and pixel height.
+* [[ComputePitch]] - Returns both the row and slice pitch for a given width, height, and DXGI format. It supports a number of flags for overriding the default byte-alignment usually used by DDS files and Direct3D 11 resources.
+* [[ComputeScanlines]] - Returns the number of horizontal scanlines in an image given the DXGI format and pixel height.
 * **MakeSRGB** - Converts a DXGI format to the sRGB equivalent if any.
 * **MakeTypeless** - Converts a DXGI format to a TYPELESS equiavlent if any. This does not modify depth/stencil formats which have multiple 'typeless' mappings.
 * **MakeTypelessUNORM** - Converts a TYPELESS DXGI format to a UNORM equivalent if any.
