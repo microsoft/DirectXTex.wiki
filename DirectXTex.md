@@ -78,6 +78,20 @@ _WIC includes built-in codecs for ``bmp``, ``png``, ``gif``, ``tiff``, ``jpeg``,
 * **MakeTypelessUNORM** - Converts a TYPELESS DXGI format to a UNORM equivalent if any.
 * **MakeTypelessFLOAT** - Converts a TYPELESS DXGI format to a FLOAT equivalent if any.
 
+# Structures
+**TexMetadata** contains metadata information about the texture resource and organization such as width, height, depth, format, dimension, etc.
+* ``TEX_DIMENSION_TEXTURE1D``, ``TEX_DIMENSION_TEXTURE2D``, and ``TEX_DIMENSION_TEXTURE3D`` are aliases for ``D3D10_RESOURCE_DIMEMSION`` and ``D3D11_RESOURCE_DIMENSION``. 
+* ``TEX_MISC_TEXTURECUBE`` is an alias for the same ``D3D10_RESOURCE_MISC_FLAG`` and ``D3D11_RESOURCE_MISC_FLAG``. 
+* ``TEX_MISC2_ALPHA_MODE_MASK`` is a mask for miscFlags2 to obtain the ``TEX_ALPHA_MODE``.
+
+**Image** contains information about the surface including width, height, format, rowPitch, slicePitch, and a pointer to pixel data. Note that for 1D and 2D images, slicePitch should be set to the full size of the image.
+
+**ScratchImage** is a helper class that manages memory for functions that return a Image or set of Images.
+
+**Blob** is a helper class that manages for functions that return a binary blob of data.
+
+**Rect** contains a simple pixel-based rectangle used by the ``CopyRectangle`` function.
+
 # Adding to a VS solution
 In your application's solution, right-click on the Solution and use "Add \ Existing Project..." to add the appropriate .vcxproj file to your solution.
 
