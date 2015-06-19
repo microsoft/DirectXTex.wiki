@@ -10,7 +10,7 @@ All the functions in the library are in the **DirectX** C++ namespace.
 
 # Functions
 ## DDS I/O Functions
-These functions perform file I/O for .DDS files. These functions support many legacy Direct3D 9 .DDS files and all Direct3D 10.x/11.x era ``DX10`` extension ``.DDS`` files
+These functions perform file I/O for [DirectDraw Surface](https://msdn.microsoft.com/en-us/library/bb943991.aspx) (``.DDS``) files. These functions support many legacy Direct3D 9 .DDS files and all [Direct3D 10.x/11.x era](http://blogs.msdn.com/b/chuckw/archive/2010/02/05/the-dds-file-format-lives.aspx) ``DX10`` extension ``.DDS`` files.
 
 * **GetMetadataFromDDSMemory** - Extracts the metadata from a DDS file in memory
 * **GetMetadataFromDDSFile** - Extracts the metadata from a DDS file on disk
