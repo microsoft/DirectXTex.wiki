@@ -108,7 +108,7 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 
 **Blob** is a helper class that manages for functions that return a binary blob of data.
 
-**Rect** contains a simple pixel-based rectangle used by the ``CopyRectangle`` function.
+**Rect** contains a simple pixel-based rectangle used by the [[CopyRectangle]] function.
 
 # Adding to a VS solution
 In your application's solution, right-click on the Solution and use "Add \ Existing Project..." to add the appropriate .vcxproj file to your solution.
