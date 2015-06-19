@@ -10,6 +10,8 @@ All the functions in the library are in the **DirectX** C++ namespace.
 
 # Functions
 ## DDS I/O Functions
+These functions perform file I/O for .DDS files. These functions support many legacy Direct3D 9 .DDS files and all Direct3D 10.x/11.x era ``DX10`` extension ``.DDS`` files
+
 * **GetMetadataFromDDSMemory** - Extracts the metadata from a DDS file in memory
 * **GetMetadataFromDDSFile** - Extracts the metadata from a DDS file on disk
 * **LoadFromDDSMemory** - Loads image data from a DDS file in memory
@@ -17,7 +19,11 @@ All the functions in the library are in the **DirectX** C++ namespace.
 * **SaveToDDSMemory** - Creates a DDS file in memory
 * **SaveToDDSFile** - Creates a DDS file on disk
 
+See [[DDS I/O Functions]]
+
 ## TGA I/O Functions
+The [Targa Truevision](http://en.wikipedia.org/wiki/Truevision_TGA) (``.TGA``) format is commonly used as a texture source file format in game development, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
+
 * **GetMetadataFromTGAMemory** - Extracts the metadata from a TGA file in memory
 * **GetMetadataFromTGAFile** - Extracts the metadata from a TGA file on disk
 * **LoadFromTGAMemory** - Loads image data from a TGA file in memory
@@ -25,9 +31,11 @@ All the functions in the library are in the **DirectX** C++ namespace.
 * **SaveToTGAMemory** - Creates a TGA file in memory
 * **SaveToTGAFile** - Creates a TGA file on disk
 
-_There are special functions for ``tga`` files because they are commonly used as a texture source format, and are not supported by the built-in WIC codecs._
+See [[TGA I/O Functions]]
 
 ## WIC I/O Functions
+These functions use the Windows Imaging Component (WIC) to read or write an image file. There are built-in WIC codecs in Windows for ``.BMP``, ``.PNG``, ``.GIF``, ``.TIFF``, ``.JPEG``, and JPEG-XR / HD Photo images. Some containers (``.GIF`` and ``.TIFF``) can contain multi-frame bitmaps files.
+
 * **GetMetadataFromWICMemory** - Extracts the metadata from a WIC-supported file in memory
 * **GetMetadataFromWICFile** - Extracts the metadata from a WIC-supported file on disk
 * **LoadFromWICMemory** - Loads image data from a WIC-supported file in memory
@@ -35,21 +43,27 @@ _There are special functions for ``tga`` files because they are commonly used as
 * **SaveToWICMemory** - Creates a WIC-supported file in memory
 * **SaveToWICFile** - Creates a WIC-supported file on disk
 
-_WIC includes built-in codecs for ``bmp``, ``png``, ``gif``, ``tiff``, ``jpeg``, and JPEG-XR._
+See [[WIC I/O Functions]]
 
 ## Texture Functions
-* **FlipRotate** - Flip and/or rotate image or set of images
-* **Resize** - Resize an image or set of images
-* **Convert** - Convert an image or set of images from one pixel format to another
-* **ConvertToSinglePlane** - Converts a planar image or set of images to a single-plane pixel format
-* **GenerateMipMaps** - Generates mipmaps for an image or a set of images
-* **GenerateMipMaps3D** - Generates mipmaps for a 3D volume texture from a set of images representing the slices
-* **PremultiplyAlpha** - This converts an image assuming the original is not using premultiplied alpha into a premultiplied alpha version of the same image
-* **Compress** - Compresses an image or set of images to a BC format
-* **Decompress** - Decompresses a BC format to a non-BC format image
-* **ComputeNormalMap** - Converts a height-map to a normal-map
-* **CopyRectangle** - Copies a rectangle from a soure image to a destination image. Does not support block compressed formats
-* **ComputeMSE** - Computes the mean-squared error for each component based on two input images
+Functions for doing texture processing based on DirectXTex data typically loaded from a WIC or TGA image file and then written to a .DDS file.
+
+_The majority of these functions cannot operate on planar or palettized formats. For video formats, AYUV, Y410, Y416, YUY2, Y216, and Y416 are supported and all operations are preferred in RGB colorspace._
+
+* [[FlipRotate]] - Flip and/or rotate image or set of images
+* [[Resize]] - Resize an image or set of images
+* [[Convert]] - Convert an image or set of images from one pixel format to another
+* [[ConvertToSinglePlane]] - Converts a planar image or set of images to a single-plane pixel format
+* [[GenerateMipMaps]] - Generates mipmaps for an image or a set of images
+* [[GenerateMipMaps3D]] - Generates mipmaps for a 3D volume texture from a set of images representing the slices
+* [[PremultiplyAlpha]] - This converts an image assuming the original is not using premultiplied alpha into a premultiplied alpha version of the same image
+* [[Compress]] - Compresses an image or set of images to a BC format
+* [[Decompress]] - Decompresses a BC format to a non-BC format image
+* [[ComputeNormalMap]] - Converts a height-map to a normal-map
+* [[CopyRectangle]] - Copies a rectangle from a soure image to a destination image. Does not support block compressed formats
+* [[ComputeMSE]] - Computes the mean-squared error for each component based on two input images
+
+See [[Filter Flags]], [[Texconv]], [[Texassemble]]
 
 ## Direct3D 11 Helper Functions
 Functions for working with the Direct3D 11 API using DirectXTex image data.
@@ -60,7 +74,7 @@ Functions for working with the Direct3D 11 API using DirectXTex image data.
 * [[CaptureTexture]] - Captures a Direct3D 11 render target and returns an image.
 
 ## Utility Functions
-These functions provide utility functionality when working with DXGI_FORMATs throughout the library.
+These functions provide utility functionality when working with ``DXGI_FORMAT`` throughout the library.
 
 * [[GetWICCodec]] - Returns a WIC GUID for a given file container given a simple enumeration value. This function is optional and you can instead use the WIC container GUID directly instead.
 * **IsValid** - Returns false if the DXGI format is unknown.
