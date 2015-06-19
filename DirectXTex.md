@@ -52,10 +52,12 @@ _WIC includes built-in codecs for ``bmp``, ``png``, ``gif``, ``tiff``, ``jpeg``,
 * **ComputeMSE** - Computes the mean-squared error for each component based on two input images
 
 ## Direct3D 11 Helper Functions
-* **IsSupportedTexture** - Returns true if the given texture metadata is supported by the device
-* **CreateTexture** / **CreateTextureEx** - Creates a Direct3D 11 resource from a set of images
-* **CreateShaderResourceView** / **CreateShaderResourceViewEx** - Creates a Direct3D 11 resource and shader resource view from a set of images
-* **CaptureTexture** - Captures a Direct3D 11 render target and returns an image.
+Functions for working with the Direct3D 11 API using DirectXTex image data.
+
+* [[IsSupportedTexture]] - Returns true if the given texture metadata is supported by the device
+* [[CreateTexture]] - Creates a Direct3D 11 resource from a set of images
+* [[CreateShaderResourceView]] - Creates a Direct3D 11 resource and shader resource view from a set of images
+* [[CaptureTexture]] - Captures a Direct3D 11 render target and returns an image.
 
 ## Utility Functions
 These functions provide utility functionality when working with DXGI_FORMATs throughout the library.
