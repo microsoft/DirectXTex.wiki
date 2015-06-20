@@ -28,3 +28,6 @@ Instead, a game or application should make use of [DDSTextureLoader](https://git
 These modules are included in [DirectX Tool Kit](http://go.microsoft.com/fwlink/?LinkId=248929), and there are 'standalone' versions available in the _DirectXTex_ distribution as well.
 
 See [Direct3D 11 Textures and Block Compression](http://blogs.msdn.com/b/chuckw/archive/2012/05/04/direct3d-11-textures-and-block-compression.aspx)
+
+# Xbox One XDK
+The **xtexconv** sample also includes some auxiliary platform-specific functionality for Xbox One XDK development on the [Microsoft Game Developer Network](https://developer.xboxlive.com/en-us/platform/development/education/Pages/Samples.aspx)
