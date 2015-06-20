@@ -12,8 +12,6 @@ See this [blog post](http://blogs.msdn.com/b/chuckw/archive/2011/10/28/directxte
 
 [[DDSView]] sample
 
-Supporting code: **DDSTextureLoader**, **WICTextureLoader**, **ScreenGrab**
-
 [[Resources]]
 
 # CodePlex
@@ -21,3 +19,12 @@ DirectXTex was formerly hosted on [CodePlex](http://directxtex.codeplex.com/).
 
 # Porting from D3DX
 See [this post](http://blogs.msdn.com/b/chuckw/archive/2013/08/21/living-without-d3dx.aspx) for a complete listing of D3DX equivalents.
+
+# DirectXTex vs. DirectX Tool Kit
+The _DirectXTex_ library is designed a full-featured texture processing library that includes a sophisticated DDS file reader. This reader can handle numerous legacy formats and automatically performs required conversions. This makes it extremely useful in tools and content pipelines, but is far more code that is really needed for a game or application at runtime that loads 'cooked' textures.
+
+Instead, a game or application should make use of [DDSTextureLoader](https://github.com/Microsoft/DirectXTK/wiki/DDSTextureLoader) and/or [WICTextureLoader](https://github.com/Microsoft/DirectXTK/wiki/WICTextureLoader). These modules provide light-weight versions of texture creation from ``.dds``, ``.bmp``, ``.png``, ``.gif``, ``.jpg``, ``.tif``, and JPEG-XR / HD Photo files. [ScreenGrab](https://github.com/Microsoft/DirectXTK/wiki/ScreenGrab) is a light-weight screenshot capture utility for writing out the same file types.
+
+These modules are included in [DirectX Tool Kit](http://go.microsoft.com/fwlink/?LinkId=248929), and there are 'standalone' versions available in the _DirectXTex_ distribution as well.
+
+See [Direct3D 11 Textures and Block Compression](http://blogs.msdn.com/b/chuckw/archive/2012/05/04/direct3d-11-textures-and-block-compression.aspx)
