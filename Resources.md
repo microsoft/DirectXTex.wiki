@@ -67,6 +67,8 @@ BC5 algorithm from "Real-Time Normal Map DXT Compression" by JMP van Waveren & I
 [NVIDIA Texture Tools](https://developer.nvidia.com/gpu-accelerated-texture-compression)  
 [NVIDIA Texture Tools for Adobe Photoshop](https://developer.nvidia.com/nvidia-texture-tools-adobe-photoshop)
 
+_Note that the NVIDIA tools haven't been updated in some time, and are currently missing support for the DX10 header extension, BC6H, and BC7._
+
 # Gamma correct rendering
 [Gamma-correct rendering](http://molecularmusings.wordpress.com/2011/11/21/gamma-correct-rendering/)
 
