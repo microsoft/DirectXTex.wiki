@@ -1,4 +1,4 @@
-The DirectXTex library includes a full-featured DDS reader and writer including legacy format conversions, a TGA reader and writer, a WIC-based bitmap reader and writer (BMP, JPEG, PNG, TIFF, and HD Photo), and various texture processing functions. This is intended primarily for tool usage--for runtime use, see [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK).
+The DirectXTex library includes a full-featured ``DDS`` reader and writer including legacy format conversions, a ``TGA`` reader and writer, a WIC-based bitmap reader and writer (``BMP``, ``JPEG``, ``PNG``, ``TIFF``, and HD Photo), and various texture processing functions. This is intended primarily for tool usage--for runtime use, see [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK).
 
 _The library assumes that the client code will have already called ``CoInitialize``, ``CoInitializeEx``, or ``Windows::Foundation::Initialize`` as needed by the application before calling any DirectXTex routines_
 
@@ -12,24 +12,24 @@ All the functions in the library are in the **DirectX** C++ namespace.
 ## DDS I/O Functions
 These functions perform file I/O for [DirectDraw Surface](https://msdn.microsoft.com/en-us/library/bb943991.aspx) (``.DDS``) files. These functions support many legacy Direct3D 9 .DDS files and all [Direct3D 10.x/11.x era](http://blogs.msdn.com/b/chuckw/archive/2010/02/05/the-dds-file-format-lives.aspx) ``DX10`` extension ``.DDS`` files.
 
-* **GetMetadataFromDDSMemory** - Extracts the metadata from a DDS file in memory
-* **GetMetadataFromDDSFile** - Extracts the metadata from a DDS file on disk
-* **LoadFromDDSMemory** - Loads image data from a DDS file in memory
-* **LoadFromDDSFile** - Loads image data from a DDS file on disk
-* **SaveToDDSMemory** - Creates a DDS file in memory
-* **SaveToDDSFile** - Creates a DDS file on disk
+* **GetMetadataFromDDSMemory** - Extracts the metadata from a ``DDS`` file in memory
+* **GetMetadataFromDDSFile** - Extracts the metadata from a ``DDS`` file on disk
+* **LoadFromDDSMemory** - Loads image data from a ``DDS`` file in memory
+* **LoadFromDDSFile** - Loads image data from a ``DDS`` file on disk
+* **SaveToDDSMemory** - Creates a ``DDS`` file in memory
+* **SaveToDDSFile** - Creates a ``DDS`` file on disk
 
 See [[DDS I/O Functions]]
 
 ## TGA I/O Functions
 The [Targa Truevision](http://en.wikipedia.org/wiki/Truevision_TGA) (``.TGA``) format is commonly used as a texture source file format in game development, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
 
-* **GetMetadataFromTGAMemory** - Extracts the metadata from a TGA file in memory
-* **GetMetadataFromTGAFile** - Extracts the metadata from a TGA file on disk
-* **LoadFromTGAMemory** - Loads image data from a TGA file in memory
-* **LoadFromTGAFile** - Loads image data from a TGA file on disk
-* **SaveToTGAMemory** - Creates a TGA file in memory
-* **SaveToTGAFile** - Creates a TGA file on disk
+* **GetMetadataFromTGAMemory** - Extracts the metadata from a ``TGA`` file in memory
+* **GetMetadataFromTGAFile** - Extracts the metadata from a ``TGA`` file on disk
+* **LoadFromTGAMemory** - Loads image data from a ``TGA`` file in memory
+* **LoadFromTGAFile** - Loads image data from a ``TGA`` file on disk
+* **SaveToTGAMemory** - Creates a ``TGA`` file in memory
+* **SaveToTGAFile** - Creates a ``TGA`` file on disk
 
 See [[TGA I/O Functions]]
 
@@ -46,7 +46,7 @@ These functions use the [Windows Imaging Component](https://msdn.microsoft.com/e
 See [[WIC I/O Functions]]
 
 ## Texture Functions
-Functions for doing texture processing based on DirectXTex data typically loaded from a WIC or TGA image file and then written to a .DDS file.
+Functions for doing texture processing based on DirectXTex data typically loaded from a WIC or ``TGA`` image file and then written to a ``.DDS`` file.
 
 _The majority of these functions cannot operate on planar or palettized formats. For video formats, AYUV, Y410, Y416, YUY2, Y216, and Y416 are supported and all operations are preferred in RGB colorspace._
 
@@ -76,7 +76,12 @@ Functions for working with the Direct3D 11 API using DirectXTex image data.
 ## Utility Functions
 These functions provide utility functionality when working with ``DXGI_FORMAT`` throughout the library.
 
+### WIC helpers
 * [[GetWICCodec]] - Returns a WIC GUID for a given file container given a simple enumeration value. This function is optional and you can instead use the WIC container GUID directly instead.
+
+_This function exists to make it easier to use the WIC I/O DirectXTex functions without having to include the ``wincodec.h`` header globally._
+
+### DXGI format tests
 * **IsValid** - Returns false if the DXGI format is unknown.
 * **IsCompressed** - Returns true if the DXGI format is a block compressed format.
 * **IsPacked** - Returns true if the DXGI format is a 'packed' format (such as 4:2:2 video formats)
@@ -86,11 +91,17 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 * **IsDepthStencil** - Returns true if the DXGI format is for use with depth/stencil resources.
 * **IsSRGB** - Returns true if the DXGI format is an sRGB format.
 * **IsTypeless** - Returns true if the DXGI format is a 'typeless' format. If partialTypeless is 'true' (the default) then formats with both typeless and typed content return true. If partialTypeless is 'false', then the mixed DXGI types (such as ``DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS``) will return false instead.
+
+### DXGI format properties
 * **HasAlpha** - Returns true of the DXGI format includes an alpha channel. Note that BC1 formats return true because they have a 'transparency bit' trick in the encoding to handle 1-bit alpha.
 * **BitsPerPixel** - Returns the bits-per-pixel for a given DXGI format. For example, it returns 32 for ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 * **BitsPerColor** - Returns the color-depth (aka bit-depth) for a given DXGI format. For formats with a mix of different channel sizes, it returns the color-depth of the largest channel. For example, it returns 10 for ``DXGI_FORMAT_R10G10B10A2_UNORM``.
+
+### Image layout
 * [[ComputePitch]] - Returns both the row and slice pitch for a given width, height, and DXGI format. It supports a number of flags for overriding the default byte-alignment usually used by DDS files and Direct3D 11 resources.
 * [[ComputeScanlines]] - Returns the number of horizontal scanlines in an image given the DXGI format and pixel height.
+
+### DXGI format type promoters
 * **MakeSRGB** - Converts a DXGI format to the sRGB equivalent if any.
 * **MakeTypeless** - Converts a DXGI format to a TYPELESS equiavlent if any. This does not modify depth/stencil formats which have multiple 'typeless' mappings.
 * **MakeTypelessUNORM** - Converts a TYPELESS DXGI format to a UNORM equivalent if any.
