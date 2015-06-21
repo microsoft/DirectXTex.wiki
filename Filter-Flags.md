@@ -2,6 +2,7 @@
 
 * ``TEX_FILTER_DEFAULT`` Default flags
 
+# Algorithm
 This selects the filtering mode used for resizing and mipmap generation. In most cases it defaults to using "Fant" (aka "Box").
 * ``TEX_FILTER_POINT`` Nearest neighbhor
 * ``TEX_FILTER_LINEAR`` Bilinear/Trilinear interpolation
