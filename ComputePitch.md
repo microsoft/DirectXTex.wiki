@@ -18,7 +18,7 @@ A non-standard pitch can computed by the use of the _flags_ parameter:
 * ``CP_FLAGS_ZMM`` uses a 64-byte alignment for each row. This is useful for creating an image to operate on with AVX-512 ``__mm512`` aligned loads.
 * ``CP_FLAGS_PAGE4K`` uses a 4096-byte alignment for each row. This is an extreme scenario primarily used only for testing.
 * ``CP_FLAGS_24BPP`` used for computing pitch of Direct3D 9 era 24bpp DDS files (which cannot be indicated by a DXGI_FORMAT)
-* ``CP_FLAGS_16BPP`` used for computing pitch of 16bpp DDS files (which requires DXGI 1.2 headers to define all possible combinations, so we use the flag here instead)
+* ``CP_FLAGS_16BPP`` used for computing pitch of 16bpp DDS files, specifically legacy formats other than ``DXGI_FORMAT_B5G6R5_UNORM``, ``DXGI_FORMAT_B5G5R5A1_UNORM``, or ``DXGI_FORMAT_B4G4R4A4_UNORM``.
 * ``CP_FLAGS_8BPP`` used for computing pitch of 8bpp DDS files
 
 _These flags only effect standard color formats. They have no effect on BC, packed, or planar format._
