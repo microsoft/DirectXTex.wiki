@@ -48,7 +48,7 @@ See [[WIC I/O Functions]]
 ## Texture Functions
 Functions for doing texture processing based on DirectXTex data typically loaded from a WIC or ``TGA`` image file and then written to a ``.DDS`` file.
 
-_The majority of these functions cannot operate on planar or palettized formats. For video formats, AYUV, Y410, Y416, YUY2, Y216, and Y416 are supported and all operations are preferred in RGB colorspace._
+_The majority of these functions cannot operate on planar or palettized formats. For video formats, AYUV, Y410, Y416, YUY2, Y216, and Y416 are supported and all operations are performed in RGB colorspace._
 
 * [[FlipRotate]] - Flip and/or rotate image or set of images
 * [[Resize]] - Resize an image or set of images
