@@ -16,7 +16,7 @@ This selects the filtering mode used for resizing and mipmap generation. In most
 * ``TEX_FILTER_BOX`` Box filter (alias for Fant since they are equivalent for down-scaling).
 * ``TEX_FILTER_TRIANGLE`` Finite low-pass triangle filter.
 
-_The legacy D3DX library implemented Point, Linear, Box, and Triangle_
+> The legacy D3DX library implemented Point, Linear, Box, and Triangle.
 
 This controls how edge pixels are filtered. It defaults to CLAMP which is the only one supported by the WIC code paths. These have no impact on POINT or BOX filtering methods.
 * ``TEX_FILTER_WRAP_U``
