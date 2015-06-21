@@ -1,6 +1,6 @@
 Copies a rectangle of pixels from one image to another.
 
-_Block compressed images are not supported as either the source or destination. Use [Decompress] to uncompress BC images before using this function._
+_Block compressed images are not supported as either the source or destination. Use [[Decompress]] to uncompress BC images before using this function._
 
     HRESULT CopyRectangle( const Image& srcImage, const Rect& srcRect,
        const Image& dstImage,
