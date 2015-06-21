@@ -34,3 +34,14 @@ The **xtexconv** sample also includes some auxiliary platform-specific functiona
 
 # Windows SDK Sample
 There is another version of the _DirectXTex_ library and the ``texconv`` utility as an official Microsoft Windows SDK Sample on [MSDN Code Gallery](http://code.msdn.microsoft.com/windowsdesktop/DirectX-11-Texture-fecd4824). It is functionality similar to the June 2013 release.
+
+# IHV compressors
+The various video independent hardware vendors (IHVs) have their own texture toolsets as well.
+
+* [AMD Compress](http://developer.amd.com/tools-and-sdks/graphics-development/amdcompress/)
+* Intel ISPC compressors: [BC6H](https://software.intel.com/en-us/articles/fast-ispc-texture-compressor-update), 
+[BC7](http://software.intel.com/en-us/articles/fast-ispc-texture-compressor)
+* [NVIDIA Texture Tools](https://developer.nvidia.com/gpu-accelerated-texture-compression)  
+[NVIDIA Texture Tools for Adobe Photoshop](https://developer.nvidia.com/nvidia-texture-tools-adobe-photoshop)
+
+_Note that the NVIDIA tools haven't been updated in some time, and are currently missing support for the DX10 header extension, BC6H, and BC7._
