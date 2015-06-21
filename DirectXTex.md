@@ -107,7 +107,7 @@ _This function exists to make it easier to use the WIC I/O DirectXTex functions 
 * **MakeTypelessUNORM** - Converts a TYPELESS DXGI format to a UNORM equivalent if any.
 * **MakeTypelessFLOAT** - Converts a TYPELESS DXGI format to a FLOAT equivalent if any.
 
-_Note if there is no format that matches the desired property for the existing format, the original format is returned._
+_Note if there is no format that matches the desired property for the input format, the original format is returned._
 
 # Structures
 **TexMetadata** contains metadata information about the texture resource and organization such as width, height, depth, format, dimension, etc.
