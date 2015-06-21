@@ -1,0 +1,24 @@
+Returns both the row and slice pitch for a given width, height, and DXGI format. It supports a number of flags for overriding the default byte-alignment usually used by DDS files and Direct3D 11 resources.
+
+    void ComputePitch( DXGI_FORMAT fmt, size_t width, size_t height,
+       size_t& rowPitch, size_t& slicePitch, DWORD flags = CP_FLAGS_NONE );
+
+# Parameters
+
+The _rowPitch_ is the number of bytes in a scanline of pixels in the image. A standard pitch is 'byte' aligned and therefore it is equal to _bytes-per-pixel_ * _width-of-image_. For block-compressed (BC) formats, this is the number of bytes in a row of blocks (which covers up to 4 scanlines at once). The rowPitch can be larger than the number of valid pixels in the image due to alignment padding.
+
+For volume (3D) textures, _slicePitch_ is the number of bytes in each _depth slice_. For 1D and 2D images, this is simply the total size of the image including any alignment padding.
+
+A non-standard pitch can computed by the use of the _flags_ parameter:
+
+* ``CP_FLAGS_NONE`` is the default
+* ``CP_FLAGS_LEGACY_DWORD`` is used for some legacy Direct3D 8 era DDS files, particularly 24bpp files, that used a DWORD alignment instead of BYTE for each row
+* ``CP_FLAGS_PARAGRAPH`` uses a 16-byte alignment for each row. This is useful for creating an image to operate on with SSE/SSE2 aligned loads.
+* ``CP_FLAGS_YMM`` uses a 32-byte alignment for each row. This is useful for creating an image to operate on with AVX/AVX-2 ``__mm256`` aligned loads.
+* ``CP_FLAGS_ZMM`` uses a 64-byte alignment for each row. This is useful for creating an image to operate on with AVX-512 ``__mm512`` aligned loads.
+* ``CP_FLAGS_PAGE4K`` uses a 4096-byte alignment for each row. This is an extreme scenario primarily used only for testing.
+* ``CP_FLAGS_24BPP`` used for computing pitch of Direct3D 9 era 24bpp DDS files (which cannot be indicated by a DXGI_FORMAT)
+* ``CP_FLAGS_16BPP`` used for computing pitch of 16bpp DDS files (which requires DXGI 1.2 headers to define all possible combinations, so we use the flag here instead)
+* ``CP_FLAGS_8BPP`` used for computing pitch of 8bpp DDS files
+
+_These flags only effect standard color formats. They have no effect on BC, packed, or planar format._
