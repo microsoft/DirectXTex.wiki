@@ -26,7 +26,8 @@ This controls color space transformation for conversions.
     ...
 
     ScratchImage destImage;
-    hr = PremultiplyAlpha( srcImage.GetImages(), srcImage.GetImageCount(), srcImage.GetMetadata(), TEX_PMALPHA_DEFAULT destImage );
+    hr = PremultiplyAlpha( srcImage.GetImages(), srcImage.GetImageCount(),
+        srcImage.GetMetadata(), TEX_PMALPHA_DEFAULT, destImage );
     if ( FAILED(hr) )
         ...
 
