@@ -21,3 +21,5 @@ _This function is intended for use with tools or editor programs. For runtime/en
 # Remarks
 
 This function can support capturing 1D, 1D array, 2D, 2D array, cubemap, cubemap array, and 3D textures in the full range of DXGI formats.
+
+MSAA textures are resolved before being captured.
