@@ -1,4 +1,4 @@
-These functions perform file I/O for ``.DDS`` files. These functions support many legacy Direct3D 9 .DDS files and all Direct3D 10.x/11.x era "DX10" extension ``.DDS`` files
+These functions perform file I/O for ``.DDS`` files. These functions support many legacy Direct3D 9 ``.DDS`` files and all Direct3D 10.x/11.x era "DX10" extension ``.DDS`` files
 
 # GetMetadataFromDDSMemory, GetMetadataFromDDSFile
 Returns the _TexMetadata_ from a ``.DDS`` file.
@@ -34,7 +34,7 @@ Saves a single image or a set of images to a ``.DDS`` file.
         const TexMetadata& metadata, DWORD flags, LPCWSTR szFile );
 
 # Parameters
-For the load functions, the _metadata_ parameter can be nullptr.
+For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
 
 # Examples
 This is a simple loading example. A ``DDS`` file can potentially include any kind of Direct3D resource in any DXGI format, so the _TexMetadata_ info is needed to understand the full content of the file.
