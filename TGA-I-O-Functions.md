@@ -7,12 +7,12 @@ Returns the _TexMetadata_ from a ``.TGA`` file.
         TexMetadata& metadata );
 
     HRESULT GetMetadataFromTGAFile( LPCWSTR szFile,
-        _Out_ TexMetadata& metadata );
+        TexMetadata& metadata );
 
 #LoadFromTGAMemory, LoadFromTGAFile
 Loads a ``.TGA`` file.
 
-    HRESULT LoadFromTGAMemory( LPCVOID pSource, _In_ size_t size,
+    HRESULT LoadFromTGAMemory( LPCVOID pSource, size_t size,
         TexMetadata* metadata, ScratchImage& image );
 
     HRESULT LoadFromTGAFile( LPCWSTR szFile,
