@@ -40,6 +40,8 @@ _alphaWeight_: Used to weight the error metric's alpha computation for the BC7 G
 * ``TEX_COMPRESS_RGB_DITHER``  Enables dithering RGB colors for BC1-3 compression
 * ``TEX_COMPRESS_A_DITHER`` Enables dithering alpha channel for BC1-3 compression
 * ``TEX_COMPRESS_DITHER`` Same as ``TEX_COMPRESS_RGB_DITHER`` and ``TEX_COMPRESS_A_DITHER`` 
+
+## Weighting
 * ``TEX_COMPRESS_UNIFORM`` By default, BC1-3 uses a perceptual weighting. By using this flag, the perceptual weighting is disabled which can be useful when using the RGB channels for other data.
 
 ## Threading
