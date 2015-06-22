@@ -1,7 +1,5 @@
 Copies a rectangle of pixels from one image to another.
 
-_Block compressed images are not supported as either the source or destination. Use [[Decompress]] to uncompress BC images before using this function._
-
     HRESULT CopyRectangle( const Image& srcImage, const Rect& srcRect,
        const Image& dstImage,
        DWORD filter, size_t xOffset, size_t yOffset );
@@ -35,3 +33,8 @@ Here's an example that copies a source image to the location (100,50) location i
 # Remarks
 
 Behavior of this function is not defined if the source and destination image are the same and the source and destination rectangles overlap.
+
+Block compressed images are not supported as either the source or destination. Use [[Decompress]] to uncompress BC images before using this function.
+
+This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
