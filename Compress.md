@@ -87,7 +87,7 @@ The software based encoder for BC6H and BC7 is computationally expensive and can
 
 # Threading
 
-The CPU-based compressor will use all cores on a system if given ``TEX_COMPRESS_PARALLEL`` for the BC6H / BC7 codec.
+The CPU-based compressor will use all cores on a system if given ``TEX_COMPRESS_PARALLEL`` for the BC6H / BC7 CPU codec.
 
 The DirectCompute GPU-based compressor makes use of the device's immediate context.
 
