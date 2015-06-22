@@ -41,5 +41,5 @@ This is most useful for working with rendering that relies on premultiplied alph
 # Related Links
 
 [Premultiplied Alhpa (ShawnHar)](http://blogs.msdn.com/b/shawnhar/archive/2009/11/06/premultiplied-alpha.aspx)  
-[Premultiplied alpha (Tom Forsyth)](http://home.comcast.net/~tom_forsyth/blog.wiki.html#%5B%5BPremultiplied%20alpha%5D%5D)
+[Premultiplied alpha (Tom Forsyth)](http://home.comcast.net/~tom_forsyth/blog.wiki.html#%5B%5BPremultiplied%20alpha%5D%5D)  
 [Gamma Correction vs. Premultiplied Pixels](http://ssp.impulsetrain.com/2011-08-10_Gamma_Correction_vs__Premultiplied_Pixels.html)
