@@ -10,7 +10,8 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     [-ft file-type] [-hflip] [-vflip] [-sepalpha] [-wrap | -mirror]
     [-pmalpha] [-fl feature-level] [-pow2] [-tu | -tf] [-dword] [-xlum]
     [-dx10]  [-nologo] [-singleproc] [-nogpu] [-aw number] [-nmap flags]
-    [-nmapamp number] <file-name(s)>
+    [-nmapamp number] [-bcuniform] [-bcmax] [-bcdither] [-timing]
+    <file-name(s)>
 
 The file-name parameter indicates the file(s) to convert.
 
@@ -75,6 +76,12 @@ The optional command-line switches are described in the following table.
  * **o**: Compute a rough occlusion term and encode it into the alpha channel of the output.
 
 * **-nmapamp _number_**: Indicates an amplitude for the normal map, which defaults to 1.
+
+* **-bcuniform** Uses uniform weighting rather than perceptual (BC1-BC3)
+* **-bcmax** Uses maximum compression (BC7: enables mode 0 & 2 usage)
+* **-bcdither** Uses dithering (BC1-BC3)
+
+* **-timing**: Displays compression timing information
 
 # Examples
 Open a [Command Prompt](http://windows.microsoft.com/en-us/windows/command-prompt-faq), and change to the directory containing Texconv.exe (i.e. `...\DirectXTex\Texconv\Release`)
