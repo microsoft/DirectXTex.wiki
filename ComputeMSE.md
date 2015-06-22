@@ -20,6 +20,8 @@ _flags_: a combination of the following flags
 * ``CMSE_IGNORE_BLUE`` Indicates comparison should ignore differences in the BLUE (Z) channel.
 * ``CMSE_IGNORE_ALPHA`` Indicates comparison should ignore differences in the ALPHA (W) channel.
 
+_mse_: The sum of the channel mean-squared error.
+
 _mseV_: Points to an array of 4 floats which holds the individual channel mean-squared error. Can be nullptr.
 
 # Remarks
