@@ -41,7 +41,9 @@ _format_: Format of the resulting ScratchImage
     ...
 
     ScratchImage normalMap;
-    hr = ComputeNormalMap( hmapImage.GetImage(0,0,0), CNMAP_CHANNEL_LUMINANCE | CNMAP_COMPUTE_OCCLUSION, 2.f, DXGI_FORMAT_R8G8B8A8_UNORM, normalMap );
+    hr = ComputeNormalMap( hmapImage.GetImage(0,0,0),
+        CNMAP_CHANNEL_LUMINANCE | CNMAP_COMPUTE_OCCLUSION,
+        2.f, DXGI_FORMAT_R8G8B8A8_UNORM, normalMap );
     if ( FAILED(hr) )
         ...
 
