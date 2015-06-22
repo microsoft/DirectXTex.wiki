@@ -24,7 +24,8 @@ _threshold_: Alpha threshold used for converting to single bit alpha channels (0
     ...
 
     ScratchImage destImage;
-    hr = Convert( srcImage.GetImages(), srcImage.GetImageCount(), srcImage.GetMetadata(),
+    hr = Convert( srcImage.GetImages(), srcImage.GetImageCount(),
+        srcImage.GetMetadata(),
         DXGI_FORMAT_R8G8B8A8_UNORM, TEX_FILTER_DEFAULT, 0.5f, destImage );
     if ( FAILED(hr) )
         ...
