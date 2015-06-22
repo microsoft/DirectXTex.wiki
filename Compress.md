@@ -28,24 +28,33 @@ _format_: Format to compress to. Must be a BC compressed format (i.e. ``DXGI_FOR
 Note that the DirectCompute based versions of Compress only support ``DXGI_FORMAT_BC6H_UF16``, ``DXGI_FORMAT_BC6H_SF16``, ``DXGI_FORMAT_BC7_UNORM``, and ``DXGI_FORMAT_BC7_UNORM_SRGB``
 
 _compress_: Compress control flags
-* ``TEX_COMPRESS_DEFAULT`` Default flags.
 
+_alphaRef_: Threshold reference value when compressing an alpha channel for BC1 formats which support 1-bit transparency. (0 to 1 range)
+
+_alphaWeight_: Used to weight the error metric's alpha computation for the BC7 GPU compressor. Use 1.0 for default, or a larger number to improve alpha accuracy potentially at the expense of the color channels.
+
+# Related flags
+``TEX_COMPRESS_DEFAULT`` Default flags.
+
+## Dithering
 * ``TEX_COMPRESS_RGB_DITHER``  Enables dithering RGB colors for BC1-3 compression
 * ``TEX_COMPRESS_A_DITHER`` Enables dithering alpha channel for BC1-3 compression
 * ``TEX_COMPRESS_DITHER`` Same as ``TEX_COMPRESS_RGB_DITHER`` and ``TEX_COMPRESS_A_DITHER`` 
 * ``TEX_COMPRESS_UNIFORM`` By default, BC1-3 uses a perceptual weighting. By using this flag, the perceptual weighting is disabled which can be useful when using the RGB channels for other data.
 
+## Threading
 * ``TEX_COMPRESS_PARALLEL`` This opts-in to multi-threaded compression if enabled.
 
+## Color space
 * ``TEX_COMPRESS_SRGB_IN`` Indicates the input format is the sRGB format. This is implied if using a ``DXGI_FORMAT_*_SRGB`` format
 * ``TEX_COMPRESS_SRGB_OUT`` Indicates the output format is the sRGB format. This is implied if using a ``DXGI_FORMAT_*_SRGB`` format
 * ``TEX_COMPRESS_SRGB`` This is the same as setting both ``TEX_COMPRESS_SRGB_IN``  and ``TEX_COMPRESS_SRGB_OUT`` 
 
 _The [sRGB color space](http://en.wikipedia.org/wiki/SRGB) overall is approximately equivalent to gamma 2.2. It's actually linear below a threshold, and gamma 2.4 beyond that._
 
-_alphaRef_: Threshold reference value when compressing an alpha channel for BC1 formats which support 1-bit transparency. (0 to 1 range)
+## BC7
+* ``TEX_COMPRESS_BC7_USE_3SUBSETS`` Indicates that BC7 compression should use the 3 subset modes (mode 0 and 2). Otherwise it skips these to improve compression performance.
 
-_alphaWeight_: Used to weight the error metric's alpha computation for the BC7 GPU compressor. Use 1.0 for default, or a larger number to improve alpha accuracy potentially at the expense of the color channels.
 
 # Example
 
