@@ -2,7 +2,8 @@ Flip and/or rotate an image.
 
     HRESULT FlipRotate( const Image& srcImage, DWORD flags, ScratchImage& image );
 
-    HRESULT FlipRotate( const Image* srcImages, size_t nimages, const TexMetadata& metadata
+    HRESULT FlipRotate( const Image* srcImages, size_t nimages,
+        const TexMetadata& metadata
         DWORD flags, ScratchImage& result );
 
 # Parameters
@@ -26,7 +27,8 @@ Optionally a flip
     ...
 
     ScratchImage destImage;
-    hr = FlipRotate( srcImage.GetImages(), srcImage.GetImageCount(), srcImage.GetMetadata(),
+    hr = FlipRotate( srcImage.GetImages(), srcImage.GetImageCount(),
+            srcImage.GetMetadata(),
             TEX_FR_FLIP_HORIZONTAL, destImage );
     if ( FAILED(hr) )
         ...
