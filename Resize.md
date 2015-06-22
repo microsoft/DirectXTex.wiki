@@ -24,7 +24,8 @@ If using ``TEX_FILTER_DEFAULT``, this routine will default to using FANT if usin
     ...
 
     ScratchImage destImage;
-    hr = Resize( srcImage.GetImages(), srcImage.GetImageCount(), srcImage.GetMetadata(),
+    hr = Resize( srcImage.GetImages(), srcImage.GetImageCount(),
+       srcImage.GetMetadata(),
        100, 50, TEX_FILTER_DEFAULT, destImage );
     if ( FAILED(hr) )
         ...
