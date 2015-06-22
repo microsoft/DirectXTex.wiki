@@ -1,0 +1,36 @@
+Flip and/or rotate an image.
+
+    HRESULT FlipRotate( const Image& srcImage, DWORD flags, ScratchImage& image );
+
+    HRESULT FlipRotate( const Image* srcImages, size_t nimages, const TexMetadata& metadata
+        DWORD flags, ScratchImage& result );
+
+# Parameters
+
+_flags_: Combination of options to apply
+
+Optionally a rotation
+* ``TEX_FR_ROTATE0`` Rotate by 0 degrees (no-op)
+* ``TEX_FR_ROTATE90`` Rotate by 90 degrees
+* ``TEX_FR_ROTATE180`` Rotate by 180 degrees
+* ``TEX_FR_ROTATE270`` Rotate by 270 degrees
+
+Optionally a flip
+* ``TEX_FR_FLIP_HORIZONTAL`` Horizonal flip
+* ``TEX_FR_FLIP_VERTICAL`` Vertical flip
+
+# Example
+
+    ScratchImage srcImage;
+
+    ...
+
+    ScratchImage destImage;
+    hr = FlipRotate( srcImage.GetImages(), srcImage.GetImageCount(), srcImage.GetMetadata(),
+            TEX_FR_FLIP_HORIZONTAL, destImage );
+    if ( FAILED(hr) )
+        ...
+
+# Remarks
+
+This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
