@@ -58,7 +58,7 @@ Therefore, the writer needs the _TexMetadata_ info to know how to interpret the 
     if ( FAILED(hr) )
         // error
 
-You can also save data directly from memory without using the intermediate [[ScratchImage]] at all. This example assumes a single 2D image is being written out.
+You can also save data directly from memory without using the intermediate **ScratchImage** at all. This example assumes a single 2D image is being written out.
 
     Image img;
     img.width = /*<width of pixel data>*/;
