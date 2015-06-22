@@ -57,7 +57,8 @@ This is a multi-image loading example which can load an array of 2D images.
 
     TexMetadata info;
     unique_ptr<ScratchImage> image ( new ScratchImage );
-    HRESULT hr = LoadFromDDSFile( L"MULTIFRAME.TIF", WIC_FLAGS_ALL_FRAMES, &info, *image );
+    HRESULT hr = LoadFromDDSFile( L"MULTIFRAME.TIF",
+                     WIC_FLAGS_ALL_FRAMES, &info, *image );
     if ( FAILED(hr) )
         // error
 
@@ -79,7 +80,8 @@ You can also save data directly from memory without using the intermediate **Scr
     img.rowPitch = /*<number of bytes in a scanline of the source data>*/;
     img.slicePitch = /*<number of bytes in the entire 2D image>*/;
     img.pixels = /*<pointer to pixel data>*/;
-    HRESULT hr = SaveToWICFile( img, WIC_FLAGS_NONE, GetWICCodec(WIC_CODEC_JPEG), L"NEW_IMAGE.PNG" );
+    HRESULT hr = SaveToWICFile( img, WIC_FLAGS_NONE, GetWICCodec(WIC_CODEC_JPEG),
+                                L"NEW_IMAGE.PNG" );
     if ( FAILED(hr) )
         // error
 
