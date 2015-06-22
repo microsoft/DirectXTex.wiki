@@ -83,7 +83,7 @@ This function cannot operate directly on a planar format image. See [[ConvertToS
 
 # Release Notes
 
-The software based encoder for BC6H and BC7 is computationally expensive and can be quite slow. The DirectCompute based encoder which is much faster has been integrated into the DirectXTex library, but the standalone version is also available [url:http://code.msdn.microsoft.com/BC6HBC7-DirectCompute-35e8884a]
+The software based encoder for BC6H and BC7 is computationally expensive and can be quite slow. The DirectCompute based encoder which is much faster has been integrated into the DirectXTex library, but the standalone version is also available on [MSDN Code Gallery](http://code.msdn.microsoft.com/BC6HBC7-DirectCompute-35e8884a).
 
 # Threading
 
