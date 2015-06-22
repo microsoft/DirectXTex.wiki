@@ -34,6 +34,8 @@ If using ``TEX_FILTER_DEFAULT``, this routine will default to using FANT if usin
 
 This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
 
+This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
 The second version of _Resize_ is intended for working with 1D arrays, 2D arrays, cubemaps, and cubemap arrays with mipmaps.
 
 This function is implemented with both WIC and non-WIC code paths. The WIC code paths are used for > 8-bit color depth formats, sRGB color formats, or when WRAP/MIRROR semantics are requested.
