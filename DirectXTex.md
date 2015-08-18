@@ -79,7 +79,12 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 ### WIC helpers
 * [[GetWICCodec]] - Returns a WIC GUID for a given file container given a simple enumeration value. This function is optional and you can instead use the WIC container GUID directly instead.
 
-_This function exists to make it easier to use the WIC I/O DirectXTex functions without having to include the ``wincodec.h`` header globally._
+> This function exists to make it easier to use the WIC I/O DirectXTex functions without having to include the ``wincodec.h`` header globally.
+
+* **GetWICFactory** - Helper to obtain a WIC factory. If not already initialized, a new one is created.
+* **SetWICFactory** - Helper to set the WIC factory to use in _DirectXTex_.
+
+
 
 ### DXGI format tests
 * **IsValid** - Returns false if the DXGI format is unknown.
