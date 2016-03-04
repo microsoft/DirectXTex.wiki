@@ -48,6 +48,10 @@ Saves a single image or a set of images to a WIC-supported bitmap file. The call
 # Parameters
 For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
 
+For the metadata and loading functions, _getMQR_ is an optional callback. If it is non-null and the WIC container codec supports a metadata query reader, then the callback is triggered. This allows an application to extract additional metadata from the file that is otherwise unused by DirectXTex.
+
+For the saving functions, _setCustomProps_ is an optional callback. If it is non-null, then the callback is triggered so it can set additional WIC properties such as compression methods.
+
 # Examples
 
 This is a simple loading example. Since it only returns a single 2D image, the _TexMetadata_ info is redundant information.
@@ -63,6 +67,26 @@ This is a multi-image loading example which can load an array of 2D images.
     unique_ptr<ScratchImage> image ( new ScratchImage );
     HRESULT hr = LoadFromDDSFile( L"MULTIFRAME.TIF",
                      WIC_FLAGS_ALL_FRAMES, &info, *image );
+    if ( FAILED(hr) )
+        // error
+
+Here we provide an optional callback to check for the [System.Photo.Orientation](https://msdn.microsoft.com/en-us/library/windows/desktop/bb760505.aspx) metadata query property:
+
+    TexMetadata info;
+    unique_ptr<ScratchImage> image ( new ScratchImage );
+    uint16_t orientation = 1;
+    HRESULT hr = LoadFromWICFile( L"Image.JPG", WIC_FLAGS_NONE, &info, *image,
+                                  [&](IWICMetadataQueryReader* reader)
+                                  {
+                                      PROPVARIANT value;
+                                      PropVariantInit( &value );
+
+                                      if ( SUCCEEDED(reader->GetMetadataByName( L"System.Photo.Orientation", &value ) )
+                                           && value.vt == VT_UI2 )
+                                      {
+                                          orientation = value.uiVal;
+                                      }
+                                  } );
     if ( FAILED(hr) )
         // error
 
