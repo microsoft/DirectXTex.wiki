@@ -76,17 +76,19 @@ Here we provide an optional callback to check for the [System.Photo.Orientation]
     unique_ptr<ScratchImage> image ( new ScratchImage );
     uint16_t orientation = 1;
     HRESULT hr = LoadFromWICFile( L"Image.JPG", WIC_FLAGS_NONE, &info, *image,
-                                  [&](IWICMetadataQueryReader* reader)
-                                  {
-                                      PROPVARIANT value;
-                                      PropVariantInit( &value );
+                              [&](IWICMetadataQueryReader* reader)
+                              {
+                                  PROPVARIANT value;
+                                  PropVariantInit( &value );
 
-                                      if ( SUCCEEDED(reader->GetMetadataByName( L"System.Photo.Orientation", &value ) )
-                                           && value.vt == VT_UI2 )
-                                      {
-                                          orientation = value.uiVal;
-                                      }
-                                  } );
+                                  if ( SUCCEEDED(reader->GetMetadataByName( L"System.Photo.Orientation", &value ) )
+                                       && value.vt == VT_UI2 )
+                                  {
+                                      orientation = value.uiVal;
+                                  }
+
+                                  PropVariantClear( &value );
+                              } );
     if ( FAILED(hr) )
         // error
 
