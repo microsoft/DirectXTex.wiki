@@ -4,19 +4,23 @@ These functions use the Windows Imaging Component (WIC) to read or write an imag
 Returns the _TexMetadata_ from a WIC-supported bitmap file.
 
     HRESULT GetMetadataFromWICMemory( LPCVOID pSource, size_t size,
-        DWORD flags, TexMetadata& metadata );
+        DWORD flags, TexMetadata& metadata,
+        std::function<void DIRECTX_STD_CALLCONV(IWICMetadataQueryReader*)> getMQR = nullptr );
 
     HRESULT GetMetadataFromWICFile( LPCWSTR szFile,
-        DWORD flags, TexMetadata& metadata );
+        DWORD flags, TexMetadata& metadata,
+        std::function<void DIRECTX_STD_CALLCONV(IWICMetadataQueryReader*)> getMQR = nullptr );
 
 #LoadFromWICMemory,  LoadFromWICFile
 Loads a WIC-supported bitmap file.
 
     HRESULT LoadFromWICMemory( LPCVOID pSource, size_t size,
-        DWORD flags, TexMetadata* metadata, ScratchImage& image );
+        DWORD flags, TexMetadata* metadata, ScratchImage& image,
+        std::function<void DIRECTX_STD_CALLCONV(IWICMetadataQueryReader*)> getMQR = nullptr );
 
     HRESULT LoadFromWICFile( LPCWSTR szFile,
-        DWORD flags, TexMetadata* metadata, ScratchImage& image );
+        DWORD flags, TexMetadata* metadata, ScratchImage& image,
+        std::function<void DIRECTX_STD_CALLCONV(IWICMetadataQueryReader*)> getMQR = nullptr );
 
 #SaveToWICMemory, SaveToWICFile
 Saves a single image or a set of images to a WIC-supported bitmap file. The caller provides the desired WIC container format to use via _guidContainerFormat_ (see [[GetWICCodec]] for a helper). There is an optional _targetFormat_ to specify a desired WIC pixel format (which will result in an ``E_FAIL`` if not supported by the WIC codec)
