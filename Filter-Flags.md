@@ -15,7 +15,7 @@ This selects the filtering mode used for resizing and mipmap generation. In most
 
 # Dithering
 This selects the use of dithering for format conversions. By default it uses no dithering.
-* ``TEX_FILTER_DITHER`` 4x4 ordered dithering
+* ``TEX_FILTER_DITHER`` 4x4 [ordered dithering](https://en.wikipedia.org/wiki/Ordered_dithering)
 * ``TEX_FILTER_DITHER_DIFFUSION`` Error-diffusion dithering (aka [Floyd–Steinberg dithering](http://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering))
 
 # Wrap mode
