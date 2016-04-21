@@ -1,0 +1,690 @@
+//--------------------------------------------------------------------------------------
+// File: ddsdump.cpp
+//
+// DDS file content examination utility
+//
+// Copyright (c) Microsoft Corporation. All rights reserved.
+//--------------------------------------------------------------------------------------
+
+#include <windows.h>
+#include <ddraw.h>
+#include <stdio.h>
+#include <dxgiformat.h>
+#include <d3d11.h>
+#include "dds.h"
+
+#include <memory>
+
+using namespace DirectX;
+
+//---------------------------------------------------------------------------------
+struct handle_closer { void operator()(HANDLE h) { if (h) CloseHandle(h); } };
+
+typedef public std::unique_ptr<void, handle_closer> ScopedHandle;
+
+inline HANDLE safe_handle( HANDLE h ) { return (h == INVALID_HANDLE_VALUE) ? 0 : h; }
+
+//--------------------------------------------------------------------------------------
+struct DDPF
+{
+    DDS_PIXELFORMAT ddpf;
+    const char* name;
+};
+
+static const DDPF g_DDPF[] =
+{
+    { DDSPF_A8R8G8B8, "DXGI_FORMAT_B8G8R8A8_UNORM" },
+    { DDSPF_X8R8G8B8, "DXGI_FORMAT_B8G8R8X8_UNORM" },
+    { DDSPF_A8B8G8R8, "DXGI_FORMAT_R8G8B8A8_UNORM" },
+    { DDSPF_X8B8G8R8, "D3DFMT_X8B8G8R8" },
+    { DDSPF_G16R16, "DXGI_FORMAT_R16G16_UNORM" },
+    { DDSPF_R5G6B5, "DXGI_FORMAT_B5G6R5_UNORM" },
+    { DDSPF_A1R5G5B5, "DXGI_FORMAT_B5G5R5A1_UNORM" },
+    { DDSPF_A4R4G4B4, "DXGI_FORMAT_B4G4R4A4_UNORM" },
+    { DDSPF_R8G8B8, "D3DFMT_R8G8B8 (24bpp)" }, 
+    { DDSPF_A8, "DXGI_FORMAT_A8_UNORM" },
+    { DDSPF_V8U8, "DXGI_FORMAT_R8G8_SNORM" },
+    { DDSPF_Q8W8V8U8, "DXGI_FORMAT_R8G8B8A8_SNORM" },
+    { DDSPF_V16U16, "DXGI_FORMAT_R16G16_SNORM" },
+    { { sizeof(DDS_PIXELFORMAT), DDS_RGBA, 0, 32, 0x3ff00000,0x000ffc00,0x000003ff,0xc0000000 }, "DXGI_FORMAT_R10G10B10A2_UNORM" },
+    { { sizeof(DDS_PIXELFORMAT), DDS_RGBA, 0, 32, 0x000003ff,0x000ffc00,0x3ff00000,0xc0000000 }, "D3DFMT_A2R10G10B10" },
+    { { sizeof(DDS_PIXELFORMAT), DDS_RGB, 0, 32, 0xffffffff,0x00000000,0x00000000,0x00000000 }, "DXGI_FORMAT_R32_FLOAT" },
+    { { sizeof(DDS_PIXELFORMAT), DDS_RGB, 0, 16, 0x7c00,0x03e0,0x001f,0x0000 }, "D3DFMT_X1R5G5B5" },
+    { { sizeof(DDS_PIXELFORMAT), DDS_RGB, 0, 16, 0x0f00,0x00f0,0x000f,0x0000 }, "D3DFMT_X4R4G4B4" },
+    { { sizeof(DDS_PIXELFORMAT), DDS_RGB, 0, 16, 0x00e0,0x001c,0x0003,0xff00 }, "D3DFMT_A8R3G3B2" },
+    { { sizeof(DDS_PIXELFORMAT), DDS_RGB, 0, 8, 0xe0,0x1c,0x03,0x00 }, "D3DFMT_R3G3B2" },
+    { DDSPF_L8, "DXGI_FORMAT_R8_UNORM (L8)" },
+    { DDSPF_L16, "DXGI_FORMAT_R16_UNORM (L16)" },
+    { DDSPF_A8L8, "DXGI_FORMAT_R8G8_UNORM (A8L8)" },
+    { { sizeof(DDS_PIXELFORMAT), DDS_LUMINANCE, 0, 8, 0x0f, 0x00, 0x00, 0xf0  }, "D3DFMT_A4L4" },
+    { { sizeof(DDS_PIXELFORMAT), DDS_PAL8, 0, 16, 0,0,0,0}, "D3DFMT_A8P8" },
+    { { sizeof(DDS_PIXELFORMAT), DDS_PAL8, 0, 8, 0,0,0,0}, "D3DFMT_P8" },
+    { 0, 0 }
+};
+
+// TODO - DDPF_BUMPDUDV  D3DFMT_A2W10V10U10
+// TODO - DDPF_BUMPLUMINANCE  D3DFMT_L6V5U5, D3DFMT_X8L8V8U8
+
+struct FOURCCPF
+{
+    DWORD fourCC;
+    const char* name;
+};
+
+static const FOURCCPF g_FOURCCPF[] =
+{
+    { MAKEFOURCC('D','X','T','1'), "DXGI_FORMAT_BC1_UNORM" },
+    { MAKEFOURCC('D','X','T','3'), "DXGI_FORMAT_BC2_UNORM" },
+    { MAKEFOURCC('D','X','T','5'), "DXGI_FORMAT_BC3_UNORM" },
+    { MAKEFOURCC('D','X','T','2'), "D3DFMT_DXT2 (BC2)" },
+    { MAKEFOURCC('D','X','T','4'), "D3DFMT_DXT4 (BC3)" },
+    { MAKEFOURCC('B','C','4','U'), "DXGI_FORMAT_BC4_UNORM" },
+    { MAKEFOURCC('B','C','4','S'), "DXGI_FORMAT_BC4_SNORM" },
+    { MAKEFOURCC('B','C','5','U'), "DXGI_FORMAT_BC5_UNORM" },
+    { MAKEFOURCC('B','C','5','S'), "DXGI_FORMAT_BC5_SNORM" },
+    { MAKEFOURCC('R','G','B','G'), "DXGI_FORMAT_R8G8_B8G8_UNORM" },
+    { MAKEFOURCC('G','R','G','B'), "DXGI_FORMAT_G8R8_G8B8_UNORM" },
+    { MAKEFOURCC('A','T','I','1'), "DXGI_FORMAT_BC4_UNORM" },
+    { MAKEFOURCC('A','T','I','2'), "DXGI_FORMAT_BC5_UNORM" },
+    { MAKEFOURCC('U','Y','V','Y'), "D3DFMT_UYVY" },
+    { MAKEFOURCC('Y','U','Y','2'), "D3DFMT_YUY2" },
+    { 36, "DXGI_FORMAT_R16G16B16A16_UNORM" },
+    { 110, "DXGI_FORMAT_R16G16B16A16_SNORM" },
+    { 111, "DXGI_FORMAT_R16_FLOAT" },
+    { 112, "DXGI_FORMAT_R16G16_FLOAT" },
+    { 113, "DXGI_FORMAT_R16G16B16A16_FLOAT" },
+    { 114, "DXGI_FORMAT_R32_FLOAT" },
+    { 115, "DXGI_FORMAT_R32G32_FLOAT" },
+    { 116, "DXGI_FORMAT_R32G32B32A32_FLOAT" },
+    { 117, "D3DFMT_CxV8U8" },
+    { 438304850, "D3DFMT_LIN_DXT1 (Xbox 360)" },
+    { 2585788499, "D3DFMT_LIN_DXT2 (Xbox 360)" },
+    { 438304851, "D3DFMT_LIN_DXT3 (Xbox 360)" },
+    { 2585788500, "D3DFMT_LIN_DXT4 (Xbox 360)" },
+    { 438304852, "D3DFMT_LIN_DXT5 (Xbox 360)" },
+    { 438304890, "D3DFMT_LIN_DXT3A (Xbox 360)" },
+    { 438304891, "D3DFMT_LIN_DXT5A (Xbox 360)" },
+    { 438304881, "D3DFMT_LIN_DXN (Xbox 360)" },
+    { 438304892, "D3DFMT_LIN_CTX1 (Xbox 360)" },
+    { 405274700, "D3DFMT_LIN_G8R8_G8B8 (Xbox 360)" },
+    { 1512046668, "D3DFMT_LIN_UYVY (Xbox 360)" },
+    { 0, 0 }
+};
+
+//--------------------------------------------------------------------------------------
+static HRESULT LoadTextureDataFromFile( _In_z_ const wchar_t* fileName,
+                                        std::unique_ptr<uint8_t[]>& ddsData,
+                                        DDS_HEADER** header,
+                                        uint8_t** bitData,
+                                        size_t* bitSize
+                                      )
+{
+    // open the file
+#if (_WIN32_WINNT >= 0x0602 /*_WIN32_WINNT_WIN8*/)
+    ScopedHandle hFile( safe_handle( CreateFile2( fileName,
+                                                  GENERIC_READ,
+                                                  FILE_SHARE_READ,
+                                                  OPEN_EXISTING,
+                                                  nullptr ) ) );
+#else
+    ScopedHandle hFile( safe_handle( CreateFileW( fileName,
+                                                  GENERIC_READ,
+                                                  FILE_SHARE_READ,
+                                                  nullptr,
+                                                  OPEN_EXISTING,
+                                                  FILE_ATTRIBUTE_NORMAL,
+                                                  nullptr ) ) );
+#endif
+    if ( !hFile )
+        return HRESULT_FROM_WIN32( GetLastError() );
+
+    // Get the file size
+    LARGE_INTEGER FileSize = {0};
+
+#if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)
+    FILE_STANDARD_INFO fileInfo;
+    if ( !GetFileInformationByHandleEx( hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo) ) )
+    {
+        return HRESULT_FROM_WIN32( GetLastError() );
+    }
+    FileSize = fileInfo.EndOfFile;
+#else
+    GetFileSizeEx( hFile.get(), &FileSize );
+#endif
+
+    // File is too big for 32-bit allocation, so reject read
+    if( FileSize.HighPart > 0 )
+    {
+        return E_FAIL;
+    }
+
+    // Need at least enough data to fill the header and magic number to be a valid DDS
+    if( FileSize.LowPart < (sizeof(DDS_HEADER)+sizeof(DWORD)) )
+    {
+        return E_FAIL;
+    }
+
+    // create enough space for the file data
+    ddsData.reset( new uint8_t[ FileSize.LowPart ] );
+    if ( !ddsData )
+    {
+        return E_OUTOFMEMORY;
+    }
+
+    // read the data in
+    DWORD BytesRead = 0;
+    if( !ReadFile( hFile.get(), ddsData.get(), FileSize.LowPart, &BytesRead, NULL ) )
+    {
+        return HRESULT_FROM_WIN32( GetLastError() );
+    }
+
+    if( BytesRead < FileSize.LowPart )
+    {
+        return E_FAIL;
+    }
+
+    // DDS files always start with the same magic number ("DDS ")
+    uint32_t dwMagicNumber = *( const uint32_t* )( ddsData.get() );
+    if( dwMagicNumber != DDS_MAGIC )
+    {
+        return E_FAIL;
+    }
+
+    DDS_HEADER* hdr = reinterpret_cast<DDS_HEADER*>( ddsData.get() + sizeof( uint32_t ) );
+
+    // Verify header to validate DDS file
+    if( hdr->dwSize != sizeof(DDS_HEADER)
+        || hdr->ddspf.dwSize != sizeof(DDS_PIXELFORMAT) )
+    {
+        return E_FAIL;
+    }
+
+    ptrdiff_t offset = sizeof( uint32_t ) + sizeof( DDS_HEADER );
+
+    if (hdr->ddspf.dwFlags & DDS_FOURCC)
+    {
+        // Check for DX10 extension
+        if ( MAKEFOURCC( 'D', 'X', '1', '0' ) == hdr->ddspf.dwFourCC )
+        {
+            // Must be long enough for both headers and magic value
+            if (FileSize.LowPart < ( sizeof(DDS_HEADER) + sizeof(uint32_t) + sizeof(DDS_HEADER_DXT10) ) )
+            {
+                return E_FAIL;
+            }
+
+            offset += sizeof( DDS_HEADER_DXT10 );
+        }
+    }
+
+    // setup the pointers in the process request
+    *header = hdr;
+    *bitData = ddsData.get() + offset;
+    *bitSize = FileSize.LowPart - offset;
+
+    return S_OK;
+}
+
+#define HEADER_FLAGS(x,y) if ( header->dwFlags & (x)) { wprintf( y ); }
+#define SURFACE_FLAGS(x,y) if ( header->dwCaps & (x)) { wprintf( y ); }
+#define CUBEMAP_FLAGS(x,y) if ( header->dwCaps2 & (x)) { wprintf( y ); }
+#define CAPS3_FLAGS(x,y) if ( header->dwCaps3 & (x)) { wprintf( y ); }
+#define PF_FLAGS(x,y) if ( header->ddspf.dwFlags & (x)) { wprintf( y ); }
+#define ENUM_CASE(x) case x: wprintf( L#x ); break;
+#define MISC_FLAGS(x,y) if ( ext->miscFlag & (x)) { wprintf( y ); }
+
+void PrintDxgiFormat( DXGI_FORMAT format )
+{
+    switch ( static_cast<int>(format) )
+    {
+    ENUM_CASE( DXGI_FORMAT_R32G32B32A32_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_R32G32B32A32_FLOAT )
+    ENUM_CASE( DXGI_FORMAT_R32G32B32A32_UINT )
+    ENUM_CASE( DXGI_FORMAT_R32G32B32A32_SINT )
+    ENUM_CASE( DXGI_FORMAT_R32G32B32_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_R32G32B32_FLOAT )
+    ENUM_CASE( DXGI_FORMAT_R32G32B32_UINT )
+    ENUM_CASE( DXGI_FORMAT_R32G32B32_SINT )
+    ENUM_CASE( DXGI_FORMAT_R16G16B16A16_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_R16G16B16A16_FLOAT )
+    ENUM_CASE( DXGI_FORMAT_R16G16B16A16_UNORM )
+    ENUM_CASE( DXGI_FORMAT_R16G16B16A16_UINT )
+    ENUM_CASE( DXGI_FORMAT_R16G16B16A16_SNORM )
+    ENUM_CASE( DXGI_FORMAT_R16G16B16A16_SINT )
+    ENUM_CASE( DXGI_FORMAT_R32G32_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_R32G32_FLOAT )
+    ENUM_CASE( DXGI_FORMAT_R32G32_UINT )
+    ENUM_CASE( DXGI_FORMAT_R32G32_SINT )
+    ENUM_CASE( DXGI_FORMAT_R32G8X24_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_D32_FLOAT_S8X24_UINT )
+    ENUM_CASE( DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_X32_TYPELESS_G8X24_UINT )
+    ENUM_CASE( DXGI_FORMAT_R10G10B10A2_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_R10G10B10A2_UNORM )
+    ENUM_CASE( DXGI_FORMAT_R10G10B10A2_UINT )
+    ENUM_CASE( DXGI_FORMAT_R11G11B10_FLOAT )
+    ENUM_CASE( DXGI_FORMAT_R8G8B8A8_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_R8G8B8A8_UNORM )
+    ENUM_CASE( DXGI_FORMAT_R8G8B8A8_UNORM_SRGB )
+    ENUM_CASE( DXGI_FORMAT_R8G8B8A8_UINT )
+    ENUM_CASE( DXGI_FORMAT_R8G8B8A8_SNORM )
+    ENUM_CASE( DXGI_FORMAT_R8G8B8A8_SINT )
+    ENUM_CASE( DXGI_FORMAT_R16G16_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_R16G16_FLOAT )
+    ENUM_CASE( DXGI_FORMAT_R16G16_UNORM )
+    ENUM_CASE( DXGI_FORMAT_R16G16_UINT )
+    ENUM_CASE( DXGI_FORMAT_R16G16_SNORM )
+    ENUM_CASE( DXGI_FORMAT_R16G16_SINT )
+    ENUM_CASE( DXGI_FORMAT_R32_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_D32_FLOAT )
+    ENUM_CASE( DXGI_FORMAT_R32_FLOAT )
+    ENUM_CASE( DXGI_FORMAT_R32_UINT )
+    ENUM_CASE( DXGI_FORMAT_R32_SINT )
+    ENUM_CASE( DXGI_FORMAT_R24G8_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_D24_UNORM_S8_UINT )
+    ENUM_CASE( DXGI_FORMAT_R24_UNORM_X8_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_X24_TYPELESS_G8_UINT )
+    ENUM_CASE( DXGI_FORMAT_R8G8_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_R8G8_UNORM )
+    ENUM_CASE( DXGI_FORMAT_R8G8_UINT )
+    ENUM_CASE( DXGI_FORMAT_R8G8_SNORM )
+    ENUM_CASE( DXGI_FORMAT_R8G8_SINT )
+    ENUM_CASE( DXGI_FORMAT_R16_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_R16_FLOAT )
+    ENUM_CASE( DXGI_FORMAT_D16_UNORM )
+    ENUM_CASE( DXGI_FORMAT_R16_UNORM )
+    ENUM_CASE( DXGI_FORMAT_R16_UINT )
+    ENUM_CASE( DXGI_FORMAT_R16_SNORM )
+    ENUM_CASE( DXGI_FORMAT_R16_SINT )
+    ENUM_CASE( DXGI_FORMAT_R8_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_R8_UNORM )
+    ENUM_CASE( DXGI_FORMAT_R8_UINT )
+    ENUM_CASE( DXGI_FORMAT_R8_SNORM )
+    ENUM_CASE( DXGI_FORMAT_R8_SINT )
+    ENUM_CASE( DXGI_FORMAT_A8_UNORM )
+    ENUM_CASE( DXGI_FORMAT_R1_UNORM )
+    ENUM_CASE( DXGI_FORMAT_R9G9B9E5_SHAREDEXP )
+    ENUM_CASE( DXGI_FORMAT_R8G8_B8G8_UNORM )
+    ENUM_CASE( DXGI_FORMAT_G8R8_G8B8_UNORM )
+    ENUM_CASE( DXGI_FORMAT_BC1_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_BC1_UNORM )
+    ENUM_CASE( DXGI_FORMAT_BC1_UNORM_SRGB )
+    ENUM_CASE( DXGI_FORMAT_BC2_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_BC2_UNORM )
+    ENUM_CASE( DXGI_FORMAT_BC2_UNORM_SRGB )
+    ENUM_CASE( DXGI_FORMAT_BC3_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_BC3_UNORM )
+    ENUM_CASE( DXGI_FORMAT_BC3_UNORM_SRGB )
+    ENUM_CASE( DXGI_FORMAT_BC4_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_BC4_UNORM )
+    ENUM_CASE( DXGI_FORMAT_BC4_SNORM )
+    ENUM_CASE( DXGI_FORMAT_BC5_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_BC5_UNORM )
+    ENUM_CASE( DXGI_FORMAT_BC5_SNORM )
+    ENUM_CASE( DXGI_FORMAT_B5G6R5_UNORM )
+    ENUM_CASE( DXGI_FORMAT_B5G5R5A1_UNORM )
+    ENUM_CASE( DXGI_FORMAT_B8G8R8A8_UNORM )
+    ENUM_CASE( DXGI_FORMAT_B8G8R8X8_UNORM )
+    ENUM_CASE( DXGI_FORMAT_R10G10B10_XR_BIAS_A2_UNORM )
+    ENUM_CASE( DXGI_FORMAT_B8G8R8A8_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_B8G8R8A8_UNORM_SRGB )
+    ENUM_CASE( DXGI_FORMAT_B8G8R8X8_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_B8G8R8X8_UNORM_SRGB )
+    ENUM_CASE( DXGI_FORMAT_BC6H_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_BC6H_UF16 )
+    ENUM_CASE( DXGI_FORMAT_BC6H_SF16 )
+    ENUM_CASE( DXGI_FORMAT_BC7_TYPELESS )
+    ENUM_CASE( DXGI_FORMAT_BC7_UNORM )
+    ENUM_CASE( DXGI_FORMAT_BC7_UNORM_SRGB )
+    ENUM_CASE( DXGI_FORMAT_AYUV )
+    ENUM_CASE( DXGI_FORMAT_Y410 )
+    ENUM_CASE( DXGI_FORMAT_Y416 )
+    ENUM_CASE( DXGI_FORMAT_NV12 )
+    ENUM_CASE( DXGI_FORMAT_P010 )
+    ENUM_CASE( DXGI_FORMAT_P016 )
+    ENUM_CASE( DXGI_FORMAT_420_OPAQUE )
+    ENUM_CASE( DXGI_FORMAT_YUY2 )
+    ENUM_CASE( DXGI_FORMAT_Y210 )
+    ENUM_CASE( DXGI_FORMAT_Y216 )
+    ENUM_CASE( DXGI_FORMAT_NV11 )
+    ENUM_CASE( DXGI_FORMAT_AI44 )
+    ENUM_CASE( DXGI_FORMAT_IA44 )
+    ENUM_CASE( DXGI_FORMAT_P8 )
+    ENUM_CASE( DXGI_FORMAT_A8P8 )
+    ENUM_CASE( DXGI_FORMAT_B4G4R4A4_UNORM )
+    case 116: wprintf( L"DXGI_FORMAT_R10G10B10_7E3_A2_FLOAT [Xbox]" ); break;
+    case 117: wprintf( L"DXGI_FORMAT_R10G10B10_6E4_A2_FLOAT [Xbox]" ); break;
+    case 118: wprintf( L"DXGI_FORMAT_D16_UNORM_S8_UINT [Xbox]" ); break;
+    case 119: wprintf( L"DXGI_FORMAT_R16_UNORM_X8_TYPELESS [Xbox]" ); break;
+    case 120: wprintf( L"DXGI_FORMAT_X16_TYPELESS_G8_UINT [Xbox]" ); break;
+    case 130: wprintf( L"DXGI_FORMAT_P208" ); break;
+    case 131: wprintf( L"DXGI_FORMAT_V208" ); break;
+    case 132: wprintf( L"DXGI_FORMAT_V408" ); break;
+    case 189: wprintf( L"DXGI_FORMAT_R10G10B10_SNORM_A2_UNORM [Xbox]" ); break;
+    case 190: wprintf( L"DXGI_FORMAT_R4G4_UNORM [Xbox]" ); break;
+
+    default:
+        wprintf( L"UNKNOWN" );
+        break;
+    }
+}
+
+void OutputHeader( const DDS_HEADER *header, const wchar_t *fname )
+{
+    wprintf( L"DDS %ls\nFlags %08x: ", fname, header->dwFlags );
+
+    HEADER_FLAGS( DDSD_CAPS, L"CAPS " )
+    HEADER_FLAGS( DDSD_HEIGHT, L"HEIGHT " )
+    HEADER_FLAGS( DDSD_WIDTH, L"WIDTH " )
+    HEADER_FLAGS( DDSD_PITCH, L"PITCH " )
+    HEADER_FLAGS( DDSD_PIXELFORMAT, L"PIXELFORMAT " )
+    HEADER_FLAGS( DDSD_MIPMAPCOUNT, L"MIPMAPCOUNT " )
+    HEADER_FLAGS( DDSD_LINEARSIZE, L"LINEARSIZE " )
+    HEADER_FLAGS( DDSD_DEPTH, L"DEPTH ")
+
+    HEADER_FLAGS( DDSD_BACKBUFFERCOUNT, L"BACKBUFFERCOUNT! " )
+    HEADER_FLAGS( DDSD_ZBUFFERBITDEPTH, L"ZBUFFERBITDEPTH! " )
+    HEADER_FLAGS( DDSD_ALPHABITDEPTH, L"ALPHABITDEPTH! ")
+    HEADER_FLAGS( DDSD_LPSURFACE, L"LPSURFACE! " )
+    HEADER_FLAGS( DDSD_CKDESTOVERLAY, L"CKDESTOVERLAY! " )
+    HEADER_FLAGS( DDSD_CKDESTBLT, L"CKDESTBLT! " )
+    HEADER_FLAGS( DDSD_CKSRCOVERLAY, L"CKSRCOVERLAY! " )
+    HEADER_FLAGS( DDSD_CKSRCBLT, L"CKSRCBLT! " )
+    HEADER_FLAGS( DDSD_REFRESHRATE, L"REFRESHRATE! " )
+    HEADER_FLAGS( DDSD_TEXTURESTAGE, L"TEXTURESTAGE! " )
+    HEADER_FLAGS( DDSD_FVF, L"FVF! " )
+    HEADER_FLAGS( DDSD_SRCVBHANDLE, L"SRCVBHANDLE! " )
+
+    wprintf( L"\n" );
+
+    if ( header->dwFlags & DDSD_DEPTH )
+        wprintf( L"%u x %u x %u\n", header->dwWidth, header->dwHeight, header->dwDepth );
+    else
+        wprintf( L"%u x %u\n", header->dwWidth, header->dwHeight );
+
+    wprintf( L"%ls: %u\n", (header->dwFlags & DDSD_LINEARSIZE) ? L"Linear Size" : L"Pitch", header->dwPitchOrLinearSize );
+
+    wprintf( L"Mipmap count: %u\n", header->dwMipMapCount );
+
+    // Some DDS files are missing the DDSD_CAPS flag, so always dump these
+    {
+       // dwCaps
+       if ( header->dwCaps != 0 )
+       {
+           wprintf( L"Surface flags: %08x: ", header->dwCaps );
+
+           SURFACE_FLAGS( DDSCAPS_COMPLEX, L"COMPLEX " )
+           SURFACE_FLAGS( DDSCAPS_TEXTURE, L"TEXTURE " )
+           SURFACE_FLAGS( DDSCAPS_MIPMAP, L"MIPMAP " )
+           SURFACE_FLAGS( DDSCAPS_ALPHA, L"ALPHA " )
+
+           SURFACE_FLAGS( DDSCAPS_BACKBUFFER, L"BACKBUFFER! " )
+           SURFACE_FLAGS( DDSCAPS_FLIP, L"FLIP! " )
+           SURFACE_FLAGS( DDSCAPS_FRONTBUFFER, L"FRONTBUFFER! " )
+           SURFACE_FLAGS( DDSCAPS_OFFSCREENPLAIN, L"OFFSCREENPLAIN! " )
+           SURFACE_FLAGS( DDSCAPS_OVERLAY, L"OVERLAY! " )
+           SURFACE_FLAGS( DDSCAPS_PALETTE, L"PALETTE! " )
+           SURFACE_FLAGS( DDSCAPS_PRIMARYSURFACE, L"PRIMARYSURFACE! " )
+           SURFACE_FLAGS( DDSCAPS_SYSTEMMEMORY, L"SYSMEM! " )
+           SURFACE_FLAGS( DDSCAPS_3DDEVICE, L"3DDEVICE! " )
+           SURFACE_FLAGS( DDSCAPS_VIDEOMEMORY, L"VIDMEM! " )
+           SURFACE_FLAGS( DDSCAPS_VISIBLE, L"VISIBILE! " )
+           SURFACE_FLAGS( DDSCAPS_WRITEONLY, L"WRITEONLY! " )
+           SURFACE_FLAGS( DDSCAPS_ZBUFFER, L"ZBUFFER! " )
+           SURFACE_FLAGS( DDSCAPS_OWNDC, L"OWNDC! " )
+           SURFACE_FLAGS( DDSCAPS_LIVEVIDEO, L"LIVEVIDEO! " )
+           SURFACE_FLAGS( DDSCAPS_HWCODEC, L"HWCODEC! " )
+           SURFACE_FLAGS( DDSCAPS_MODEX, L"MODEX! " )
+           SURFACE_FLAGS( DDSCAPS_ALLOCONLOAD, L"ALLOCONLOAD! " )
+           SURFACE_FLAGS( DDSCAPS_VIDEOPORT, L"VIDEOPORT! " )
+           SURFACE_FLAGS( DDSCAPS_LOCALVIDMEM, L"LOCALVIDMEM! " )
+           SURFACE_FLAGS( DDSCAPS_NONLOCALVIDMEM, L"NONLOCALVIDMEM! " )
+           SURFACE_FLAGS( DDSCAPS_STANDARDVGAMODE, L"VGAMODE! " )
+           SURFACE_FLAGS( DDSCAPS_OPTIMIZED, L"OPTIMIZED! " )
+
+           SURFACE_FLAGS( DDSCAPS_RESERVED1, L"RESERVED1! " )
+           SURFACE_FLAGS( DDSCAPS_RESERVED2, L"RESERVED2! " )
+           SURFACE_FLAGS( DDSCAPS_RESERVED3, L"RESERVED3! " )
+
+           wprintf( L"\n" );
+       }
+
+       // dwCaps2
+       if ( header->dwCaps2 != 0 )
+       {
+           wprintf( L"Cubemap flags: %08x: ", header->dwCaps2 );
+
+           CUBEMAP_FLAGS( DDSCAPS2_CUBEMAP, L"CUBEMAP " )
+           CUBEMAP_FLAGS( DDSCAPS2_CUBEMAP_POSITIVEX, L"POSX " )
+           CUBEMAP_FLAGS( DDSCAPS2_CUBEMAP_POSITIVEY, L"POSY " )
+           CUBEMAP_FLAGS( DDSCAPS2_CUBEMAP_POSITIVEZ, L"POSZ " )
+           CUBEMAP_FLAGS( DDSCAPS2_CUBEMAP_NEGATIVEX, L"NEGX " )
+           CUBEMAP_FLAGS( DDSCAPS2_CUBEMAP_NEGATIVEY, L"NEGY " )
+           CUBEMAP_FLAGS( DDSCAPS2_CUBEMAP_NEGATIVEZ, L"NEGZ " )
+
+           CUBEMAP_FLAGS( DDSCAPS2_VOLUME, L"VOLUME " )
+
+           CUBEMAP_FLAGS( DDSCAPS2_HINTDYNAMIC, L"HINTDYNAMIC! " )
+           CUBEMAP_FLAGS( DDSCAPS2_HINTSTATIC, L"HINTSTATIC! " )
+           CUBEMAP_FLAGS( DDSCAPS2_TEXTUREMANAGE, L"TEXTUREMANAGE! " )
+           CUBEMAP_FLAGS( DDSCAPS2_OPAQUE, L"OPAQUE! " )
+           CUBEMAP_FLAGS( DDSCAPS2_HINTANTIALIASING, L"HINTAA! " )
+           CUBEMAP_FLAGS( DDSCAPS2_MIPMAPSUBLEVEL, L"MIPMAPSUBLEVEL! " )
+           CUBEMAP_FLAGS( DDSCAPS2_D3DTEXTUREMANAGE, L"D3DTXTMANAGE! " )
+           CUBEMAP_FLAGS( DDSCAPS2_DONOTPERSIST, L"DONOTPERSIST! " )
+           CUBEMAP_FLAGS( DDSCAPS2_STEREOSURFACELEFT, L"STEREOL!" )
+           CUBEMAP_FLAGS( DDSCAPS2_NOTUSERLOCKABLE, L"NOTUSERLOCKABLE! " )
+           CUBEMAP_FLAGS( DDSCAPS2_POINTS, L"POINTS! " )
+           CUBEMAP_FLAGS( DDSCAPS2_RTPATCHES, L"RTPATCHES! " )
+           CUBEMAP_FLAGS( DDSCAPS2_NPATCHES, L"NPATCHES! " )
+           CUBEMAP_FLAGS( DDSCAPS2_DISCARDBACKBUFFER, L"DISCARDBACKBUFFER! " )
+           CUBEMAP_FLAGS( DDSCAPS2_ENABLEALPHACHANNEL, L"ENABLEALPHA! " )
+           CUBEMAP_FLAGS( DDSCAPS2_EXTENDEDFORMATPRIMARY, L"EXTFMTPRIMARY! " )
+           CUBEMAP_FLAGS( DDSCAPS2_ADDITIONALPRIMARY, L"ADDITIONALPRIMARY! " )
+
+           CUBEMAP_FLAGS( DDSCAPS2_RESERVED1, L"RESERVED1! " )
+           CUBEMAP_FLAGS( DDSCAPS2_RESERVED2, L"RESERVED2! " )
+           CUBEMAP_FLAGS( DDSCAPS2_RESERVED3, L"RESERVED3! " )
+           CUBEMAP_FLAGS( DDSCAPS2_RESERVED4, L"RESERVED4! " )
+
+           wprintf( L"\n" );
+       }
+
+       if ( header->dwCaps3 != 0 )
+       {
+           wprintf( L"Caps3 flags: %08x:", header->dwCaps3 );
+
+           CAPS3_FLAGS( DDSCAPS3_LIGHTWEIGHTMIPMAP, L"LWMIPMAP! " )
+           CAPS3_FLAGS( DDSCAPS3_AUTOGENMIPMAP, L"AUTOGEN! " )
+           CAPS3_FLAGS( DDSCAPS3_DMAP, L"DMAP! " )
+           CAPS3_FLAGS( DDSCAPS3_CREATESHAREDRESOURCE, L"CREATESHARED! " )
+           CAPS3_FLAGS( DDSCAPS3_READONLYRESOURCE, L"RO! " )
+           CAPS3_FLAGS( DDSCAPS3_OPENSHAREDRESOURCE, L"OPENSHARED! " )
+
+           CAPS3_FLAGS( DDSCAPS3_RESERVED1, L"RESERVED1! " )
+           CAPS3_FLAGS( DDSCAPS3_RESERVED2, L"RESERVED2! " )
+
+           wprintf( L"\n" );
+       }
+
+       if ( header->dwCaps4 != 0 )
+           wprintf( L"Caps4 flags: %08x\n", header->dwCaps4 );
+    }
+
+    bool dx10ext = false;
+
+    // Some DDS files are missing the DDSD_PIXELFORMAT flag, so always dump these
+    {
+        wprintf( L"PIXELFORMAT: %08x: ", header->ddspf.dwFlags );
+
+        PF_FLAGS( DDPF_ALPHAPIXELS, L"ALPHAPIXELS " )
+        PF_FLAGS( DDPF_ALPHA, L"ALPHA " )
+        PF_FLAGS( DDPF_FOURCC, L"FOURCC " )
+        PF_FLAGS( DDPF_RGB, L"RGB " )
+        PF_FLAGS( DDPF_LUMINANCE, L"LUMINANCE " )
+        PF_FLAGS( DDPF_PALETTEINDEXED8, L"PAL8 " )
+        PF_FLAGS( DDPF_YUV, L"YUV " )
+
+        PF_FLAGS( DDPF_PALETTEINDEXED4, L"PALI4! " )
+        PF_FLAGS( DDPF_PALETTEINDEXEDTO8, L"PALTO8! " )
+        PF_FLAGS( DDPF_COMPRESSED, L"COMPRESSED! " )
+        PF_FLAGS( DDPF_RGBTOYUV, L"RGB2YUV! " )
+        PF_FLAGS( DDPF_ZBUFFER, L"ZBUFFER! " )
+        PF_FLAGS( DDPF_PALETTEINDEXED1, L"PAL1! " )
+        PF_FLAGS( DDPF_PALETTEINDEXED2, L"PAL2! " )
+        PF_FLAGS( DDPF_ZPIXELS, L"ZPIXELS! " )
+        PF_FLAGS( DDPF_STENCILBUFFER, L"STENCIL! " )
+        PF_FLAGS( DDPF_ALPHAPREMULT, L"APREMULT! " )
+        PF_FLAGS( DDPF_BUMPLUMINANCE, L"BUMPLUMINANCE! " )
+        PF_FLAGS( DDPF_BUMPDUDV, L"BUMPDUDV! " )
+
+        wprintf( L"\n" );
+
+        if ( header->ddspf.dwFlags & DDPF_FOURCC )
+        {
+            wprintf( L"FourCC = %u '%c%c%c%c'\n", header->ddspf.dwFourCC,
+                    (char)(header->ddspf.dwFourCC & 0xff),
+                    (char)((header->ddspf.dwFourCC >> 8) & 0xff),
+                    (char)((header->ddspf.dwFourCC >> 16) & 0xff),
+                    (char)((header->ddspf.dwFourCC >> 24) & 0xff) );
+
+            if ( header->ddspf.dwFourCC == MAKEFOURCC( 'D', 'X', '1', '0' ) )
+               dx10ext = true;
+        }
+
+        if ( header->ddspf.dwRGBBitCount != 0 )
+        {
+            wprintf( L"bitCount %u\nR: %08x G: %08x B: %08x A: %08x\n",
+                     header->ddspf.dwRGBBitCount,
+                     header->ddspf.dwRBitMask,
+                     header->ddspf.dwGBitMask,
+                     header->ddspf.dwBBitMask,
+                     header->ddspf.dwABitMask );
+        }
+    }
+
+    if ( dx10ext )
+    {
+        auto ext = reinterpret_cast<const DDS_HEADER_DXT10*>( (char*)header + sizeof(DDS_HEADER) );
+
+        wprintf( L"dxgiFormat = %u: ", ext->dxgiFormat );
+
+        PrintDxgiFormat( ext->dxgiFormat );
+
+        wprintf( L"\nresourceDim = %u: ", ext->resourceDimension );
+
+        switch ( ext->resourceDimension )
+        {
+        ENUM_CASE( DDS_DIMENSION_TEXTURE1D )
+        ENUM_CASE( DDS_DIMENSION_TEXTURE2D )
+        ENUM_CASE( DDS_DIMENSION_TEXTURE3D )
+        case 1:
+            wprintf( L"BUFFER!" );
+            break;
+        default:
+            wprintf( L"UNKNOWN!" );
+            break;
+        }
+
+        wprintf( L"\n" );
+
+        if ( ext->miscFlag != 0 )
+        { 
+            wprintf( L"miscFlag = %08x: ", ext->miscFlag );
+
+            // These match D3D11 and D3D10
+            MISC_FLAGS( D3D11_RESOURCE_MISC_GENERATE_MIPS , L"GENMIPS " );
+            MISC_FLAGS( D3D11_RESOURCE_MISC_SHARED, L"SHARED " );
+            MISC_FLAGS( D3D11_RESOURCE_MISC_TEXTURECUBE, L"TEXTURECUBE " );
+
+            // These are difference between D3D11 and D3D10
+            MISC_FLAGS( D3D11_RESOURCE_MISC_SHARED_KEYEDMUTEX, L"MISCKEYEDMUTEX! " );
+            MISC_FLAGS( D3D11_RESOURCE_MISC_GDI_COMPATIBLE, L"GDICOMPAT! " );
+
+            wprintf( L"\n" );
+        }
+
+        wprintf( L"arraySize = %u\n", ext->arraySize );
+
+        if ( ext->miscFlags2 )
+        {
+            wprintf( L"miscFlags2 = %08x ", ext->miscFlags2 );
+
+            switch( ext->miscFlags2 & DDS_MISC_FLAGS2_ALPHA_MODE_MASK )
+            {
+            case DDS_ALPHA_MODE_STRAIGHT:      wprintf( L"ALPHASTRAIGHT " ); break;
+            case DDS_ALPHA_MODE_PREMULTIPLIED: wprintf( L"PMALPHA " ); break;
+            case DDS_ALPHA_MODE_OPAQUE:        wprintf( L"ALPHAOPAQUE " ); break;
+            case DDS_ALPHA_MODE_CUSTOM:        wprintf( L"ALPHACUSTOM " ); break;
+            }
+
+            wprintf( L"\n" );
+        }
+    }
+    else if ( header->ddspf.dwFlags & DDPF_FOURCC )
+    {
+        for( int j=0; j < _countof(g_FOURCCPF); ++j )
+        {
+            const FOURCCPF* entry = &g_FOURCCPF[j];
+            if ( entry->fourCC == header->ddspf.dwFourCC )
+            {
+                wprintf( L"%hs\n", entry->name );
+                break;
+            }
+        }
+    }
+    else
+    {
+        for( int j=0; j < _countof(g_DDPF); ++j )
+        {
+            const DDPF* entry = &g_DDPF[j];
+            if ( header->ddspf.dwFlags & entry->ddpf.dwFlags )
+            {
+                if ( header->ddspf.dwFlags & DDS_PAL8 )
+                {
+                    if ( header->ddspf.dwRGBBitCount == entry->ddpf.dwRGBBitCount )
+                    {
+                        wprintf( L"%hs\n", entry->name );
+                        break;
+                    }
+                }
+                else
+                {
+                    if ( header->ddspf.dwRBitMask == entry->ddpf.dwRBitMask
+                         && header->ddspf.dwGBitMask == entry->ddpf.dwGBitMask
+                         && header->ddspf.dwBBitMask == entry->ddpf.dwBBitMask
+                         && header->ddspf.dwABitMask == entry->ddpf.dwABitMask )
+                    {
+                        wprintf( L"%hs\n", entry->name );
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+int __cdecl wmain( int argc, wchar_t *argv[ ], wchar_t *envp[ ]  )
+{
+    UNREFERENCED_PARAMETER( envp );
+    if ( argc != 2 )
+    {
+       wprintf( L"Usage: %ls [filename]\n", argv[0] );
+       return -1;
+    }
+ 
+    DDS_HEADER* header = nullptr;
+    uint8_t* bitData = nullptr;
+    size_t bitSize = 0;
+
+    std::unique_ptr<uint8_t[]> ddsData;
+    HRESULT hr = LoadTextureDataFromFile( argv[1], ddsData, &header, &bitData, &bitSize );
+    if(FAILED(hr))
+    {
+        wprintf( L"ERROR: failed to load %ls\n", argv[1] );
+        return -1;
+    }
+
+    OutputHeader( header, argv[1] );
+
+    return 0;
+}
