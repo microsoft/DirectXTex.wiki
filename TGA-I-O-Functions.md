@@ -39,7 +39,7 @@ For the load functions, the _metadata_ parameter can be nullptr as this informat
 # Examples
 This is a simple loading example. The ``TGA`` format cannot contain complicated multi-image formats, so the _TexMetadata_ info is redundant information.
 
-    unique_ptr<ScratchImage> image ( new ScratchImage );
+    auto image = std::make_unique<ScratchImage>();
     HRESULT hr = LoadFromTGAFile( L"ROCKS.TGA", nullptr, *image );
     if ( FAILED(hr) )
         // error
