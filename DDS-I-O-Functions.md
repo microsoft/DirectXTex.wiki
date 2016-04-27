@@ -40,7 +40,7 @@ For the load functions, the _metadata_ parameter can be nullptr as this informat
 This is a simple loading example. A ``DDS`` file can potentially include any kind of Direct3D resource in any DXGI format, so the _TexMetadata_ info is needed to understand the full content of the file.
 
     TexMetadata info;
-    unique_ptr<ScratchImage> image ( new ScratchImage );
+    auto image = std::make_unique<ScratchImage>();
     HRESULT hr = LoadFromDDSFile( L"TEXTURE.DDS",
         DDS_FLAGS_NONE, &info, *image );
     if ( FAILED(hr) )
