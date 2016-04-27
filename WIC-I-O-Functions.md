@@ -64,7 +64,7 @@ This is a simple loading example. Since it only returns a single 2D image, the _
 This is a multi-image loading example which can load an array of 2D images.
 
     TexMetadata info;
-    unique_ptr<ScratchImage> image ( new ScratchImage );
+    auto image = std::make_unique<ScratchImage>();
     HRESULT hr = LoadFromDDSFile( L"MULTIFRAME.TIF",
                      WIC_FLAGS_ALL_FRAMES, &info, *image );
     if ( FAILED(hr) )
@@ -73,7 +73,7 @@ This is a multi-image loading example which can load an array of 2D images.
 Here we provide an optional callback to check for the [System.Photo.Orientation](https://msdn.microsoft.com/en-us/library/windows/desktop/bb760505.aspx) metadata query property:
 
     TexMetadata info;
-    unique_ptr<ScratchImage> image ( new ScratchImage );
+    auto image = std::make_unique<ScratchImage>();
     uint16_t orientation = 1;
     HRESULT hr = LoadFromWICFile( L"Image.JPG", WIC_FLAGS_NONE, &info, *image,
                               [&](IWICMetadataQueryReader* reader)
