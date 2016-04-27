@@ -56,7 +56,7 @@ For the saving functions, _setCustomProps_ is an optional callback. If it is non
 
 This is a simple loading example. Since it only returns a single 2D image, the _TexMetadata_ info is redundant information.
 
-    unique_ptr<ScratchImage> image ( new ScratchImage );
+    auto image = std::make_unique<ScratchImage>();
     HRESULT hr = LoadFromWICFile( L"WINLOGO.BMP", WIC_FLAGS_NONE, nullptr, *image );
     if ( FAILED(hr) )
         // error
