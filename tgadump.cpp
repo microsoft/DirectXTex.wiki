@@ -87,7 +87,7 @@ struct TGA_EXTENSION
 #define SAFE_DELETE_ARRAY(x) delete [] x
 
 //--------------------------------------------------------------------------------------
-static HRESULT LoadTextureDataFromFile( __in_z const WCHAR* szFileName, BYTE** ppHeapData,
+static HRESULT LoadTextureDataFromFile( __in_z const wchar_t* szFileName, BYTE** ppHeapData,
                                         TGA_HEADER** ppHeader, CHAR** ppId, TGA_FOOTER** ppFooter, TGA_EXTENSION** ppExt )
 
 {
