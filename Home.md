@@ -47,3 +47,7 @@ The various video independent hardware vendors (IHVs) have their own texture too
 [NVIDIA Texture Tools for Adobe Photoshop](https://developer.nvidia.com/nvidia-texture-tools-adobe-photoshop)
 
 _Note that the NVIDIA tools haven't been updated in some time, and are currently missing support for the DX10 header extension, BC6H, and BC7._
+
+# Credits
+
+The DirectXTex library is the work of Chuck Walbourn, with contributions from Matt Lee, Craig Peeper, and the numerous other Microsoft engineers who developed the D3DX utility over the years.
