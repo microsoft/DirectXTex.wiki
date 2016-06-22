@@ -9,10 +9,9 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     [-srgb | -srgbi | -srgbo] [-px  string] [-sx string] [-o directory]
     [-ft file-type] [-hflip] [-vflip] [-sepalpha] [-wrap | -mirror]
     [-pmalpha] [-fl feature-level] [-pow2] [-tu | -tf] [-dword] [-xlum]
-    [-dx10]  [-nologo] [-singleproc] [-nogpu] [-aw number] [-nmap flags]
-    [-nmapamp number] [-bcuniform] [-bcmax] [-bcdither]
-    [-wicq number] [-wiclossless]
-    [-timing]
+    [-dx10]  [-nologo] [-singleproc] [-nogpu] [-aw number]
+    [-nmap flags] [-nmapamp number] [-bcuniform] [-bcmax] [-bcdither]
+    [-wicq number] [-wiclossless] [-timing]
     <file-name(s)>
 
 The file-name parameter indicates the file(s) to convert.
