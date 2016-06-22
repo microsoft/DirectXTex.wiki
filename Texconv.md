@@ -10,7 +10,9 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     [-ft file-type] [-hflip] [-vflip] [-sepalpha] [-wrap | -mirror]
     [-pmalpha] [-fl feature-level] [-pow2] [-tu | -tf] [-dword] [-xlum]
     [-dx10]  [-nologo] [-singleproc] [-nogpu] [-aw number] [-nmap flags]
-    [-nmapamp number] [-bcuniform] [-bcmax] [-bcdither] [-timing]
+    [-nmapamp number] [-bcuniform] [-bcmax] [-bcdither]
+    [-wicq number] [-wiclossless]
+    [-timing]
     <file-name(s)>
 
 The file-name parameter indicates the file(s) to convert.
@@ -34,7 +36,7 @@ The optional command-line switches are described in the following table.
 
 * **-o _directory_**: Output directory. 
 
-* **-ft _file-type_**: A file type for the output texture. Use one of the following: ``bmp``, ``dds``, ``jpg``, ``png``, or ``tiff``. The default value is ``dds``. 
+* **-ft _file-type_**: A file type for the output texture. Use one of the following: ``bmp``, ``dds``, ``jpeg``, ``png``, ``tiff``, or ``jxr``. The default value is ``dds``. 
 
 * **-hflip**: Perform horizonal flip of image 
 * **-vflip**: Perform horizonal flip of image 
@@ -80,6 +82,10 @@ The optional command-line switches are described in the following table.
 * **-bcuniform** Uses uniform weighting rather than perceptual (BC1-BC3)
 * **-bcmax** Uses maximum compression (BC7: enables mode 0 & 2 usage)
 * **-bcdither** Uses dithering (BC1-BC3)
+
+* **-wicq _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, and ``jxr``.
+
+* **-wiclossless**: Enable lossless encoding when encoding WIC images. Applies to ``jpg``, ``tiff``, and ``jxr``.
 
 * **-timing**: Displays compression timing information
 
