@@ -14,7 +14,9 @@
 
 # Related Projects
 
-[DirectX Tool Kit](https://github.com/Microsoft/DirectXTK)
+[DirectX Tool Kit for DirectX 11](https://github.com/Microsoft/DirectXTK)
+
+[DirectX Tool Kit for DirectX 12](https://github.com/Microsoft/DirectXTK12)
 
 [DirectXMesh](https://github.com/Microsoft/DirectXMesh)
 
