@@ -8,7 +8,7 @@ This selects the filtering mode used for resizing and mipmap generation. In most
 * ``TEX_FILTER_LINEAR`` Bilinear/Trilinear interpolation
 * ``TEX_FILTER_CUBIC`` Bicubic/Tricubic interpoloation
 * ``TEX_FILTER_FANT`` Fant which is euivalent to a box filter for down-scaling.
-* ``TEX_FILTER_BOX`` Box filter (alias for Fant since they are equivalent for down-scaling).
+* ``TEX_FILTER_BOX`` Box filter (alias for Fant since they are equivalent for down-scaling). When using the non-WIC codepaths, Box filter fails if the texture is not a power of 2 in width & height.
 * ``TEX_FILTER_TRIANGLE`` Finite low-pass triangle filter.
 
 > The legacy D3DX library implemented Point, Linear, Box, and Triangle.
