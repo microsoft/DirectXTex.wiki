@@ -89,6 +89,8 @@ The optional command-line switches are described in the following table.
 
 * **-timing**: Displays compression timing information
 
+> Run without any command-line options for a full list of options.
+
 # Examples
 Open a [Command Prompt](http://windows.microsoft.com/en-us/windows/command-prompt-faq), and change to the directory containing Texconv.exe (i.e. `...\DirectXTex\Texconv\Release`)
 
