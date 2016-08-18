@@ -9,7 +9,7 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     [-srgb | -srgbi | -srgbo] [-px  string] [-sx string] [-o directory]
     [-ft file-type] [-hflip] [-vflip] [-sepalpha] [-wrap | -mirror]
     [-pmalpha] [-fl feature-level] [-pow2] [-tu | -tf] [-dword] [-xlum]
-    [-dx10]  [-nologo] [-singleproc] [-nogpu] [-aw number]
+    [-dx10]  [-nologo] [-singleproc] [-gpu number] [-nogpu] [-aw number]
     [-nmap flags] [-nmapamp number] [-bcuniform] [-bcmax] [-bcdither]
     [-wicq number] [-wiclossless] [-timing]
     <file-name(s)>
@@ -62,6 +62,7 @@ The optional command-line switches are described in the following table.
 
 * **-singleproc**: If the DirectXTex library and the texconv utility are built with OpenMP enabled, by default the tool will use multi-threading for CPU-based compression of BC6H and BC7 formats to spread the compression work across multiple cores. This flag disables this behavior forcing it to remain on a single core. 
 
+* **-gpu** _adapterIndex_: When compressing BC6H / BC7 content, texconv will use DirectCompute on the GPU at the given index if available. The default is 0 which is the default adapter.
 * **-nogpu**: When compressing BC6H / BC7 content, texconv will use DirectCompute on the GPU if available. Use of this flag forces texconv to always use the software codec instead. 
 * **-aw _number_**: Provides an alpha weighting to use with the error metric for the BC7 GPU compressor. Defaults to 1.0.
 
