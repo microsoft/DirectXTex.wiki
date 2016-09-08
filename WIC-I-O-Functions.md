@@ -3,22 +3,22 @@ These functions use the Windows Imaging Component (WIC) to read or write an imag
 #GetMetadataFromWICMemory, GetMetadataFromWICFile
 Returns the _TexMetadata_ from a WIC-supported bitmap file.
 
-    HRESULT GetMetadataFromWICMemory( LPCVOID pSource, size_t size,
+    HRESULT GetMetadataFromWICMemory( const void* pSource, size_t size,
         DWORD flags, TexMetadata& metadata,
         std::function<void DIRECTX_STD_CALLCONV(IWICMetadataQueryReader*)> getMQR = nullptr );
 
-    HRESULT GetMetadataFromWICFile( LPCWSTR szFile,
+    HRESULT GetMetadataFromWICFile( const wchar_t* szFile,
         DWORD flags, TexMetadata& metadata,
         std::function<void DIRECTX_STD_CALLCONV(IWICMetadataQueryReader*)> getMQR = nullptr );
 
 #LoadFromWICMemory,  LoadFromWICFile
 Loads a WIC-supported bitmap file.
 
-    HRESULT LoadFromWICMemory( LPCVOID pSource, size_t size,
+    HRESULT LoadFromWICMemory( const void* pSource, size_t size,
         DWORD flags, TexMetadata* metadata, ScratchImage& image,
         std::function<void DIRECTX_STD_CALLCONV(IWICMetadataQueryReader*)> getMQR = nullptr );
 
-    HRESULT LoadFromWICFile( LPCWSTR szFile,
+    HRESULT LoadFromWICFile( const wchar_t* szFile,
         DWORD flags, TexMetadata* metadata, ScratchImage& image,
         std::function<void DIRECTX_STD_CALLCONV(IWICMetadataQueryReader*)> getMQR = nullptr );
 
@@ -37,12 +37,12 @@ Saves a single image or a set of images to a WIC-supported bitmap file. The call
 
     HRESULT SaveToWICFile( const Image& image,
         DWORD flags, REFGUID guidContainerFormat,
-        LPCWSTR szFile, const GUID* targetFormat = nullptr,
+        const wchar_t* szFile, const GUID* targetFormat = nullptr,
         std::function<void(IPropertyBag2*)> setCustomProps = nullptr );
 
     HRESULT SaveToWICFile( const Image* images, size_t nimages,
         DWORD flags, REFGUID guidContainerFormat,
-        LPCWSTR szFile, const GUID* targetFormat = nullptr,
+        const wchar_t* szFile, const GUID* targetFormat = nullptr,
         std::function<void(IPropertyBag2*)> setCustomProps = nullptr );
 
 # Parameters

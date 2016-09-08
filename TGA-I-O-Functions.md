@@ -3,19 +3,19 @@ The [Targa Truvision](http://en.wikipedia.org/wiki/Truevision_TGA) (``.TGA``) fo
 #GetMetadataFromTGAMemory, GetMetadataFromTGAFile
 Returns the _TexMetadata_ from a ``.TGA`` file.
 
-    HRESULT GetMetadataFromTGAMemory( LPCVOID pSource, size_t size,
+    HRESULT GetMetadataFromTGAMemory( const void* pSource, size_t size,
         TexMetadata& metadata );
 
-    HRESULT GetMetadataFromTGAFile( LPCWSTR szFile,
+    HRESULT GetMetadataFromTGAFile( const wchar_t* szFile,
         TexMetadata& metadata );
 
 #LoadFromTGAMemory, LoadFromTGAFile
 Loads a ``.TGA`` file.
 
-    HRESULT LoadFromTGAMemory( LPCVOID pSource, size_t size,
+    HRESULT LoadFromTGAMemory( const void* pSource, size_t size,
         TexMetadata* metadata, ScratchImage& image );
 
-    HRESULT LoadFromTGAFile( LPCWSTR szFile,
+    HRESULT LoadFromTGAFile( const wchar_t* szFile,
         TexMetadata* metadata, ScratchImage& image );
 
 #SaveToTGAMemory, SaveToTGAFile
@@ -23,7 +23,7 @@ Saves an image to a ``.TGA`` file.
 
     HRESULT SaveToTGAMemory( const Image& image, Blob& blob );
 
-    HRESULT SaveToTGAFile( const Image& image, LPCWSTR szFile );
+    HRESULT SaveToTGAFile( const Image& image, const wchar_t* szFile );
 
 * ``R8G8B8A8_UNORM``, ``R8G8B8A8_UNORM_SRGB``, ``B8G8R8A8_UNORM``, and ``B8G8R8A8_UNORM_SRGB`` data are written as a 32-bit truecolor uncompressed ``.TGA`` file
 

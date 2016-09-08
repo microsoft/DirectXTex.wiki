@@ -3,19 +3,19 @@ These functions perform file I/O for ``.DDS`` files. These functions support man
 # GetMetadataFromDDSMemory, GetMetadataFromDDSFile
 Returns the _TexMetadata_ from a ``.DDS`` file.
 
-    HRESULT GetMetadataFromDDSMemory( LPCVOID pSource, size_t size,
+    HRESULT GetMetadataFromDDSMemory( const void* pSource, size_t size,
         DWORD flags, TexMetadata& metadata );
 
-    HRESULT GetMetadataFromDDSFile( LPCWSTR szFile,
+    HRESULT GetMetadataFromDDSFile( const wchar_t* szFile,
         DWORD flags, TexMetadata& metadata );
 
 #LoadFromDDSMemory, LoadFromDDSFile
 Loads a ``.DDS`` file.
 
-    HRESULT LoadFromDDSMemory( LPCVOID pSource, size_t size,
+    HRESULT LoadFromDDSMemory( const void* pSource, size_t size,
         DWORD flags, TexMetadata* metadata, ScratchImage& image );
 
-    HRESULT LoadFromDDSFile( _In_z_ LPCWSTR szFile,
+    HRESULT LoadFromDDSFile( _In_z_ const wchar_t* szFile,
         DWORD flags, TexMetadata* metadata, ScratchImage& image );
 
 # SaveToDDSMemory, SaveToDDSFile
@@ -28,10 +28,10 @@ Saves a single image or a set of images to a ``.DDS`` file.
         const TexMetadata& metadata, DWORD flags, Blob& blob );
 
     HRESULT SaveToDDSFile( const Image& image, DWORD flags,
-         LPCWSTR szFile );
+         const wchar_t* szFile );
 
     HRESULT SaveToDDSFile( const Image* images, size_t nimages,
-        const TexMetadata& metadata, DWORD flags, LPCWSTR szFile );
+        const TexMetadata& metadata, DWORD flags, const wchar_t* szFile );
 
 # Parameters
 For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
