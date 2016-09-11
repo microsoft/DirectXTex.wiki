@@ -1,4 +1,4 @@
-The DirectXTex library includes a full-featured ``DDS`` reader and writer including legacy format conversions, a ``TGA`` reader and writer, a WIC-based bitmap reader and writer (``BMP``, ``JPEG``, ``PNG``, ``TIFF``, and HD Photo), and various texture processing functions. This is intended primarily for tool usage--for runtime use, see [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK).
+The DirectXTex library includes a full-featured ``DDS`` reader and writer including legacy format conversions, a ``TGA`` reader and writer, a ``HDR`` reader and writer, a WIC-based bitmap reader and writer (``BMP``, ``JPEG``, ``PNG``, ``TIFF``, and HD Photo), and various texture processing functions. This is intended primarily for tool usage--for runtime use, see [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK).
 
 _The library assumes that the client code will have already called ``CoInitialize``, ``CoInitializeEx``, or ``Windows::Foundation::Initialize`` as needed by the application before calling any DirectXTex routines_
 
@@ -20,6 +20,18 @@ These functions perform file I/O for [DirectDraw Surface](https://msdn.microsoft
 * **SaveToDDSFile** - Creates a ``DDS`` file on disk
 
 See [[DDS I/O Functions]]
+
+## HDR I/O Functions
+The [Radiance RGBE](https://en.wikipedia.org/wiki/RGBE_image_format) (``.HDR``) format is commonly used as a texture source file format in game development for high-dynamic range images, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
+
+* **GetMetadataFromHDRMemory** - Extracts the metadata from a ``HDR`` file in memory
+* **GetMetadataFromHDRFile** - Extracts the metadata from a ``HDR`` file on disk
+* **LoadFromHDRMemory** - Loads image data from a ``HDR`` file in memory
+* **LoadFromHDRFile** - Loads image data from a ``HDR`` file on disk
+* **SaveToHDRMemory** - Creates a ``HDR`` file in memory
+* **SaveToHDRFile** - Creates a ``HDR`` file on disk
+
+See [[HDR I/O Functions]]
 
 ## TGA I/O Functions
 The [Targa Truevision](http://en.wikipedia.org/wiki/Truevision_TGA) (``.TGA``) format is commonly used as a texture source file format in game development, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
@@ -62,6 +74,7 @@ _The majority of these functions cannot operate on planar or palettized formats.
 * [[ComputeNormalMap]] - Converts a height-map to a normal-map
 * [[CopyRectangle]] - Copies a rectangle from a soure image to a destination image. Does not support block compressed formats
 * [[ComputeMSE]] - Computes the mean-squared error for each component based on two input images
+* [[Evaluate]] - Evaluates a user-defined function for an input image
 
 See [[Filter Flags]], [[Texconv]], [[Texassemble]]
 
@@ -83,8 +96,6 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 
 * **GetWICFactory** - Helper to obtain a WIC factory. If not already initialized, a new one is created.
 * **SetWICFactory** - Helper to set the WIC factory to use in _DirectXTex_.
-
-
 
 ### DXGI format tests
 * **IsValid** - Returns false if the DXGI format is unknown.
