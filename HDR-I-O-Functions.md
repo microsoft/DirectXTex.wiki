@@ -18,7 +18,7 @@ Loads a ``.HDR`` file.
     HRESULT LoadFromHDRFile( const wchar_t* szFile,
         TexMetadata* metadata, ScratchImage& image );
 
-* The data is always loaded as ``R32G32B32A32_FLOAT``
+* The data is always loaded as ``R32G32B32A32_FLOAT`` with the alpha channel always set to 1.
 * If the file contains a ``32-bit_rle_xyze`` header, no color space conversions is performed
 
 #SaveToHDRMemory, SaveToHDRFile
