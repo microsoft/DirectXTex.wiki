@@ -55,7 +55,7 @@ You can also save data directly from memory without using the intermediate **Scr
     Image img;
     img.width = /*<width of pixel data>*/;
     img.height = /*<height of pixel data>*/;
-    img.format = /* DXGI_R32G32B32A32_FLOAT or DXGI_R32G32B32_FLOAT */;
+    img.format = /* DXGI_FORMAT_R32G32B32A32_FLOAT or DXGI_FORMAT_R32G32B32_FLOAT */;
     img.rowPitch = /*<number of bytes in a scanline of the source data>*/;
     img.slicePitch = /*<number of bytes in the entire 2D image>*/;
     img.pixels = /*<pointer to pixel data>*/;
