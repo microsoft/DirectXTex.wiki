@@ -8,8 +8,9 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     texconv [-w number] [-h number] [-m number] [-f format] [-if filter]
     [-srgb | -srgbi | -srgbo] [-px  string] [-sx string] [-o directory]
     [-ft file-type] [-hflip] [-vflip] [-sepalpha] [-wrap | -mirror]
-    [-pmalpha] [-fl feature-level] [-pow2] [-tu | -tf] [-dword] [-xlum]
-    [-dx10]  [-nologo] [-singleproc] [-gpu number] [-nogpu] [-aw number]
+    [-pmalpha] [-fl feature-level] [-pow2] [-tu | -tf] [-dword] [-badtails]
+    [-xlum] [-dx10]  [-nologo]
+    [-singleproc] [-gpu number] [-nogpu] [-aw number]
     [-nmap flags] [-nmapamp number] [-bcuniform] [-bcmax] [-bcdither]
     [-wicq number] [-wiclossless] [-timing]
     <file-name(s)>
@@ -53,7 +54,10 @@ The optional command-line switches are described in the following table.
 * **-tu**: DDS files with TYPELESS formats are treated as UNORM 
 * **-tf**: DDS files with TYPELESS formats are treated as FLOAT 
 
-* **-dword**: For DDS files use a DWORD alignment instead of BYTE alignment (used for some legacy files) 
+* **-dword**: For DDS files that use a DWORD alignment instead of BYTE alignment (used for some legacy files typically 24bpp) 
+
+* **-badtails**: For older DDS files that incorrectly encode the DXTn block compression mipchain surface blocks smaller than 4x4. This causes the loader to tolerate the slightly too short file length and to copy the 4x4 blocks to the smaller ones. The result is not identical to re-computing computing the mipchain fully, but does provide non-corrupted data.
+
 * **-xlum**: DDS files with L8, A8L8, or L16 formats are expanded to 8:8:8:8 or 16:16:16:16
 
 * **-dx10**: Forces DDS file output to always use the "DX10" header extension, and allows the writing of alpha mode metadata information. The resulting file may not be compatible with the legacy D3DX10 or D3DX11 libraries.
