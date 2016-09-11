@@ -18,6 +18,9 @@ Loads a ``.HDR`` file.
     HRESULT LoadFromHDRFile( const wchar_t* szFile,
         TexMetadata* metadata, ScratchImage& image );
 
+* The data is always loaded as ``R32G32B32A32_FLOAT``
+* If the file contains a ``32-bit_rle_xyze`` header, no color space conversions is performed
+
 #SaveToHDRMemory, SaveToHDRFile
 Saves an image to a ``.HDR`` file.
 
@@ -26,6 +29,7 @@ Saves an image to a ``.HDR`` file.
     HRESULT SaveToHDRFile( const Image& image, const wchar_t* szFile );
 
 * ``R32G32B32A32_FLOAT`` and ``R32G32B32_FLOAT`` data are supported for writing.
+* Always writes using the ``32-bit_rle_rgbe`` format
 
 # Parameters
 For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
