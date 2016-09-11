@@ -76,7 +76,7 @@ You can also save data directly from memory without using the intermediate **Scr
 
 * ``DDS_FLAGS_LEGACY_DWORD`` is used for loading some legacy Direct3D 8 era 24bpp ``.DDS`` files that use the non-standard DWORD alignment instead of BYTE. There's no reliable way to determine this from the file, so this requires trial-and-error.
 
-* ``DDS_FLAGS_BAD_DXTN_TAILS`` is used for loading some legacy Direct3D 8 era DXTn (aka BC1, BC2, BC3) ``.DDS`` files. These older files have partial blocks for mipmap surfaces smaller than 4x4. Using this flag, the last 4x4 blocks are replicated to the smaller blocks and the slightly smaller file length is tolerated. A normal load that results in ``HRESULT_FROM_WIN32( ERROR_HANDLE_EOF )`` might indicate this scenario. Use of this flag for non-corrupt DDS files is not recommended.
+* ``DDS_FLAGS_BAD_DXTN_TAILS`` is used for loading some legacy Direct3D 8 era DXTn (aka BC1, BC2, BC3) ``.DDS`` files. These older files have partial blocks for mipmap surfaces smaller than 4x4. Using this flag, the last 4x4 blocks are replicated to the smaller blocks and the slightly shorter file length is tolerated. A normal load that results in ``HRESULT_FROM_WIN32( ERROR_HANDLE_EOF )`` might indicate this scenario. Use of this flag for non-corrupt DDS files is not recommended.
 
 * ``DDS_FLAGS_NO_LEGACY_EXPANSION`` - By default the loader will expand many legacy Direct3D 9 ``.DDS`` files to supported formats. The use of this flag prevents expansions that increase the size of the pixels, and will return a failure instead.
 
