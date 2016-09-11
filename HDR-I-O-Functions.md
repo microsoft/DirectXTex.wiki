@@ -28,7 +28,7 @@ Saves an image to a ``.HDR`` file.
 
     HRESULT SaveToHDRFile( const Image& image, const wchar_t* szFile );
 
-* ``R32G32B32A32_FLOAT`` and ``R32G32B32_FLOAT`` data are supported for writing. Alpha channel information is not supported in an ``.HDR`` file.
+* ``R32G32B32A32_FLOAT`` and ``R32G32B32_FLOAT`` data are supported for writing. Alpha channel information is ignore when writing the ``.HDR`` file.
 * Always writes using the ``32-bit_rle_rgbe`` format
 
 # Parameters
