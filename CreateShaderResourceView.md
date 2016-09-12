@@ -50,7 +50,7 @@ _This function is intended for use with tools or editor programs. For runtime/en
         ID3D11ShaderResourceView* * pSRV = nullptr;
         hr = CreateShaderResourceView( device,
             image.GetImages(), image.GetImageCount(),
-            metadata.GetMetadata(), &pSRV );
+            image.GetMetadata(), &pSRV );
         if ( FAILED(hr) )
         {
             ...
