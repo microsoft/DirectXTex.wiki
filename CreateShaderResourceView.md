@@ -41,6 +41,10 @@ _This function is intended for use with tools or editor programs. For runtime/en
     {
         hr = LoadFromTGAFile( filename, nullptr, image );
     }
+    else if ( _wcsicmp( ext, L".hdr" ) == 0 )
+    {
+        hr = LoadFromHDRFile( filename, nullptr, image );
+    }
     else
     {
         hr = LoadFromWICFile( filename, WIC_FLAGS_NONE, nullptr, image );
