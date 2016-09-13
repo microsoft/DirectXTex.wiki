@@ -1,4 +1,4 @@
-This DirectXTex sample is an implementation of the **texconv** command-line texture utility from the DirectX SDK utilizing DirectXTex rather than D3DX. This tool loads an image and prepares it for runtime use by resizing, format conversion, mip-map generation, block-compression, and writes the result in a file format suited for runtime use.
+This DirectXTex sample is an implementation of the **texconv** command-line texture utility from the legacy DirectX SDK utilizing DirectXTex rather than D3DX. This tool loads an image and prepares it for runtime use by resizing, format conversion, mip-map generation, block-compression, and writes the result in a file format suited for runtime use. It can also be used for other image-to-image processing.
 
 _To create cubemaps, volume maps, or texture arrays from individual files, use [[Texassemble]]_
 
@@ -15,9 +15,7 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     [-wicq number] [-wiclossless] [-timing]
     <file-name(s)>
 
-The file-name parameter indicates the file(s) to convert.
-
-The optional command-line switches are described in the following table.
+The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
 
 # Optional Switches Description 
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
@@ -38,7 +36,14 @@ The optional command-line switches are described in the following table.
 
 **-o _directory_**: Output directory. 
 
-**-ft _file-type_**: A file type for the output texture. Use one of the following: ``bmp``, ``dds``, ``jpeg``, ``hdr``, ``png``, ``tiff``, or ``jxr``. The default value is ``dds``. 
+**-ft _file-type_**: A file type for the output texture. Use one of the following. The default value is ``dds``.
+ * ``bmp``: Windows BMP
+ * ``hdr``: Radiance RGBE
+ *  ``jpg``, ``jpeg``: Joint Photographic Experts Group
+ * ``png``: Portable Network Graphics
+ * ``tga``: Truevision Graphics Adapter
+ * ``tif``, ``tiff``:  Tagged Image File Format
+ *  ``wdp``, ``hdp``, ``jxr``: Windows Media Photo
 
 **-hflip**: Perform horizonal flip of image   
 **-vflip**: Perform horizonal flip of image 
