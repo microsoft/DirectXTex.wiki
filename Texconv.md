@@ -56,7 +56,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-pow2**: Fits each texture to a power-of-2 for width & height, minimizing changes to the aspect ratio. 
 
-**-fl _feature-level_**: Sets the target feature level which determines the maximum supported texture size. Defaults to ``11.0`` which is 16834, the limit for 11.0 and 11.1 Feature Level hardware.
+**-fl _feature-level_**: Sets the target feature level which determines the maximum supported texture size: ``9.1``, ``9.2``, ``9.3``, ``10.0``, ``10.1``, ``11.0``, ``11.1``, ``12.0``, or ``12.1``. Defaults to ``11.0`` which is 16834, the limit for 11.x and 12.x Feature Level hardware.
 
 **-tu**: DDS files with TYPELESS formats are treated as UNORM    
 **-tf**: DDS files with TYPELESS formats are treated as FLOAT 
@@ -65,7 +65,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-badtails**: For older DDS files that incorrectly encode the DXTn block compression mipchain surface blocks smaller than 4x4. This switch causes the loader to tolerate the slightly too short file length and to copy the 4x4 blocks to the smaller ones. The result is not identical to re-computing computing the mipchain fully, but does provide non-corrupted data.
 
-**-xlum**: DDS files with L8, A8L8, or L16 formats are expanded to 8:8:8:8 or 16:16:16:16
+**-xlum**: DDS files with L8, A8L8, or L16 formats are expanded to 8:8:8:8 or 16:16:16:16. Without this flag, they are converted to 1-channel (red) or 2-channel (red/green) formats.
 
 **-dx10**: Forces DDS file output to always use the "DX10" header extension, and allows the writing of alpha mode metadata information. The resulting file may not be compatible with the legacy D3DX10 or D3DX11 libraries.
 
