@@ -5,7 +5,7 @@ _This utility does not support mipmap generation or texture compression, but the
 # Syntax
 ``Texassemble.exe`` uses the following command syntax:
 
-    texassemble [-cube | - volume | -array | -cubearray]
+    texassemble [-r] [-cube | - volume | -array | -cubearray]
     [-w width] [-h height] [-f format] [-if filter] [-sepalpha]
     [-o <outputfile>] [-dx10]  [-nologo] <files>
 
@@ -14,6 +14,9 @@ The file-name parameter indicates the file(s) to use to create the image.
 The optional command-line switches are described in the following table.
 
 # Optional Switches Description 
+**-r**
+* Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
+
 * **-cube**: Creates a cubemap. Must have six images to form each of the six faces.
 
 * **-volume**: Creates a volume map. Must have at least two images and the number of images determines the 'depth'.
