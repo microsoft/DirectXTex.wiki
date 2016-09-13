@@ -41,9 +41,9 @@ There is another version of the _DirectXTex_ library and the ``texconv`` utility
 The various video independent hardware vendors (IHVs) have their own texture toolsets as well.
 
 * [AMD Compress](http://developer.amd.com/tools-and-sdks/graphics-development/amdcompress/)
-* Intel ISPC compressors: [BC6H](https://software.intel.com/en-us/articles/fast-ispc-texture-compressor-update),   
+* Intel ISPC compressors: [BC6H](https://software.intel.com/en-us/articles/fast-ispc-texture-compressor-update), [BC7](http://software.intel.com/en-us/articles/fast-ispc-texture-compressor)    
 [Intel Texture Works Plugin for Photoshop](https://github.com/GameTechDev/Intel-Texture-Works-Plugin)
-[BC7](http://software.intel.com/en-us/articles/fast-ispc-texture-compressor)
+
 * [NVIDIA Texture Tools](https://github.com/castano/nvidia-texture-tools)  
 [NVIDIA Texture Tools for Adobe Photoshop](https://developer.nvidia.com/nvidia-texture-tools-adobe-photoshop)
 
