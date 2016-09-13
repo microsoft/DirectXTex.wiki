@@ -14,7 +14,7 @@ The file-name parameter indicates the file(s) to use to create the image.
 The optional command-line switches are described in the following table.
 
 # Optional Switches Description 
-**-r**
+* **-r**
 * Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
 
 * **-cube**: Creates a cubemap. Must have six images to form each of the six faces.
