@@ -15,7 +15,7 @@ _format_: Target format for conversion.
 
 _filter_: See [[Filter Flags]]
 
-_threshold_: Alpha threshold used for converting to single bit alpha channels (0 to 1 range)
+_threshold_: Alpha threshold used for converting to single bit alpha channels (0 to 1 range). Typically use is to pass ``TEX_THRESHOLD_DEFAULT`` (0.5).
 
 # Example
 
@@ -26,7 +26,8 @@ _threshold_: Alpha threshold used for converting to single bit alpha channels (0
     ScratchImage destImage;
     hr = Convert( srcImage.GetImages(), srcImage.GetImageCount(),
         srcImage.GetMetadata(),
-        DXGI_FORMAT_R8G8B8A8_UNORM, TEX_FILTER_DEFAULT, 0.5f, destImage );
+        DXGI_FORMAT_R8G8B8A8_UNORM, TEX_FILTER_DEFAULT, TEX_THRESHOLD_DEFAULT,
+        destImage );
     if ( FAILED(hr) )
         ...
 

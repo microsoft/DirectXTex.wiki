@@ -1,12 +1,12 @@
 Compresses an image or set of images to a block-compressed (BC) format. 
 
     HRESULT Compress( const Image& srcImage, DXGI_FORMAT format,
-        DWORD compress, float alphaRef,
+        DWORD compress, float threshold,
         ScratchImage& cImage );
 
     HRESULT Compress( const Image* srcImages, size_t nimages,
         const TexMetadata& metadata,
-        DXGI_FORMAT format, DWORD compress, float alphaRef,
+        DXGI_FORMAT format, DWORD compress, float threshold,
         ScratchImage& cImages );
 
     HRESULT Compress( ID3D11Device* pDevice, const Image& srcImage,
@@ -29,7 +29,7 @@ Note that the DirectCompute based versions of Compress only support ``DXGI_FORMA
 
 _compress_: Compress control flags
 
-_alphaRef_: Threshold reference value when compressing an alpha channel for BC1 formats which support 1-bit transparency. (0 to 1 range)
+_threshold_: Threshold reference value when compressing an alpha channel for BC1 formats which support 1-bit transparency. (0 to 1 range). Typically use is to pass ``TEX_THRESHOLD_DEFAULT`` (0.5).
 
 _alphaWeight_: Used to weight the error metric's alpha computation for the BC7 GPU compressor. Use 1.0 for default, or a larger number to improve alpha accuracy potentially at the expense of the color channels.
 
@@ -66,7 +66,8 @@ _The [sRGB color space](http://en.wikipedia.org/wiki/SRGB) overall is approximat
     ScratchImage bcImage;
     hr = Compress( srcImage.GetImages(), srcImage.GetImageCount(),
         srcImage.GetMetadata(), DXGI_FORMAT_BC3_UNORM,
-        TEX_COMPRESS_DEFAULT, 0.5f, bcImage );
+        TEX_COMPRESS_DEFAULT, TEX_THRESHOLD_DEFAULT,
+        bcImage );
     if ( FAILED(hr) )
         ...
 
