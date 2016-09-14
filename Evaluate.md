@@ -2,7 +2,7 @@ Evaluates a user-supplied function across an image.
 
     HRESULT __valuate(const Image& image,
         std::function<
-            void __cdecl(const XMVECTOR* pixels, size_t width, size_t y)
+            void(const XMVECTOR* pixels, size_t width, size_t y)
         > pixelFunc );
 
 # Parameters
