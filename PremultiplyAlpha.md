@@ -41,7 +41,7 @@ This function cannot operate directly on a planar format image. See [[ConvertToS
 
 This is most useful for working with rendering that relies on premultiplied alpha blending (see [DirectXTK](http://go.microsoft.com/fwlink/?LinkId=248929)).
 
-**Breaking Change notice**: The 'flags' parameter was not present in the August 2013 and previous versions of DirectXTex.
+**Breaking Change notice**: The _flags_ parameter was not present in the August 2013 and previous versions of DirectXTex.
 
 # Related Links
 
