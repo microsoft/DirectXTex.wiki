@@ -53,6 +53,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-wrap**, **-mirror**: Sets the texture addressing mode for filtering to wrap or mirror, otherwise defaults to clamp. 
 
 **-pmalpha**: Converts the final texture data to use premultiplied alpha. This sets an alpha mode of ``DDS_ALPHA_MODE_PREMULTIPLIED`` unless the entire alpha channel is fully opaque.   
+
 **-alpha**: Converts a premultiplied alpha image to non-premultiplied alpha (a.k.a. straight alpha).
 
 **-pow2**: Fits each texture to a power-of-2 for width & height, minimizing changes to the aspect ratio. 
