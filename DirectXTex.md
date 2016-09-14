@@ -75,6 +75,7 @@ _The majority of these functions cannot operate on planar or palettized formats.
 * [[CopyRectangle]] - Copies a rectangle from a soure image to a destination image. Does not support block compressed formats
 * [[ComputeMSE]] - Computes the mean-squared error for each component based on two input images
 * [[Evaluate]] - Evaluates a user-defined function for an input image
+* [[Transform]] - Create a new image from an existing image with a user-defined function
 
 See [[Filter Flags]], [[Texconv]], [[Texassemble]]
 
