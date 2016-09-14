@@ -11,6 +11,8 @@ _pixelFunc_: A callback function to invoke for each scanline of the image.
 
 # Example
 
+This function computes the maximum luminance of an input.
+
     XMVECTOR maxLum = XMVectorZero();
     HRESULT hr = Evaluate(*image.GetImage(0, 0, 0),
         [&](const XMVECTOR* pixels, size_t width, size_t y)
