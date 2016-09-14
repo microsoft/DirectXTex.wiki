@@ -1,6 +1,6 @@
-This converts an image assuming the original is not using premultiplied alpha into a premultiplied alpha version of the same image.  The format and size are not changed. 
+This converts an image to using premultiplied alpha. The format and size are not changed.
 
-**Breaking Change notice**: The 'flags' parameter was not present in the August 2013 and previous versions of DirectXTex.
+> Note that the conversion to premultipled alpha is not fully reversible. For example if alpha is 0, then all the color information becomes 0.
 
     HRESULT PremultiplyAlpha( const Image& srcImage, DWORD flags,
         ScratchImage& image );
@@ -21,8 +21,6 @@ This controls color space transformation for conversions.
 
 * *``TEX_PMALPHA_REVERSE``* If set to true, then the conversion goes from premultipled alpha to nonpremultipled alpha (a.k.a. straight alpha).
 
-> Note that the conversion to premultipled alpha is not fully reversible. For example if alpha is 0, then all the color information becomes 0.
-
 # Example
 
     ScratchImage srcImage;
@@ -42,6 +40,8 @@ This function does not operate directly on block compressed images. See [[Decomp
 This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
 
 This is most useful for working with rendering that relies on premultiplied alpha blending (see [DirectXTK](http://go.microsoft.com/fwlink/?LinkId=248929)).
+
+**Breaking Change notice**: The 'flags' parameter was not present in the August 2013 and previous versions of DirectXTex.
 
 # Related Links
 
