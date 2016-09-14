@@ -12,7 +12,7 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     [-xlum] [-dx10]  [-nologo]
     [-singleproc] [-gpu number | -nogpu] [-aw number]
     [-nmap flags] [-nmapamp number] [-bcuniform] [-bcmax] [-bcdither]
-    [-wicq number] [-wiclossless] [-timing]
+    [-wicq number] [-wiclossless] [-c colorkey] [-timing]
     <file-name(s)>
 
 The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
@@ -100,6 +100,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-wicq _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, and ``jxr``.
 
 **-wiclossless**: Enable lossless encoding when encoding WIC images. Applies to ``jpg``, ``tiff``, and ``jxr``.
+
+**-c _colorhex_**: Provides a colorkey/chromakey value which is used to replace a specific RGB color in hexadecimal (within a tolerance) with alpha 0.0. Any existing color channel is overwritten. Typical use might be ``-c 00FF00`` for full green or ``-c 0CFF5D`` for the typical 'green-screen' in a video.
 
 **-timing**: Displays compression timing information
 
