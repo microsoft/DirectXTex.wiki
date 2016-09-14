@@ -3,7 +3,7 @@ Creates a new image by executing a user-supplied function across an input image.
     HRESULT Transform(
         const Image& image,
         std::function<
-            void (XMVECTOR* outPixels, const XMVECTOR* inPixels, size_t width, size_t y)
+            void(XMVECTOR* outPixels, const XMVECTOR* inPixels, size_t width, size_t y)
         > pixelFunc,
         ScratchImage& result );
 
@@ -19,7 +19,7 @@ Creates a new image by executing a user-supplied function across an input image.
 _pixelFunc_: A callback function to invoke for each scanline of the image which outputs the new scanline.
 
 # Example
-This function performs a colorkey or [chromakey]() transformation setting alpha to 0 (transparent) wherever the color is found and 1 (opaque) otherwise.
+This function performs a colorkey or [chromakey](https://en.wikipedia.org/wiki/Chroma_key) transformation setting alpha to 0 (transparent) wherever the color is found and 1 (opaque) otherwise.
 
     hr = Transform(image->GetImages(), image->GetImageCount(), image->GetMetadata(),
         [](XMVECTOR* outPixels, const XMVECTOR* inPixels, size_t width, size_t y)
