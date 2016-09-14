@@ -3,11 +3,11 @@ This converts an image assuming the original is not using premultiplied alpha in
 **Breaking Change notice**: The 'flags' parameter was not present in the August 2013 and previous versions of DirectXTex.
 
     HRESULT PremultiplyAlpha( const Image& srcImage, DWORD flags,
-        ScratchImage& image );
+        ScratchImage& image, bool reverse = false );
 
     HRESULT PremultiplyAlpha( const Image* srcImages, size_t nimages,
         const TexMetadata& metadata, DWORD flags,
-        ScratchImage& result );
+        ScratchImage& result, bool reverse = false );
 
 # Parameters
 
@@ -18,6 +18,10 @@ This controls color space transformation for conversions.
 * *``TEX_PMALPHA_SRGB_IN``* Indicates the input format is the sRGB format. This is implied if using a ``DXGI_FORMAT_*_SRGB`` format
 * *``TEX_PMALPHA_SRGB_OUT``* Indicates the output format is the sRGB format. This is implied if using a ``DXGI_FORMAT_*_SRGB`` format
 * *``TEX_PMALPHA_SRGB``* This is the same as setting both ``TEX_PMALPHA_SRGB_IN``  and ``TEX_PMALPHA_SRGB_OUT`` 
+
+_reverse_: If set to true, then the conversion goes from premultipled alpha to nonpremultipled alpha (a.k.a. straight alpha).
+
+> Note that the conversion to premultipled is lossy. For example if alpha is 0, then all the color information becomes 0.
 
 # Example
 
@@ -41,6 +45,6 @@ This is most useful for working with rendering that relies on premultiplied alph
 
 # Related Links
 
-[Premultiplied Alhpa (ShawnHar)](http://blogs.msdn.com/b/shawnhar/archive/2009/11/06/premultiplied-alpha.aspx)  
+[Premultiplied Alpha (ShawnHar)](http://blogs.msdn.com/b/shawnhar/archive/2009/11/06/premultiplied-alpha.aspx)  
 [Premultiplied alpha (Tom Forsyth)](http://home.comcast.net/~tom_forsyth/blog.wiki.html#%5B%5BPremultiplied%20alpha%5D%5D)  
 [Gamma Correction vs. Premultiplied Pixels](http://ssp.impulsetrain.com/2011-08-10_Gamma_Correction_vs__Premultiplied_Pixels.html)
