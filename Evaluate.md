@@ -1,8 +1,8 @@
 Evaluates a user-supplied function across an image.
 
-    HRESULT __cdecl Evaluate(const Image& image,
+    HRESULT __valuate(const Image& image,
         std::function<
-            void __cdecl(_In_reads_(width) const XMVECTOR* pixels, size_t width, size_t y)
+            void __cdecl(const XMVECTOR* pixels, size_t width, size_t y)
         > pixelFunc );
 
 # Parameters
