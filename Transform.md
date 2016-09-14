@@ -48,7 +48,7 @@ This function performs a colorkey or [chromakey]() transformation setting alpha 
         ...
 
 # Remarks
-Image data is converted to ``DXGI_FORMAT_R32G32B32A32_FLOAT`` for this operation.
+The user-supplied function always reads & writes ``DXGI_FORMAT_R32G32B32A32_FLOAT`` data in the scanlines.
 
 Block compressed formats are not supported. See [[Decompress]].
 
