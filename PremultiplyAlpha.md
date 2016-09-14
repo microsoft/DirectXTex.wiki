@@ -21,7 +21,7 @@ This controls color space transformation for conversions.
 
 _reverse_: If set to true, then the conversion goes from premultipled alpha to nonpremultipled alpha (a.k.a. straight alpha).
 
-> Note that the conversion to premultipled alpha is not fully reversable. For example if alpha is 0, then all the color information becomes 0.
+> Note that the conversion to premultipled alpha is not fully reversible. For example if alpha is 0, then all the color information becomes 0.
 
 # Example
 
