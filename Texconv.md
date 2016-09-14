@@ -8,7 +8,7 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     texconv [-r] [-w number] [-h number] [-m number] [-f format] [-if filter]
     [-srgb | -srgbi | -srgbo] [-px string] [-sx string] [-o directory]
     [-ft file-type] [-hflip] [-vflip] [-sepalpha] [-wrap | -mirror]
-    [-pmalpha] [-fl feature-level] [-pow2] [-tu | -tf] [-dword] [-badtails]
+    [-pmalpha | -alpha] [-fl feature-level] [-pow2] [-tu | -tf] [-dword] [-badtails]
     [-xlum] [-dx10]  [-nologo]
     [-singleproc] [-gpu number | -nogpu] [-aw number]
     [-nmap flags] [-nmapamp number] [-bcuniform] [-bcmax] [-bcdither]
@@ -52,7 +52,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-wrap**, **-mirror**: Sets the texture addressing mode for filtering to wrap or mirror, otherwise defaults to clamp. 
 
-**-pmalpha**: Converts the final texture data to use premultiplied alpha. This sets an alpha mode of ``DDS_ALPHA_MODE_PREMULTIPLIED`` unless the entire alpha channel is fully opaque. 
+**-pmalpha**: Converts the final texture data to use premultiplied alpha. This sets an alpha mode of ``DDS_ALPHA_MODE_PREMULTIPLIED`` unless the entire alpha channel is fully opaque.   
+**-alpha**: Converts a premultiplied alpha image to non-premultiplied alpha (a.k.a. straight alpha).
 
 **-pow2**: Fits each texture to a power-of-2 for width & height, minimizing changes to the aspect ratio. 
 
