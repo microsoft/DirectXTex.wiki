@@ -131,3 +131,9 @@ If you are going to immediately copy it to another location via StorageFolder, t
 
     auto folder = Windows::Storage::ApplicationData::Current->TemporaryFolder;
     // use folder->Path->Data() as the path base
+
+# Further reading
+
+[The DDS File Format Lives](http://blogs.msdn.com/b/chuckw/archive/2010/02/05/the-dds-file-format-lives.aspx)
+
+[DDS Programmer's Guide](http://msdn.microsoft.com/en-us/library/bb943991.aspx)
