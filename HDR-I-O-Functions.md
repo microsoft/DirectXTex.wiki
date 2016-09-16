@@ -99,3 +99,10 @@ If you are going to immediately copy it to another location via StorageFolder, t
 
     auto folder = Windows::Storage::ApplicationData::Current->TemporaryFolder;
     // use folder->Path->Data() as the path base
+
+# Further reading
+
+[High Dynamic Range Image Encodings](http://www.anyhere.com/gward/hdrenc/hdr_encodings.html).
+
+Greg Ward, "Real Pixels", *Graphics Gems II*, p. 80-83 ([code](http://www.realtimerendering.com/resources/GraphicsGems/gemsii/RealPixels/))
+
