@@ -102,8 +102,6 @@ If you are going to immediately copy it to another location via StorageFolder, t
 
 # Further reading
 
-[Wikipedia](https://en.wikipedia.org/wiki/RGBE_image_format)
-
 Greg Ward, "Real Pixels", *Graphics Gems II*, James Arvo (editor), Academic Press, 1991, ISBN: 0120644819, p. 80-83 ([code](http://www.realtimerendering.com/resources/GraphicsGems/gemsii/RealPixels/))
 
 [High Dynamic Range Image Encodings](http://www.anyhere.com/gward/hdrenc/hdr_encodings.html)
