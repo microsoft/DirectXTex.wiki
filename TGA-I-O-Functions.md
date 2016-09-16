@@ -106,3 +106,7 @@ If you are going to immediately copy it to another location via StorageFolder, t
 
     auto folder = Windows::Storage::ApplicationData::Current->TemporaryFolder;
     // use folder->Path->Data() as the path base
+
+# Further reading
+
+[2D graphics format web collection](http://www.gamers.org/dEngine/quake3/TGA.txt)
