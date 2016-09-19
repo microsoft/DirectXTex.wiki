@@ -1,6 +1,6 @@
 Evaluates a user-supplied function across an image.
 
-    HRESULT __valuate(const Image& image,
+    HRESULT EvaluateImage(const Image& image,
         std::function<
             void(const XMVECTOR* pixels, size_t width, size_t y)
         > pixelFunc );
@@ -14,7 +14,7 @@ _pixelFunc_: A callback function to invoke for each scanline of the image.
 This function computes the maximum luminance of an input.
 
     XMVECTOR maxLum = XMVectorZero();
-    HRESULT hr = Evaluate(*image.GetImage(0, 0, 0),
+    HRESULT hr = EvaluateImage(*image.GetImage(0, 0, 0),
         [&](const XMVECTOR* pixels, size_t width, size_t y)
         {
             UNREFERENCED_PARAMETER(y);
