@@ -14,6 +14,8 @@ Creates a new image by executing a user-supplied function across an input image.
         > pixelFunc,
         ScratchImage& result );
 
+**Breaking change notice:** The first release of this function was ``Transform`` but this generic name can cause conflicts in some client code so it was renamed ``TransformImage``.
+
 # Parameters
 
 _pixelFunc_: A callback function to invoke for each scanline of the image which outputs the new scanline.
