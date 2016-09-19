@@ -5,6 +5,8 @@ Evaluates a user-supplied function across an image.
             void(const XMVECTOR* pixels, size_t width, size_t y)
         > pixelFunc );
 
+**Breaking change notice:** The first release of this function was ``Evaluate`` but this generic name can cause conflicts in some client code so it was renamed ``EvaluateImage``.
+
 # Parameters
 
 _pixelFunc_: A callback function to invoke for each scanline of the image.
