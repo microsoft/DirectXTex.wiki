@@ -11,7 +11,7 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     [-pmalpha | -alpha] [-fl feature-level] [-pow2] [-tu | -tf] [-dword] [-badtails]
     [-xlum] [-dx10]  [-nologo]
     [-singleproc] [-gpu number | -nogpu] [-aw number]
-    [-nmap flags] [-nmapamp number] [-bcuniform] [-bcmax] [-bcdither]
+    [-nmap flags] [-nmapamp number] [-bcuniform] [-bcmax | -bcquick] [-bcdither]
     [-wicq number] [-wiclossless] [-c colorkey] [-timing]
     <file-name(s)>
 
@@ -98,6 +98,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-bcuniform** Uses uniform weighting rather than perceptual (BC1-BC3) 
 
 **-bcmax** Uses maximum compression (BC7: enables mode 0 & 2 usage)
+
+**-bcquick** Uses minimal compression (BC7: uses just mode 6)
 
 **-bcdither** Uses dithering (BC1-BC3)
 
