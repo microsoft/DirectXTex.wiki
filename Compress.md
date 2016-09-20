@@ -57,6 +57,8 @@ _The [sRGB color space](http://en.wikipedia.org/wiki/SRGB) overall is approximat
 ## BC7
 * ``TEX_COMPRESS_BC7_USE_3SUBSETS`` Indicates that BC7 compression should use the 3 subset modes (mode 0 and 2). Otherwise it skips these to improve compression performance. This does not usually have significant quality impacts as modes 0 & 2 are rarely selected. Also note that BC6H does not have 3-subset partition modes.
 
+* ``TEX_COMPRESS_BC7_QUICK`` Indicates that the BC7 compression should check the minimal number of modes (typically just mode 6). This is significantly faster compression, but is not as high-quality as standard BC7. It is better quality than using BC1/BC2/BC3 compression.
+
 # Example
 
     ScratchImage srcImage;
