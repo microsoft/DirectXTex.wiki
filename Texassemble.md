@@ -74,3 +74,7 @@ This loads the two image files 'lena.jpg' and 'peppers.tiff'. It resizes 'pepper
     texassemble h-cross cubemap.dds
 
 This loads the cubemap, and outputs a ``cubemap.bmp`` with the cubemap faces arranged in a horizontal cross.
+
+# Remarks
+
+Partial cubemaps (where less than 6 faces are specified) are not supported by Direct3D 10 or later. Therefore this tool only supports cubemaps with all six faces defined.
