@@ -137,3 +137,7 @@ This converts all the ``.png`` files in the ``C:\Textures`` directory tree to ``
     texconv -nmap lo -nmapamp 2 -f R8G8B8A8_UNORM heightmap.png
 
 This loads the PNG image 'heightmap.png', converts it to a normal-map using luminance and an amplitude of 2, and writes the data out as a 'heightmap.dds' with mipmaps and an occlusion term in the alpha channel using the ``DXGI_FORMAT_R8G8B8A8_UNORM`` format.
+
+    texconv myimage.hdr -tonemap -ft BMP
+
+This loads the HDR (Radiance RGBE) image `myimage.hdr`, performs a tone-mapping operation, and then writes the result to `myimage.bmp`.
