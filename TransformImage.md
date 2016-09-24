@@ -83,7 +83,9 @@ Here is an example for applying a [tonemap operator](http://www.cs.utah.edu/~rei
         {
             XMVECTOR value = inPixels[j];
 
-            XMVECTOR scale = XMVectorDivide(XMVectorAdd(g_XMOne, XMVectorDivide(value, maxLum)), XMVectorAdd(g_XMOne, value));
+            XMVECTOR scale = XMVectorDivide(
+                XMVectorAdd(g_XMOne, XMVectorDivide(value, maxLum)),
+                XMVectorAdd(g_XMOne, value));
             XMVECTOR nvalue = XMVectorMultiply(value, scale);
 
             value = XMVectorSelect(value, nvalue, g_XMSelect1110);
