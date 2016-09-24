@@ -26,7 +26,6 @@ This function computes the maximum luminance of an input.
 
                 XMVECTOR v = *pixels++;
 
-                v = XMVectorSaturate(v);
                 v = XMVector3Dot(v, s_luminance);
 
                 maxLum = XMVectorMax(v, maxLum);
