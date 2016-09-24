@@ -5,7 +5,7 @@ Evaluates a user-supplied function across an image.
             void(const XMVECTOR* pixels, size_t width, size_t y)
         > pixelFunc );
 
-    HRESULT EvaluateImage(const Image* srcImages, size_t nimages, const TexMetadata& metadata,
+    HRESULT EvaluateImage(const Image* images, size_t nimages, const TexMetadata& metadata,
         std::function<
             void(const XMVECTOR* pixels, size_t width, size_t y)
         > pixelFunc );
