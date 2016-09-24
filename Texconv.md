@@ -7,7 +7,7 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
 
     texconv [-r] [-w number] [-h number] [-m number] [-f format]
     [-if filter] [-srgb | -srgbi | -srgbo] [-ft file-type] 
-    [-px string] [-sx string] [-o directory]
+    [-px string] [-sx string] [-o directory] [-y]
     [-hflip] [-vflip] [-sepalpha] [-wrap | -mirror]
     [-pmalpha | -alpha] [-fl feature-level] [-pow2]
     [-tu | -tf] [-dword] [-badtails] [-xlum]
@@ -47,6 +47,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-sx _string_**: Text string to attach to the end of the resulting texture's name. 
 
 **-o _directory_**: Output directory. 
+
+**-y**: overwrite existing output file if any. By default, the tool will skip the write if the output file already exists.
 
 **-hflip**: Perform horizonal flip of image   
 **-vflip**: Perform horizonal flip of image 
