@@ -23,6 +23,7 @@ _pixelFunc_: A callback function to invoke for each scanline of the image which 
 # Example
 This function performs a colorkey or [chromakey](https://en.wikipedia.org/wiki/Chroma_key) transformation setting alpha to 0 (transparent) wherever the color is found and 1 (opaque) otherwise.
 
+    ScratchImage result;
     hr = TransformImage(image->GetImages(), image->GetImageCount(), image->GetMetadata(),
         [](XMVECTOR* outPixels, const XMVECTOR* inPixels, size_t width, size_t y)
     {
@@ -45,7 +46,51 @@ This function performs a colorkey or [chromakey](https://en.wikipedia.org/wiki/C
             }
             outPixels[j] = value;
          }
-    }, *timage);
+    }, result);
+    if (FAILED(hr))
+        ...
+
+Here is an example for applying a [tonemap operator](http://www.cs.utah.edu/~reinhard/cdrom/):
+
+    XMVECTOR maxLum = XMVectorZero();
+    HRESULT hr = EvaluateImage(*image.GetImage(0, 0, 0),
+        [&](const XMVECTOR* pixels, size_t width, size_t y)
+        {
+            UNREFERENCED_PARAMETER(y);
+            for (size_t j = 0; j < width; ++j)
+            {
+                static const XMVECTORF32 s_luminance = { 0.3f, 0.59f, 0.11f, 0.f };
+
+                XMVECTOR v = *pixels++;
+
+                v = XMVector3Dot(v, s_luminance);
+
+                maxLum = XMVectorMax(v, maxLum);
+            }
+        });
+    if (FAILED(hr))
+        ...
+
+    maxLum = XMVectorMultiply(maxLum, maxLum);
+
+    ScratchImage result;
+    hr = TransformImage(image->GetImages(), image->GetImageCount(), image->GetMetadata(),
+        [](XMVECTOR* outPixels, const XMVECTOR* inPixels, size_t width, size_t y)
+    {
+        UNREFERENCED_PARAMETER(y);
+
+        for (size_t j = 0; j < width; ++j)
+        {
+            XMVECTOR value = inPixels[j];
+
+            XMVECTOR scale = XMVectorDivide(XMVectorAdd(g_XMOne, XMVectorDivide(value, maxLum)), XMVectorAdd(g_XMOne, value));
+            XMVECTOR nvalue = XMVectorMultiply(value, scale);
+
+            value = XMVectorSelect(value, nvalue, g_XMSelect1110);
+
+            outPixels[j] = value;
+        }
+    }, result);
     if (FAILED(hr))
         ...
 
