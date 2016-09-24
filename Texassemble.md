@@ -73,4 +73,4 @@ This loads the two image files 'lena.jpg' and 'peppers.tiff'. It resizes 'pepper
 
     texassemble h-cross cubemap.dds
 
-This loads the cubmeap.dds file, and outputs a ``cubemap.bmp`` with the cubemap faces arranged in a horizontal cross.
+This loads the cubemap, and outputs a ``cubemap.bmp`` with the cubemap faces arranged in a horizontal cross.
