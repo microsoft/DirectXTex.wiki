@@ -5,7 +5,7 @@ _This utility does not support mipmap generation or texture compression, but the
 # Syntax
 ``Texassemble.exe`` uses the following command syntax:
 
-    texassemble [command]
+    texassemble <command>
     [-r] [-w width] [-h height] [-f format]
     [-if filter] [-srgb | -srgbi | -srgbo]
     [-sepalpha] [-wrap | -mirror] [-alpha]
