@@ -25,7 +25,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-w _number_**: Width of the output texture in pixels.    
 **-h _number_**: Height of the output texture in pixels. If no size is given, the size is taken from the first input image.
 
-**-m _number_**: Number of mipmap levels to generate in the output texture. This setting only applies to DDS output. 
+**-m _number_**: Number of mipmap levels to generate in the output texture. This setting only applies to DDS output, which defaults to 0 which is generate all mipmaps. Use ``-m 1`` to remove mipmaps.
 
 **-f _format_**: Output format. Specify the DXGI format without the ``DXGI_FORMAT_`` prefix (i.e. ``-f R10G10B10A2_UNORM``). 
 
