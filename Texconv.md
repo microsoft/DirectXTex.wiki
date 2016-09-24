@@ -5,13 +5,15 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
 # Syntax
 ``Texconv.exe`` uses the following command syntax:
 
-    texconv [-r] [-w number] [-h number] [-m number] [-f format] [-if filter]
-    [-srgb | -srgbi | -srgbo] [-px string] [-sx string] [-o directory]
-    [-ft file-type] [-hflip] [-vflip] [-sepalpha] [-wrap | -mirror]
+    texconv [-r] [-w number] [-h number] [-m number] [-f format]
+    [-if filter] [-srgb | -srgbi | -srgbo] [-ft file-type] 
+    [-px string] [-sx string] [-o directory]
+    [-hflip] [-vflip] [-sepalpha] [-wrap | -mirror]
     [-pmalpha | -alpha] [-fl feature-level] [-pow2] [-tu | -tf] [-dword] [-badtails]
     [-xlum] [-dx10]  [-nologo]
     [-singleproc] [-gpu number | -nogpu] [-aw number]
-    [-nmap flags] [-nmapamp number] [-bcuniform] [-bcmax | -bcquick] [-bcdither]
+    [-nmap flags] [-nmapamp number]
+    [-bcuniform] [-bcmax | -bcquick] [-bcdither]
     [-wicq number] [-wiclossless] [-c colorkey] [-tonemap] [-timing]
     <file-name(s)>
 
@@ -31,11 +33,6 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-srgb**, **-srgbi**, or **-srgbo**: Use sRGB if both the input and output data are in the sRGB color format (ie. gamma ~2.2). Use sRGBi if only the input is in sRGB; use sRGBo if only the output is in sRGB.
 
-**-px _string_**: Text string to attach to the front of the resulting texture's name.  
-**-sx _string_**: Text string to attach to the end of the resulting texture's name. 
-
-**-o _directory_**: Output directory. 
-
 **-ft _file-type_**: A file type for the output texture. Use one of the following. The default value is ``dds``.
  * ``bmp``: Windows BMP
  * ``hdr``: Radiance RGBE
@@ -44,6 +41,11 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
  * ``tga``: Truevision Graphics Adapter
  * ``tif``, ``tiff``:  Tagged Image File Format
  *  ``wdp``, ``hdp``, ``jxr``: Windows Media Photo
+
+**-px _string_**: Text string to attach to the front of the resulting texture's name.  
+**-sx _string_**: Text string to attach to the end of the resulting texture's name. 
+
+**-o _directory_**: Output directory. 
 
 **-hflip**: Perform horizonal flip of image   
 **-vflip**: Perform horizonal flip of image 
