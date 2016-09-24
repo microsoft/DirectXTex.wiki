@@ -59,9 +59,9 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-alpha**: Converts a premultiplied alpha image to non-premultiplied alpha (a.k.a. straight alpha).
 
-**-pow2**: Fits each texture to a power-of-2 for width & height, minimizing changes to the aspect ratio. 
-
 **-fl _feature-level_**: Sets the target feature level which determines the maximum supported texture size: ``9.1``, ``9.2``, ``9.3``, ``10.0``, ``10.1``, ``11.0``, ``11.1``, ``12.0``, or ``12.1``. Defaults to ``11.0`` which is 16834, the limit for 11.x and 12.x Feature Level hardware.
+
+**-pow2**: Fits each texture to a power-of-2 for width & height, minimizing changes to the aspect ratio. 
 
 **-tu**: DDS files with TYPELESS formats are treated as UNORM    
 **-tf**: DDS files with TYPELESS formats are treated as FLOAT 
