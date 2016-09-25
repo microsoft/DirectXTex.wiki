@@ -62,7 +62,7 @@ Results in the following output:
 
 The analyzer computes statistics for the image:
 
-    texdiag info tex_dxt1.DDS
+    texdiag analyze tex_dxt1.DDS
 
 Results in the following output:
 
