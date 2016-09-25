@@ -157,7 +157,7 @@ Results in the following output:
 	         4 color blocks - 0
 	         3 color blocks - 1
 
-THe tool can be used to compute an error metric between two images:
+The tool can be used to compute an error metric between two images:
 
     texdiag.exe compare reftexture.dds reftexture_dxt1.DDS
 
@@ -181,7 +181,7 @@ Results in the following output:
         Average MSE: 0.010048 (0.004751 0.000236 0.003603 0.000000) PSNR 25.431186 dB
         Maximum MSE: 0.067044 (0.033618 0.001000 0.032426 0.000000) PSNR 16.507608 dB
 
-For block-compressed (BC) DDS files
+For block-compressed (BC) DDS files, the tool can dump out details about particular blocks in the compressed image for more detailed debugging:
 
     texdiag.exe dumpbc -targetx 8 -targety 12 tex_dxt1.DDS
 
