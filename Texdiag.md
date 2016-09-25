@@ -157,6 +157,30 @@ Results in the following output:
 	         4 color blocks - 0
 	         3 color blocks - 1
 
+THe tool can be used to compute an error metric between two images:
+
+    texdiag.exe compare reftexture.dds reftexture_dxt1.DDS
+
+Results in the following output:
+
+    1: reftexture.dds
+    2: reftexture_dxt1.DDS
+    Results by item (  1) and mip (  9)
+
+    [  0,  0]: 0.000007 (0.000003 0.000001 0.000003 0.000000) PSNR 56.426357 dB
+    [  0,  1]: 0.000094 (0.000033 0.000029 0.000033 0.000000) PSNR 45.034111 dB
+    [  0,  2]: 0.000240 (0.000083 0.000073 0.000083 0.000000) PSNR 40.974899 dB
+    [  0,  3]: 0.005770 (0.000604 0.000579 0.004586 0.000000) PSNR 27.159737 dB
+    [  0,  4]: 0.067044 (0.033618 0.001000 0.032426 0.000000) PSNR 16.507608 dB
+    [  0,  5]: 0.014921 (0.007250 0.000319 0.007352 0.000000) PSNR 23.033331 dB
+    [  0,  6]: 0.001642 (0.000840 0.000101 0.000701 0.000000) PSNR 32.618088 dB
+    [  0,  7]: 0.000287 (0.000125 0.000012 0.000151 0.000000) PSNR 40.190742 dB
+    [  0,  8]: 0.000425 (0.000208 0.000009 0.000208 0.000000) PSNR 38.488575 dB
+
+        Minimum MSE: 0.000007 (0.000003 0.000001 0.000003 0.000000) PSNR 56.426357 dB
+        Average MSE: 0.010048 (0.004751 0.000236 0.003603 0.000000) PSNR 25.431186 dB
+        Maximum MSE: 0.067044 (0.033618 0.001000 0.032426 0.000000) PSNR 16.507608 dB
+
 For block-compressed (BC) DDS files
 
     texdiag.exe dumpbc -targetx 8 -targety 12 tex_dxt1.DDS
