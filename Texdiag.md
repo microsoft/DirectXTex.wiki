@@ -44,11 +44,13 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 
 # Examples
 
+The basic use for this tool is just printing out the metadata for the image:
+
     texdiag info reftexture.dds
 
 Results in the following output:
 
-    reftexture.dd
+    reftexture.dds
             width = 256
            height = 256
             depth = 1
@@ -58,6 +60,100 @@ Results in the following output:
         dimension = 2D
        alpha mode = Unknown
 
+The analyzer computes statistics for the image:
 
+    texdiag info tex_dxt1.DDS
 
+Results in the following output:
+
+    tex_dxt1.DDS
+    Results by item (  1) and mip (  8)
+
+    Result item   0, mip   0:
+	     Minimum - (0.000000 0.000000 0.000000 1.000000)
+	     Average - (0.046211 0.051364 0.043492 1.000000)
+	     Maximum - (0.870968 0.825397 0.806452 1.000000)
+	    Variance - (438.820526 402.858032 295.667084 0.000000)
+	     Std Dev - (20.948044 20.071323 17.194973 0.000000)
+	            Compression - BC1_UNORM
+	           Total blocks - 1024
+	         4 color blocks - 132
+	         3 color blocks - 892
+
+    Result item   0, mip   1:
+	     Minimum - (0.000000 0.000000 0.000000 1.000000)
+	     Average - (0.046072 0.051374 0.043398 1.000000)
+	     Maximum - (0.838710 0.746032 0.677419 1.000000)
+	    Variance - (108.159210 98.821289 71.980316 0.000000)
+	     Std Dev - (10.399962 9.940889 8.484121 0.000000)
+	            Compression - BC1_UNORM
+	           Total blocks - 256
+	         4 color blocks - 45
+	         3 color blocks - 211
+
+    Result item   0, mip   2:
+	     Minimum - (0.000000 0.000000 0.000000 1.000000)
+	     Average - (0.046266 0.051228 0.043741 1.000000)
+	     Maximum - (0.806452 0.698413 0.612903 1.000000)
+	    Variance - (26.114519 23.424675 17.333866 0.000000)
+	     Std Dev - (5.110237 4.839904 4.163396 0.000000)
+	            Compression - BC1_UNORM
+	           Total blocks - 64
+	         4 color blocks - 14
+	         3 color blocks - 50
+
+    Result item   0, mip   3:
+	     Minimum - (0.000000 0.000000 0.000000 1.000000)
+	     Average - (0.045741 0.050141 0.042297 1.000000)
+	     Maximum - (0.677419 0.650794 0.645161 1.000000)
+	    Variance - (6.148984 5.431025 3.997676 0.000000)
+	     Std Dev - (2.479715 2.330456 1.999419 0.000000)
+	            Compression - BC1_UNORM
+	           Total blocks - 16
+	         4 color blocks - 8
+	         3 color blocks - 8
+
+    Result item   0, mip   4:
+	     Minimum - (0.000000 0.000000 0.000000 1.000000)
+	     Average - (0.044355 0.052497 0.041667 1.000000)
+	     Maximum - (0.666667 0.544974 0.451613 1.000000)
+	    Variance - (1.234477 0.926867 0.652908 0.000000)
+	     Std Dev - (1.111070 0.962739 0.808027 0.000000)
+	            Compression - BC1_UNORM
+	           Total blocks - 4
+	         4 color blocks - 4
+	         3 color blocks - 0
+
+    Result item   0, mip   5:
+	     Minimum - (0.000000 0.015873 0.032258 1.000000)
+	     Average - (0.044355 0.051587 0.056452 1.000000)
+	     Maximum - (0.354839 0.301587 0.225806 1.000000)
+	    Variance - (0.164383 0.106576 0.048907 0.000000)
+	     Std Dev - (0.405442 0.326460 0.221150 0.000000)
+	            Compression - BC1_UNORM
+	           Total blocks - 1
+	         4 color blocks - 1
+	         3 color blocks - 0
+
+    Result item   0, mip   6:
+	     Minimum - (0.000000 0.031746 0.032258 1.000000)
+	     Average - (0.048387 0.055556 0.048387 1.000000)
+	     Maximum - (0.096774 0.079365 0.064516 1.000000)
+	    Variance - (0.009365 0.002268 0.001041 0.000000)
+	     Std Dev - (0.096774 0.047619 0.032258 0.000000)
+	            Compression - BC1_UNORM
+	           Total blocks - 1
+	         4 color blocks - 0
+	         3 color blocks - 1
+
+    Result item   0, mip   7:
+	     Minimum - (0.048387 0.055556 0.048387 1.000000)
+	     Average - (0.048387 0.055556 0.048387 1.000000)
+	     Maximum - (0.048387 0.055556 0.048387 1.000000)
+	    Variance - (0.000000 0.000000 0.000000 0.000000)
+	     Std Dev - (0.000000 0.000000 0.000000 0.000000)
+	            Compression - BC1_UNORM
+	           Total blocks - 1
+	         4 color blocks - 0
+	         3 color blocks - 1
 
