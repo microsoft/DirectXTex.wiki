@@ -38,6 +38,26 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 
 **-xlum**: DDS files with L8, A8L8, or L16 formats are expanded to 8:8:8:8 or 16:16:16:16. Without this flag, they are converted to 1-channel (red) or 2-channel (red/green) formats.
 
-**targetx** _num_, **targety** _num_: Provides a target pixel location for the _dumpbc_ command. For ``DDS`` files with mipmap chains it will match the block that maps to the pixel location in subsequently lower mip-levels.
+**-targetx** _num_, **-targety** _num_: Provides a target pixel location for the ``dumpbc`` command. For ``DDS`` files with mipmap chains it will match the block that maps to the pixel location in subsequently lower mip-levels. By default ``dumpbc`` dumps out all blocks.
 
 **-nologo**: Suppress copyright message. 
+
+# Examples
+
+    texdiag info reftexture.dds
+
+Results in the following output:
+
+    reftexture.dd
+            width = 256
+           height = 256
+            depth = 1
+        mipLevels = 9
+        arraySize = 1
+           format = B8G8R8A8_UNORM
+        dimension = 2D
+       alpha mode = Unknown
+
+
+
+
