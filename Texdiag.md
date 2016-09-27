@@ -20,6 +20,8 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 
 **compare**: Compares two images and returns the mean-square-error and peak-signal-to-noise ratio between them. _Images must be the same size in width & height_.
 
+**diff**: Creates an image of absolute differences between two images. _Images must be the same size in width & height_.
+
 **dumpbc**: Prints out the content of a BC compressed image in a human readable form. Can output all blocks or just a block for a given target pixel.
 
 # Optional Switches Description 
@@ -37,6 +39,12 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 **-badtails**: For older DDS files that incorrectly encode the DXTn block compression mipchain surface blocks smaller than 4x4. This switch causes the loader to tolerate the slightly too short file length and to copy the 4x4 blocks to the smaller ones. The result is not identical to re-computing computing the mipchain fully, but does provide non-corrupted data.
 
 **-xlum**: DDS files with L8, A8L8, or L16 formats are expanded to 8:8:8:8 or 16:16:16:16. Without this flag, they are converted to 1-channel (red) or 2-channel (red/green) formats.
+
+**-f** _format_*: Provides the desired output format for a ``diff`` command. Defaults to BRGA32.
+
+**-o** _filename_*: Provides the output filename and file type for a ``diff`` command. Defaults to the same as the first input image as a `BMP``.
+
+**-y**: overwrite existing output file (if any) for ``diff`` command.
 
 **-targetx** _num_, **-targety** _num_: Provides a target pixel location for the ``dumpbc`` command. For ``DDS`` files with mipmap chains it will match the block that maps to the pixel location in subsequently lower mip-levels. By default ``dumpbc`` dumps out all blocks.
 
