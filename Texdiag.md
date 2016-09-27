@@ -84,6 +84,7 @@ Results in the following output:
 	     Maximum - (0.870968 0.825397 0.806452 1.000000)
 	    Variance - (438.820526 402.858032 295.667084 0.000000)
 	     Std Dev - (20.948044 20.071323 17.194973 0.000000)
+           Luminance - 0.794695 (maximum)
 	            Compression - BC1_UNORM
 	           Total blocks - 1024
 	         4 color blocks - 132
@@ -95,6 +96,7 @@ Results in the following output:
 	     Maximum - (0.838710 0.746032 0.677419 1.000000)
 	    Variance - (108.159210 98.821289 71.980316 0.000000)
 	     Std Dev - (10.399962 9.940889 8.484121 0.000000)
+           Luminance - 0.762739 (maximum)
 	            Compression - BC1_UNORM
 	           Total blocks - 256
 	         4 color blocks - 45
@@ -106,6 +108,7 @@ Results in the following output:
 	     Maximum - (0.806452 0.698413 0.612903 1.000000)
 	    Variance - (26.114519 23.424675 17.333866 0.000000)
 	     Std Dev - (5.110237 4.839904 4.163396 0.000000)
+           Luminance - 0.721418 (maximum)
 	            Compression - BC1_UNORM
 	           Total blocks - 64
 	         4 color blocks - 14
@@ -117,6 +120,7 @@ Results in the following output:
 	     Maximum - (0.677419 0.650794 0.645161 1.000000)
 	    Variance - (6.148984 5.431025 3.997676 0.000000)
 	     Std Dev - (2.479715 2.330456 1.999419 0.000000)
+           Luminance - 0.602960 (maximum)
 	            Compression - BC1_UNORM
 	           Total blocks - 16
 	         4 color blocks - 8
@@ -128,6 +132,7 @@ Results in the following output:
 	     Maximum - (0.666667 0.544974 0.451613 1.000000)
 	    Variance - (1.234477 0.926867 0.652908 0.000000)
 	     Std Dev - (1.111070 0.962739 0.808027 0.000000)
+           Luminance - 0.568846 (maximum)
 	            Compression - BC1_UNORM
 	           Total blocks - 4
 	         4 color blocks - 4
@@ -139,6 +144,7 @@ Results in the following output:
 	     Maximum - (0.354839 0.301587 0.225806 1.000000)
 	    Variance - (0.164383 0.106576 0.048907 0.000000)
 	     Std Dev - (0.405442 0.326460 0.221150 0.000000)
+           Luminance - 0.309227 (maximum)
 	            Compression - BC1_UNORM
 	           Total blocks - 1
 	         4 color blocks - 1
@@ -150,6 +156,7 @@ Results in the following output:
 	     Maximum - (0.096774 0.079365 0.064516 1.000000)
 	    Variance - (0.009365 0.002268 0.001041 0.000000)
 	     Std Dev - (0.096774 0.047619 0.032258 0.000000)
+           Luminance - 0.082954 (maximum)
 	            Compression - BC1_UNORM
 	           Total blocks - 1
 	         4 color blocks - 0
@@ -161,6 +168,7 @@ Results in the following output:
 	     Maximum - (0.048387 0.055556 0.048387 1.000000)
 	    Variance - (0.000000 0.000000 0.000000 0.000000)
 	     Std Dev - (0.000000 0.000000 0.000000 0.000000)
+           Luminance - 0.052616 (maximum)
 	            Compression - BC1_UNORM
 	           Total blocks - 1
 	         4 color blocks - 0
@@ -189,6 +197,12 @@ Results in the following output:
         Minimum MSE: 0.000007 (0.000003 0.000001 0.000003 0.000000) PSNR 56.426357 dB
         Average MSE: 0.010048 (0.004751 0.000236 0.003603 0.000000) PSNR 25.431186 dB
         Maximum MSE: 0.067044 (0.033618 0.001000 0.032426 0.000000) PSNR 16.507608 dB
+
+The tool can be used to create a difference image:
+
+    texdiag.exe diff reftexture.dds reftexture_dxt1.DDS
+
+This results in a file ``reftexture.bmp`` with the absolute value of the differences in RGB (alpha is always fully opaque).
 
 For block-compressed (BC) DDS files, the tool can dump out details about particular blocks in the compressed image for more detailed debugging:
 
