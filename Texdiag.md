@@ -7,6 +7,7 @@ DirectXTex sample is a command-line utility analyzing the content of images.
 
     texdiag <command> [-r]
     [-if filter] [-tu | -tf] [-dword] [-badtails] [-xlum]
+    [-f format] [-o filename] [-y]
     [-targetx <num>] [-targety <num>] [-nologo]
     <file-name(s)>
 
