@@ -43,7 +43,7 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 
 **-f** _format_: Provides the desired output format for a ``diff`` command. Defaults to BRGA32.
 
-**-o** _filename_: Provides the output filename and file type for a ``diff`` command. Defaults to the same as the first input image as a `BMP``.
+**-o** _filename_: Provides the output filename and file type for a ``diff`` command. Defaults to the same as the first input image as a ``bmp``.
 
 **-y**: overwrite existing output file (if any) for ``diff`` command.
 
