@@ -51,3 +51,8 @@ For Convert operations, these flags control special-case logic in the non-WIC pa
 * ``TEX_FILTER_RGB_COPY_GREEN`` When converting from RGB to R formats, this indicates that the GREEN channel could be copied. For RGB to RG conversions, it can be combined with RED or BLUE to control which channels end up in the output.
 * ``TEX_FILTER_RGB_COPY_BLUE`` When converting from RGB to R formats, this indicates that the BLUE channel could be copied. For RGB to RG conversions, it can be combined with RED or GREEN to control which channels end up in the output.
 
+# Special conversion cases
+For Convert operations, these flags enable special-case logic in the non-WIC paths.
+
+* ``TEX_FILTER_FLOAT_X2BIAS`` Enables special ``*2 -1`` conversion cases for converting unorm <-> float, and positive-only-floats <-> float/snorm. These are typically used with normal maps.
+
