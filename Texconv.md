@@ -15,7 +15,8 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     [-singleproc] [-gpu number | -nogpu] [-aw number]
     [-nmap flags] [-nmapamp number]
     [-bcuniform] [-bcmax | -bcquick] [-bcdither]
-    [-wicq number] [-wiclossless] [-c colorkey] [-tonemap] [-timing]
+    [-wicq number] [-wiclossless] [-c colorkey] [-tonemap] [-x2bias]
+    [-timing]
     <file-name(s)>
 
 The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
@@ -116,6 +117,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-c _color_**: Provides a colorkey/[chromakey](https://en.wikipedia.org/wiki/Chroma_key) value which is used to replace a specific RGB color in hexadecimal (within a tolerance) with alpha 0.0. Any existing color channel is overwritten. For example, ``-c 0000FF`` for a blue colorkey, ``-c 00FF00`` for a green colorkey, ``-c 0CFF5D`` for the typical 'green-screen' in a video.
 
 **-tonemap**: Applies [tonemap operator](http://www.cs.utah.edu/~reinhard/cdrom/) based on maximum luminosity to ensure HDR image data is adjusted to an LDR range.
+
+**-x2bias**: Enables special ``*2 -1`` conversion cases for converting unorm <-> float, and positive-only-floats <-> float/snorm.
 
 **-timing**: Displays compression timing information
 
