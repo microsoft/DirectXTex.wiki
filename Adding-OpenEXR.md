@@ -1,7 +1,7 @@
 The [OpenEXR](http://www.openexr.com/) library can be obtained from [GitHub](https://github.com/openexr/openexr). Building the library requires [CMake](https://cmake.org/download/) and [ZLib](http://www.zlib.net).
 
-> To build the library with Visual C++ 2015 for x64, the [zlib.cmd](https://raw.githubusercontent.com/vfxpro99/usd-build-club/master/prerequisites-vc140-x64/zlib.cmd) and [openexr.cmd](
-https://raw.githubusercontent.com/vfxpro99/usd-build-club/master/prerequisites-vc140-x64/openexr.cmd) scripts can be used. Be sure to have installed the _Git for Windows_ tools.
+> To build the library with Visual C++ 2015 for x64, the [zlib.cmd](https://raw.githubusercontent.com/vfxpro99/usd-build-club/master/prerequisites-vc140-x64/zlib.cmd) script followed by the [openexr.cmd](
+https://raw.githubusercontent.com/vfxpro99/usd-build-club/master/prerequisites-vc140-x64/openexr.cmd) script can be used. Be sure to have installed the _Git for Windows_ tools.
 
 # Source
 
