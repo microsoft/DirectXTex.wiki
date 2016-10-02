@@ -2,7 +2,7 @@ The DirectXTex library includes a full-featured ``DDS`` reader and writer includ
 
 _The library assumes that the client code will have already called ``CoInitialize``, ``CoInitializeEx``, or ``Windows::Foundation::Initialize`` as needed by the application before calling any DirectXTex routines_
 
-> Use of ``EXR`` requires the OpenEXR library and additional code. See [[Adding OpenEXR]] for more details.
+> Support for ``EXR`` requires the OpenEXR library and additional code. See [[Adding OpenEXR]] for more details.
 
 # Headers
 The majority of the header files here are intended for internal implementation of the library only (BC.h, DDS.h, DirectXTexP.h, and scoped.h). Only **DirectXTex.h** (and **DirectXTex.inl**) is meant as a 'public' header for the library.
