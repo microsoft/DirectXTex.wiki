@@ -144,3 +144,7 @@ This loads the PNG image 'heightmap.png', converts it to a normal-map using lumi
     texconv myimage.hdr -tonemap -ft BMP
 
 This loads the HDR (Radiance RGBE) image `myimage.hdr`, performs a tone-mapping operation, and then writes the result to `myimage.bmp`.
+
+# Remarks
+
+Support for [OpenEXR](http://www.openexr.com/) (``EXR``) can be added to the *texconv* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library.
