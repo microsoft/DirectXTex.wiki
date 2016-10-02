@@ -1,9 +1,11 @@
-The [OpenEXR](http://www.openexr.com/) library can be obtained from [GitHub](https://github.com/openexr/openexr). Building the library requires [CMake](https://cmake.org/download/) and [ZLib](http://www.zlib.net).
+The [OpenEXR] format is a high dynamic-range (HDR) image file format developed by Industrial Light & Magic for use in computer imaging applications. It is commonly used as a source format for HDR textures.
+
+# Building the OpenEXR auxiliary library
+
+The OpenEXR library can be obtained from [GitHub](https://github.com/openexr/openexr). Building the library requires [CMake](https://cmake.org/download/) and [ZLib](http://www.zlib.net).
 
 > To build the library with Visual C++ 2015 for x64, the [zlib.cmd](https://raw.githubusercontent.com/vfxpro99/usd-build-club/master/prerequisites-vc140-x64/zlib.cmd) script followed by the [openexr.cmd](
 https://raw.githubusercontent.com/vfxpro99/usd-build-club/master/prerequisites-vc140-x64/openexr.cmd) script can be used. Be sure to have installed the _Git for Windows_ tools (optional feature of Visual Studio) before running as well.
-
-# Building the OpenEXR auxiliary library
 
 The DirectXTex auxiliary module for loading ``EXR`` files is in the [DirectXTexEXR.h](https://raw.githubusercontent.com/wiki/Microsoft/DirectXTex/DirectXTexEXR.h) and [DirectXTexEXR.cpp](https://raw.githubusercontent.com/wiki/Microsoft/DirectXTex/DirectXTexEXR.cpp) source files. Save these files to your project directory and add them to the project.
 
