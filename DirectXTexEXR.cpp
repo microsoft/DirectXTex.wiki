@@ -6,6 +6,9 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 //--------------------------------------------------------------------------------------
 
+//Uncomment if you add DirectXTexEXR to your copy of the DirectXTex library
+//#include "DirectXTexp.h"
+
 #include "DirectXTexEXR.h"
 
 #include <DirectXPackedVector.h>
@@ -29,6 +32,7 @@ static_assert(sizeof(Imf::Rgba) == 8, "Mismatch size");
 using namespace DirectX;
 using PackedVector::XMHALF4;
 
+// Comment out this first anonymous namespace if you add the include of DirectXTexP.h above
 namespace
 {
     struct handle_closer { void operator()(HANDLE h) { assert(h != INVALID_HANDLE_VALUE); if (h) CloseHandle(h); } };
@@ -60,7 +64,10 @@ namespace
     private:
         HANDLE m_handle;
     };
+}
 
+namespace
+{
     class com_exception : public std::exception
     {
     public:
