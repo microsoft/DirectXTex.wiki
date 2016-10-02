@@ -1,4 +1,4 @@
-The [OpenEXR] format is a high dynamic-range (HDR) image file format developed by Industrial Light & Magic for use in computer imaging applications. It is commonly used as a source format for HDR textures.
+The [OpenEXR](http://www.openexr.com/) format is a high dynamic-range (HDR) image file format developed by Industrial Light & Magic for use in computer imaging applications. It is commonly used as a source format for HDR textures.
 
 # Building the OpenEXR auxiliary library
 
