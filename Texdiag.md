@@ -262,3 +262,6 @@ Results in the following output:
                           E1: (R: 0.065, G: 0.063, B: 0.065)
                        Index: 2 3 3 3 | 3 3 3 3 | 3 3 3 3 | 3 3 3 3
 
+# Remarks
+
+Support for [OpenEXR](http://www.openexr.com/) (``EXR``) can be added to the *texdiag* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library.
