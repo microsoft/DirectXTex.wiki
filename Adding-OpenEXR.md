@@ -1,5 +1,7 @@
 The [OpenEXR](http://www.openexr.com/) format is a high dynamic-range (HDR) image file format developed by Industrial Light & Magic for use in computer imaging applications. It is commonly used as a source format for HDR textures.
 
+_Be sure to note that the OpenEXR library has it's own [license terms](http://www.openexr.com/license.html), as does the required [ZLIB library](http://www.zlib.net/zlib_license.html).
+
 # Building the OpenEXR auxiliary library
 
 The OpenEXR library can be obtained from [GitHub](https://github.com/openexr/openexr). Building the library requires [CMake](https://cmake.org/download/) and [ZLib](http://www.zlib.net).
