@@ -44,10 +44,10 @@ Saves a single image to a ``.EXR`` file.
 
 * ``R16G16B16A16_FLOAT``, ``R32G32B32A32_FLOAT``, and ``R32G32B32_FLOAT`` data are supported for writing.
 
-# Parameters
+## Parameters
 For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
 
-# Examples
+## Examples
 
 This is a simple loading example. The ``EXR`` format cannot contain complicated multi-image formats, so the _TexMetadata_ info is redundant information.
 
