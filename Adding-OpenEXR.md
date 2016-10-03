@@ -56,7 +56,7 @@ This is a simple loading example.
     if ( FAILED(hr) )
         // error
 
-A ``EXR`` file can only store one 2D image.
+Storing an image.
 
     const Image* img = image->GetImage(0,0,0);
     assert( img );
