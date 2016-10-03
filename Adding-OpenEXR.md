@@ -11,7 +11,7 @@ https://raw.githubusercontent.com/vfxpro99/usd-build-club/master/prerequisites-v
 
 The DirectXTex auxiliary module for loading ``EXR`` files is in the [DirectXTexEXR.h](https://raw.githubusercontent.com/wiki/Microsoft/DirectXTex/DirectXTexEXR.h) and [DirectXTexEXR.cpp](https://raw.githubusercontent.com/wiki/Microsoft/DirectXTex/DirectXTexEXR.cpp) source files. Save these files to your project directory and add them to the project.
 
-> Note if you want to add OpenEXR support directly to your local build of the DirectXTex library, you should edit ``DirectXTexEXR.cpp`` and add ``#include "DirectXTexP.h`` to the top of the file. This is required for proper Precompiled Header behavior. You should also comment out the first anonymous namespace as it defines helpers already defined in the ``DirectXTexP.h`` header such as ``safe_handle``, ``ScopedHandle``, ``auto_delete_file``, etc.
+> Note if you want to add OpenEXR support directly to your local build of the DirectXTex library, you should edit ``DirectXTexEXR.cpp`` and add ``#include "DirectXTexP.h"`` to the top of the file. This is required for proper Precompiled Header behavior. You should also comment out the first anonymous namespace as it defines helpers already defined in the ``DirectXTexP.h`` header such as ``safe_handle``, ``ScopedHandle``, ``auto_delete_file``, etc.
 
 For the ``DirectXTexEXR.cpp`` file, update the project property _Additional Include Directories_ to include the OpenEXR library headers.
 
