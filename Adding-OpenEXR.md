@@ -86,3 +86,5 @@ Sample images can be obtained from [GitHub](https://github.com/openexr/openexr-i
 # Further reading
 
 Kainz, Bogart, and Hess. "Chapter 26. The OpenEXR Image File Format", _GPU Gems_, Addison-Wesley, 2004 [link](http://http.developer.nvidia.com/GPUGems/gpugems_ch26.html)
+
+[High Dynamic Range Image Encodings](http://www.anyhere.com/gward/hdrenc/hdr_encodings.html)
