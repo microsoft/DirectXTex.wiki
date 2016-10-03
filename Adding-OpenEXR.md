@@ -1,4 +1,4 @@
-The [OpenEXR](http://www.openexr.com/) format is a high dynamic-range (HDR) image file format developed by Industrial Light & Magic for use in computer imaging applications. It is commonly used as a source format for HDR textures.
+The [OpenEXR](https://en.wikipedia.org/wiki/OpenEXR) format is a high dynamic-range (HDR) image file format developed by Industrial Light & Magic for use in computer imaging applications. It is commonly used as a source format for HDR textures.
 
 _Be sure to note that the OpenEXR library has it's own [license terms](http://www.openexr.com/license.html), as does the required [ZLIB library](http://www.zlib.net/zlib_license.html)._
 
@@ -84,6 +84,7 @@ You can also save data directly from memory without using the intermediate **Scr
 Sample images can be obtained from [GitHub](https://github.com/openexr/openexr-images).
 
 # Further reading
+[OpenEXR](http://www.openexr.com/) 
 
 Kainz, Bogart, and Hess. "Chapter 26. The OpenEXR Image File Format", _GPU Gems_, Addison-Wesley, 2004 [link](http://http.developer.nvidia.com/GPUGems/gpugems_ch26.html)
 
