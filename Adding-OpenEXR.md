@@ -23,13 +23,13 @@ For the executables that build with this support, you need to update the project
 
 # Functions
 
-# GetMetadataFromEXRFile
+## GetMetadataFromEXRFile
 Returns the _TexMetadata_ from a ``.EXR`` file.
 
     HRESULT GetMetadataFromEXRFile( const wchar_t* szFile,
                                     TexMetadata& metadata );
 
-# LoadFromEXRFile
+## LoadFromEXRFile
 Loads a ``.EXR`` file.
 
     HRESULT LoadFromEXRFile const wchar_t* szFile,
@@ -37,7 +37,7 @@ Loads a ``.EXR`` file.
 
 * The data is always loaded as ``R16G16B16A16_FLOAT``.
 
-# SaveToEXRFile
+## SaveToEXRFile
 Saves a single image to a ``.EXR`` file.
 
     HRESULT SaveToEXRFile( const Image& image, const wchar_t* szFile );
