@@ -42,14 +42,14 @@ Saves a single image to a ``.EXR`` file.
 
     HRESULT SaveToEXRFile( const Image& image, const wchar_t* szFile );
 
-* ``R16G16B16A16_FLOAT``, ``R32G32B32A32_FLOAT``, and ``R32G32B32_FLOAT`` data are supported for writing.
+* ``R16G16B16A16_FLOAT``, ``R32G32B32A32_FLOAT``, and ``R32G32B32_FLOAT`` data are supported for writing, and are always written as ``half`` channel format data.
 
 ## Parameters
 For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
 
 ## Examples
 
-This is a simple loading example. The ``EXR`` format cannot contain complicated multi-image formats, so the _TexMetadata_ info is redundant information.
+This is a simple loading example.
 
     auto image = std::make_unique<ScratchImage>();
     HRESULT hr = LoadFromEXRFile( L"flowers.exr", nullptr, *image );
