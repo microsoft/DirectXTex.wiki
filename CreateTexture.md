@@ -89,7 +89,7 @@ _This function is intended for use with tools or editor programs. For runtime/en
         if ( FAILED(hr) )
             // error!
 
-        // upload is implemented by application developer. Here's one solution:
+        // upload is implemented by application developer. Here's one solution using <d3dx12.h>
         const UINT64 uploadBufferSize = GetRequiredIntermediateSize(pResource,
             0, static_cast<unsigned int>(subresources.size()));
 
