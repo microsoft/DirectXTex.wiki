@@ -2,6 +2,7 @@ Creates a Direct3D 11 resource from a set of images.
 
 _This function is intended for use with tools or editor programs. For runtime/engine use, we strongly recommend using [DDSTextureLoader](https://github.com/Microsoft/DirectXTK/wiki/DDSTextureLoader), and/or [WICTextureLoader](https://github.com/Microsoft/DirectXTK/wiki/WICTextureLoader) instead of DirectXTex._
 
+## DirectX 11
     HRESULT CreateTexture( ID3D11Device* pDevice,
         const Image* srcImages, size_t nimages, const TexMetadata& metadata,
         ID3D11Resource** ppResource );
@@ -12,6 +13,19 @@ _This function is intended for use with tools or editor programs. For runtime/en
         unsigned int cpuAccessFlags, unsigned int miscFlags,
         bool forceSRGB,
         ID3D11Resource** ppResource );
+
+## DirectX 12
+
+    HRESULT CreateTexture( ID3D12Device* pDevice, const TexMetadata& metadata,
+        ID3D12Resource** ppResource );
+
+    HRESULT CreateTextureEx( ID3D12Device* pDevice, const TexMetadata& metadata,
+        D3D12_RESOURCE_FLAGS resFlags, bool forceSRGB,
+        ID3D12Resource** ppResource );
+
+    HRESULT PrepareUpload( ID3D12Device* pDevice,
+        const Image* srcImages, size_t nimages, const TexMetadata& metadata,
+        std::vector<D3D12_SUBRESOURCE_DATA>& subresources );
 
 # Parameters
 
@@ -48,6 +62,8 @@ _This function is intended for use with tools or editor programs. For runtime/en
     {
         hr = LoadFromWICFile( filename, WIC_FLAGS_NONE, nullptr, image );
     }
+
+## DirectX 11
     if ( SUCCEEDED(hr) )
     {
         ID3D11Resource* pResource = nullptr;
@@ -55,9 +71,27 @@ _This function is intended for use with tools or editor programs. For runtime/en
             image.GetImages(), image.GetImageCount(),
             image.GetMetadata(), &pResource );
         if ( FAILED(hr) )
-        {
-            ...
+            // error!
+
+## DirectX 12
+
+    if ( SUCCEEDED(hr) )
+    {
+        ID3D12Resource* pResource = nullptr;
+        hr = CreateTexture( device, image.GetMetadata(), &pResource );
+        if ( FAILED(hr) )
+            // error!
+
+        std::vector<D3D12_SUBRESOURCE_DATA> subresources;
+        hr = PrepareUpload( device, image.GetImages(), image.GetImageCount(), metadata, subresources );
+        if ( FAILED(hr) )
+            // error!
+
+        // upload is implemented by application developer
 
 # Remark
 
 This function does not provide support for auto-gen mipmaps (the runtime/engine loaders can support this) because the assumption is if you need mipmaps with DirectTex you will call [[GenerateMipMaps]] or [[GenerateMipMaps3D]]
+
+> If support for DirectX 12 is required, you must explicitly include ``#include <d3d12.h>`` before including ``#include "DirectXTex.h"``
+
