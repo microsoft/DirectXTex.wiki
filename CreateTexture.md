@@ -1,4 +1,4 @@
-Creates a Direct3D 11 resource from a set of images.
+Creates a Direct3D resource from a set of images.
 
 _This function is intended for use with tools or editor programs. For runtime/engine use, we strongly recommend using [DDSTextureLoader](https://github.com/Microsoft/DirectXTK/wiki/DDSTextureLoader), and/or [WICTextureLoader](https://github.com/Microsoft/DirectXTK/wiki/WICTextureLoader) instead of DirectXTex._
 
