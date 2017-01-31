@@ -84,11 +84,30 @@ _This function is intended for use with tools or editor programs. For runtime/en
             // error!
 
         std::vector<D3D12_SUBRESOURCE_DATA> subresources;
-        hr = PrepareUpload( device, image.GetImages(), image.GetImageCount(), metadata, subresources );
+        hr = PrepareUpload( device, image.GetImages(), image.GetImageCount(), metadata,
+            subresources );
         if ( FAILED(hr) )
             // error!
 
-        // upload is implemented by application developer
+        // upload is implemented by application developer. Here's one solution:
+        const UINT64 uploadBufferSize = GetRequiredIntermediateSize(pResource,
+            0, static_cast<unsigned int>(subresources.size()));
+
+        ComPtr<ID3D12Resource> textureUploadHeap;
+        hr = device->CreateCommittedResource(
+            &CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_UPLOAD),
+            D3D12_HEAP_FLAG_NONE,
+            &CD3DX12_RESOURCE_DESC::Buffer(uploadBufferSize),
+            D3D12_RESOURCE_STATE_GENERIC_READ,
+            nullptr,
+            IID_PPV_ARGS(textureUploadHeap.GetAddressOf()));
+        if (FAILED(hr))
+            // error!
+
+        UpdateSubresources(commandList,
+            pResource, textureUploadHeap.Get(),
+            0, 0, static_cast<unsigned int>(subresources.size()),
+            subresources.data());
 
 # Remark
 
