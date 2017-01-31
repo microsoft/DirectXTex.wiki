@@ -115,3 +115,5 @@ This function does not provide support for auto-gen mipmaps (the runtime/engine 
 
 > If support for DirectX 12 is required, you must explicitly include ``#include <d3d12.h>`` before including ``#include "DirectXTex.h"``
 
+DirectX 12 version does not support creating textures from depth/stencil non-planar data.
+
