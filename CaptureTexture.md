@@ -32,3 +32,4 @@ MSAA textures are resolved before being captured.
 
 > If support for DirectX 12 is required, you must explicitly include ``#include <d3d12.h>`` before including ``#include "DirectXTex.h"``
 
+DirectX 12 version does not support capturing textures from depth/stencil planar data.
