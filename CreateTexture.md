@@ -62,6 +62,7 @@ _This function is intended for use with tools or editor programs. For runtime/en
     {
         hr = LoadFromWICFile( filename, WIC_FLAGS_NONE, nullptr, image );
     }
+    ...
 
 ## DirectX 11
     if ( SUCCEEDED(hr) )
