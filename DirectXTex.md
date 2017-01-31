@@ -94,13 +94,13 @@ _The majority of these functions cannot operate on planar or palettized formats.
 
 See [[Filter Flags]], [[Texconv]], [[Texassemble]]
 
-## Direct3D 11 Helper Functions
-Functions for working with the Direct3D 11 API using DirectXTex image data.
+## Direct3D 11 / DirectX 12 Helper Functions
+Functions for working with the Direct3D 11 / DirectX 12 API using DirectXTex image data.
 
 * [[IsSupportedTexture]] - Returns true if the given texture metadata is supported by the device
-* [[CreateTexture]] - Creates a Direct3D 11 resource from a set of images
+* [[CreateTexture]] - Creates a Direct3D resource from a set of images
 * [[CreateShaderResourceView]] - Creates a Direct3D 11 resource and shader resource view from a set of images
-* [[CaptureTexture]] - Captures a Direct3D 11 render target and returns an image.
+* [[CaptureTexture]] - Captures a Direct3D render target and returns an image.
 
 ## Utility Functions
 These functions provide utility functionality when working with ``DXGI_FORMAT`` throughout the library.
