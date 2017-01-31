@@ -1,6 +1,6 @@
-Captures a Direct3D 11 render target and returns an image.
+Captures a Direct3D render target and returns an image.
 
-_This function is intended for use with tools or editor programs. For runtime/engine use, we strongly recommend using [ScreenGrab](https://github.com/Microsoft/DirectXTK/wiki/ScreenGrab) instead of DirectXTex._
+_This function is intended for use with tools or editor programs. For runtime/engine use, we strongly recommend using ScreenGrab [DX11](https://github.com/Microsoft/DirectXTK/wiki/ScreenGrab) / [DX12](https://github.com/Microsoft/DirectXTK12/wiki/ScreenGrab) instead of DirectXTex._
 
      HRESULT CaptureTexture( ID3D11Device* pDevice, ID3D11DeviceContext* pContext,
         ID3D11Resource* pSource,
