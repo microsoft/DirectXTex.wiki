@@ -6,6 +6,12 @@ _This function is intended for use with tools or editor programs. For runtime/en
         ID3D11Resource* pSource,
         ScratchImage& result );
 
+    HRESULT CaptureTexture( ID3D12CommandQueue* pCommandQueue, ID3D12Resource* pSource,
+        bool isCubeMap,
+        ScratchImage& result,
+        D3D12_RESOURCE_STATES beforeState = D3D12_RESOURCE_STATE_RENDER_TARGET,
+        D3D12_RESOURCE_STATES afterState = D3D12_RESOURCE_STATE_RENDER_TARGET );
+
 # Example
 
     ScratchImage image;
@@ -23,3 +29,6 @@ _This function is intended for use with tools or editor programs. For runtime/en
 This function can support capturing 1D, 1D array, 2D, 2D array, cubemap, cubemap array, and 3D textures in the full range of DXGI formats.
 
 MSAA textures are resolved before being captured.
+
+> If support for DirectX 12 is required, you must explicitly include ``#include <d3d12.h>`` before including ``#include "DirectXTex.h"``
+
