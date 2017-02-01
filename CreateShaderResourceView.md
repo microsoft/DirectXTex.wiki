@@ -62,3 +62,5 @@ _This function is intended for use with tools or editor programs. For runtime/en
 # Remark
 
 This function does not provide support for auto-gen mipmaps (the runtime/engine loaders can support this) because the assumption is if you need mipmaps with DirectTex you will call [[GenerateMipMaps]] or [[GenerateMipMaps3D]]
+
+> See DirectX Tool Kit for DirectX 12's [DirectXHelpers](https://github.com/Microsoft/DirectXTK12/wiki/DirectXHelpers) header for a ``CreateShaderResourceView`` descriptor helper
