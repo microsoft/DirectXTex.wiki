@@ -85,7 +85,7 @@ Sample images can be obtained from [GitHub](https://github.com/openexr/openexr-i
 
 # Tools
 
-The tools that use DirectXTex can be update to opt-in to OpenEXR support as well, typically by defined ``#define USE_OPENEXR`` and rebuilding. See [[texconv]], [[texdiag]], [[texassemble]], and [uvatlastool](https://github.com/Microsoft/UVAtlas/wiki/UVAtlasTool).
+The tools that use DirectXTex can be updated to opt-in to OpenEXR support as well, typically by enabling ``#define USE_OPENEXR`` and rebuilding. See [[texconv]], [[texdiag]], [[texassemble]], and [uvatlastool](https://github.com/Microsoft/UVAtlas/wiki/UVAtlasTool).
 
 # Further reading
 [OpenEXR](http://www.openexr.com/) 
