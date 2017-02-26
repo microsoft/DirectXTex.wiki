@@ -15,7 +15,8 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     [-singleproc] [-gpu number | -nogpu] [-aw number]
     [-nmap flags] [-nmapamp number]
     [-bcuniform] [-bcmax | -bcquick] [-bcdither]
-    [-wicq number] [-wiclossless] [-c colorkey] [-tonemap] [-x2bias]
+    [-wicq number] [-wiclossless] [-wicmulti]
+    [-c colorkey] [-tonemap] [-x2bias]
     [-timing]
     <file-name(s)>
 
@@ -113,6 +114,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-wicq _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, and ``jxr``.
 
 **-wiclossless**: Enable lossless encoding when encoding WIC images. Applies to ``jpg``, ``tiff``, and ``jxr``.
+
+**-wicmulti**: When encoding WIC images, the use of this flag will encode multiframe images. By default it writes only the first frame like the ``hdr`` and``tga`` writers. Note that only some WIC containers support multiframe images (notably ``gif`` and ``tif``).
 
 **-c _color_**: Provides a colorkey/[chromakey](https://en.wikipedia.org/wiki/Chroma_key) value which is used to replace a specific RGB color in hexadecimal (within a tolerance) with alpha 0.0. Any existing color channel is overwritten. For example, ``-c 0000FF`` for a blue colorkey, ``-c 00FF00`` for a green colorkey, ``-c 0CFF5D`` for the typical 'green-screen' in a video.
 
