@@ -34,6 +34,11 @@ If you have a 2D array of pixel data of 640 x 480 in 32 bit-per-pixel BGRA forma
     if ( FAILED(hr) )
         ...
 
+    // result is auto img = destImage.GetImage(0,0,0); where
+    // img->width = 320, img->height = 200, img->format = DXGI_FORMAT_B8G8R8A8_UNORM;
+    // img->rowPitch = sizeof(DWORD) * 320, img->slicePitch = sizeof(DWORD) * 320 * 200
+    // img->pixels is the image data
+
 If you have an existing ``ScratchImage``, you can resize all the images in it via this function:
 
     ScratchImage srcImage;
