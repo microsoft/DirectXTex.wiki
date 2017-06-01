@@ -19,6 +19,23 @@ If using ``TEX_FILTER_DEFAULT``, this routine will default to using FANT if usin
 
 # Example
 
+If you have a 2D array of pixel data of 640 x 480 in 32 bit-per-pixel BGRA format, this products a new image 320 x 200 in size:
+
+    Image image;
+    image.width = 640;
+    image.height = 480;
+    image.format = DXGI_FORMAT_B8G8R8A8_UNORM;
+    image.rowPitch = sizeof(DWORD) * 640;
+    image.slicePitch = sizeof(DWORD) * 640 * 480;
+    image.pixels = reinterpret_cast<const uint8_t*>( pixelData );
+
+    ScratchImage destImage;
+    hr = Resize( image, 320, 200, TEX_FILTER_DEFAULT, destImage );
+    if ( FAILED(hr) )
+        ...
+
+If you have an existing ``ScratchImage``, you can resize all the images in it via this function:
+
     ScratchImage srcImage;
 
     ...
