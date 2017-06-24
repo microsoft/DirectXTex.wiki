@@ -23,7 +23,7 @@ For the executables that build with this support, you need to update the project
 
 # Using NuGet
 
-Rather than building the libraries yourself, you can obtain version compatible with VS 2015 / VS 2017 from NuGet:
+Rather than building the libraries yourself, you can obtain a version compatible with VS 2015 / VS 2017 via the NuGet package manager:
 
 [zlib](https://www.nuget.org/packages/zlib/)  
 
