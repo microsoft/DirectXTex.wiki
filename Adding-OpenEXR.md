@@ -27,7 +27,9 @@ Rather than building the libraries yourself, you can obtain a version compatible
 
 The OpenEXR package [x86](https://www.nuget.org/packages/openexr-msvc14-x86/) or [x64](https://www.nuget.org/packages/openexr-msvc14-x64/) can be used to build [DirectXTexEXR.h](https://raw.githubusercontent.com/wiki/Microsoft/DirectXTex/DirectXTexEXR.h) / [DirectXTexEXR.cpp](https://raw.githubusercontent.com/wiki/Microsoft/DirectXTex/DirectXTexEXR.cpp), and then is needed to link the project EXE along with [zlib](https://www.nuget.org/packages/zlib/).
 
-> Note that OpenEXR is subject to it's own [license](https://github.com/openexr/openexr/blob/develop/OpenEXR/LICENSE) as does [zlib](http://zlib.net/zlib_license.html)
+# License
+
+Note that OpenEXR is subject to its own [license](https://github.com/openexr/openexr/blob/develop/OpenEXR/LICENSE) as is [zlib](http://zlib.net/zlib_license.html).
 
 
 # Functions
