@@ -21,13 +21,13 @@ For the executables that build with this support, you need to update the project
 
 > If using the recommended scripts above, add ``.\local\lib``
 
-# Using NuGet
+## Using NuGet
 
 Rather than building the libraries yourself, you can obtain a version compatible with VS 2015 / VS 2017 via the NuGet package manager:
 
 The OpenEXR package [x86](https://www.nuget.org/packages/openexr-msvc14-x86/) or [x64](https://www.nuget.org/packages/openexr-msvc14-x64/) can be used to build [DirectXTexEXR.h](https://raw.githubusercontent.com/wiki/Microsoft/DirectXTex/DirectXTexEXR.h) / [DirectXTexEXR.cpp](https://raw.githubusercontent.com/wiki/Microsoft/DirectXTex/DirectXTexEXR.cpp), and then is needed to link the project EXE along with [zlib](https://www.nuget.org/packages/zlib/).
 
-# License
+## License
 
 Note that OpenEXR is subject to its own [license](https://github.com/openexr/openexr/blob/develop/OpenEXR/LICENSE) as is [zlib](http://zlib.net/zlib_license.html).
 
