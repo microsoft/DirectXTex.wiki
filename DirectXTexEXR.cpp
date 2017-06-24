@@ -266,6 +266,7 @@ HRESULT DirectX::GetMetadataFromEXRFile(const wchar_t* szFile, TexMetadata& meta
     }
     catch (const std::exception& exc)
     {
+        exc;
 #ifdef _DEBUG
         OutputDebugStringA(exc.what());
 #endif
@@ -355,6 +356,7 @@ HRESULT DirectX::LoadFromEXRFile(const wchar_t* szFile, TexMetadata* metadata, S
     }
     catch (const std::exception& exc)
     {
+        exc;
 #ifdef _DEBUG
         OutputDebugStringA(exc.what());
 #endif
@@ -499,6 +501,7 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
     }
     catch (const std::exception& exc)
     {
+        exc;
 #ifdef _DEBUG
         OutputDebugStringA(exc.what());
 #endif
