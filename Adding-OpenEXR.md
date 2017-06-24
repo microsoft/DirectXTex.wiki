@@ -21,6 +21,14 @@ For the executables that build with this support, you need to update the project
 
 > If using the recommended scripts above, add ``.\local\lib``
 
+# Using NuGet
+
+Rather than building the libraries yourself, you can obtain version compatible with VS 2015 / VS 2017 from NuGet:
+
+[zlib](https://www.nuget.org/packages/zlib/)  
+
+OpenEXR [x86](https://www.nuget.org/packages/openexr-msvc14-x86/) or [x64](https://www.nuget.org/packages/openexr-msvc14-x64/)
+
 # Functions
 
 ## GetMetadataFromEXRFile
