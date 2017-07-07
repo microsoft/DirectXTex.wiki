@@ -1,6 +1,6 @@
 These functions use the Windows Imaging Component (WIC) to read or write an image file. There are built-in WIC codecs in Windows for ``.BMP``, ``.PNG``, ``.GIF``, ``.TIFF``, ``.JPEG``, and JPEG-XR / HD Photo images. Some containers (``.GIF`` and ``.TIFF``) can contain multi-frame bitmaps files.
 
-#GetMetadataFromWICMemory, GetMetadataFromWICFile
+# GetMetadataFromWICMemory, GetMetadataFromWICFile
 Returns the _TexMetadata_ from a WIC-supported bitmap file.
 
     HRESULT GetMetadataFromWICMemory( const void* pSource, size_t size,
@@ -11,7 +11,7 @@ Returns the _TexMetadata_ from a WIC-supported bitmap file.
         DWORD flags, TexMetadata& metadata,
         std::function<void DIRECTX_STD_CALLCONV(IWICMetadataQueryReader*)> getMQR = nullptr );
 
-#LoadFromWICMemory,  LoadFromWICFile
+# LoadFromWICMemory,  LoadFromWICFile
 Loads a WIC-supported bitmap file.
 
     HRESULT LoadFromWICMemory( const void* pSource, size_t size,
@@ -22,7 +22,7 @@ Loads a WIC-supported bitmap file.
         DWORD flags, TexMetadata* metadata, ScratchImage& image,
         std::function<void DIRECTX_STD_CALLCONV(IWICMetadataQueryReader*)> getMQR = nullptr );
 
-#SaveToWICMemory, SaveToWICFile
+# SaveToWICMemory, SaveToWICFile
 Saves a single image or a set of images to a WIC-supported bitmap file. The caller provides the desired WIC container format to use via _guidContainerFormat_ (see [[GetWICCodec]] for a helper). There is an optional _targetFormat_ to specify a desired WIC pixel format (which will result in an ``E_FAIL`` if not supported by the WIC codec)
 
     HRESULT SaveToWICMemory( const Image& image,
