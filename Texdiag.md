@@ -8,7 +8,8 @@ DirectXTex sample is a command-line utility analyzing the content of images.
     texdiag <command> [-r]
     [-if filter] [-tu | -tf] [-dword] [-badtails] [-xlum]
     [-f format] [-o filename] [-y]
-    [-targetx <num>] [-targety <num>] [-nologo]
+    [-targetx <num>] [-targety <num>]
+    [-nologo] [-flist <filename>]
     <file-name(s)>
 
 The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``, ``hdr``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
@@ -50,6 +51,8 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 **-targetx** _num_, **-targety** _num_: Provides a target pixel location for the ``dumpbc`` command. For ``DDS`` files with mipmap chains it will match the block that maps to the pixel location in subsequently lower mip-levels. By default ``dumpbc`` dumps out all blocks.
 
 **-nologo**: Suppress copyright message. 
+
+**-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
 
 # Examples
 
