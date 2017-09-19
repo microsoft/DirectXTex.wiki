@@ -11,7 +11,7 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     [-hflip] [-vflip] [-sepalpha] [-wrap | -mirror]
     [-pmalpha | -alpha] [-fl feature-level] [-pow2]
     [-tu | -tf] [-dword] [-badtails] [-xlum]
-    [-dx10]  [-nologo]
+    [-dx10]  [-nologo] [-flist <filename>]
     [-singleproc] [-gpu number | -nogpu] [-aw number]
     [-nmap flags] [-nmapamp number]
     [-bcuniform] [-bcmax | -bcquick] [-bcdither]
@@ -83,6 +83,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-dx10**: Forces DDS file output to always use the "DX10" header extension, and allows the writing of alpha mode metadata information. The resulting file may not be compatible with the legacy D3DX10 or D3DX11 libraries.
 
 **-nologo**: Suppress copyright message. 
+
+**-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
 
 **-singleproc**: If the DirectXTex library and the texconv utility are built with OpenMP enabled, by default the tool will use multi-threading for CPU-based compression of BC6H and BC7 formats to spread the compression work across multiple cores. This flag disables this behavior forcing it to remain on a single core. 
 
