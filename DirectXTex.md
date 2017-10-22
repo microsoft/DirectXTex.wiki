@@ -161,7 +161,7 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
 * _DirectXTex_Desktop_2015_ is for Windows desktop applications for Windows Vista SP2 or later building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher
 * _DirectXTex_Desktop_2015_Win10_ is for Windows desktop applications for Windows 10 building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher
 * _DirectXTex_Desktop_2013_ is for Windows desktop applications for Windows Vista SP2 or later building with VS 2013 Express for Desktop, VS 2013 Community, VS 2013 Professional or higher
-* _DirectXTex_Windows10_ is for universal Windows apps building with VS 2015 and the Windows 10 Tools targeting Windows 10
+* _DirectXTex_Windows10_ is for universal Windows apps building with VS 2017 with the Windows 10 SDK (15063)
 * _DirectXTex_Windows81_ is for Windows Store apps building with VS 2013 targeting Windows 8.1
 * _DirectXTex_WindowsPhone81_ is for Windows phone 8.1 apps building with VS 2013 Update 2 or later
 * _DirectXTex_XboxOneXDK_2015_ is for Xbox One exclusive apps building with VS 2015 using the Xbox One XDK
