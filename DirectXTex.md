@@ -158,13 +158,58 @@ _Note if there is no format that matches the desired property for the input form
 # Adding to a VS solution
 In your application's solution, right-click on the Solution and use "Add \ Existing Project..." to add the appropriate ``.vcxproj`` file to your solution.
 
-* _DirectXTex_Desktop_2015_ is for Windows desktop applications for Windows Vista SP2 or later building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher
-* _DirectXTex_Desktop_2015_Win10_ is for Windows desktop applications for Windows 10 building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher
-* _DirectXTex_Desktop_2013_ is for Windows desktop applications for Windows Vista SP2 or later building with VS 2013 Express for Desktop, VS 2013 Community, VS 2013 Professional or higher
-* _DirectXTex_Windows10_ is for universal Windows apps building with VS 2017 with the Windows 10 SDK (15063)
-* _DirectXTex_Windows81_ is for Windows Store apps building with VS 2013 targeting Windows 8.1
-* _DirectXTex_WindowsPhone81_ is for Windows phone 8.1 apps building with VS 2013 Update 2 or later
-* _DirectXTex_XboxOneXDK_2015_ is for Xbox One exclusive apps building with VS 2015 using the Xbox One XDK
+<table>
+ <tr>
+  <td>DirectXTex_Desktop_2017</td>
+  <td>Windows desktop applications for Windows Vista SP2 or later building with VS 2017 Community, Professional or higher with the Windows 10 SDK (15063).</td>
+ </tr>
+ <tr>
+  <td>DirectXTex_Desktop_2017_Win10</td>
+  <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (15063).<br /><I>This includes DirectX 12 support.</I></td>
+ </tr>
+ <tr>
+  <td>DirectXTex_Windows10</td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (15063).<br /><I>The Windows SDK (14393) is also required unless you modify the minimum supported OS setting</I>.<br /><I>This includes DirectX 12 support.</I></td>
+ </tr>
+ <tr>
+  <td>DirectXTex_XboxOneXDK_2017</td>
+  <td>Xbox One exclusive apps building with VS 2017 using the Xbox One XDK (_March 2017 or later_).</td>
+ </tr>
+</table>
+
+<table>
+ <tr>
+  <td>DirectXTex_Desktop_2015</td>
+  <td>Windows desktop applications for Windows Vista SP2 or later building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher.</td>
+ </tr>
+ <tr>
+  <td>DirectXTex_Desktop_2015_Win10</td>
+  <td>Windows desktop applications for Windows 10 building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher.<br /><I>This includes DirectX 12 support.</I></td>
+ </tr>
+ <tr>
+  <td>DirectXTex_Windows10_2015</td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2015 with the Windows 10 SDK (14393).<br /><I>This includes DirectX 12 support.</I></td>
+ </tr>
+ <tr>
+  <td>DirectXTex_XboxOneXDK_2015</td>
+  <td>Xbox One exclusive apps building with VS 2015 using the Xbox One XDK.</td>
+ </tr>
+</table>
+
+<table>
+ <tr>
+  <td>DirectXTex_Desktop_2013</td>
+  <td>Windows desktop applications for Windows Vista SP2 or later building with VS 2013 Express for Desktop, VS 2013 Community, VS 2013 Professional or higher.<br />Use of Update 5 is recommended.</td>
+ </tr>
+ <tr>
+  <td>DirectXTex_Windows81</td>
+  <td>Windows Store apps building with VS 2013 targeting Windows 8.1.<br />Use of Update 5 is recommended.</td>
+ </tr>
+ <tr>
+  <td>DirectXTex_WindowsPhone81</td>
+  <td>Windows phone 8.1 apps building with VS 2013 Update 2 or later.</td>
+ </tr>
+</table>
 
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the DirectXTex project name and click OK. For a universal Windows app, Windows Store app, Windows phone, or Xbox One solution, you need to set _Reference Assembly Output_ to false since DirectXTex is a static C++ library and not a WinRT component.
 
