@@ -173,7 +173,7 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
  </tr>
  <tr>
   <td>DirectXTex_XboxOneXDK_2017</td>
-  <td>Xbox One exclusive apps building with VS 2017 using the Xbox One XDK (_March 2017 or later_).</td>
+  <td>Xbox One exclusive apps building with VS 2017 using the Xbox One XDK (<I>March 2017 or later</I>).</td>
  </tr>
 </table>
 
