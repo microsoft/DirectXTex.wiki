@@ -227,7 +227,7 @@ See the [Visual C++ Team Blog](http://blogs.msdn.com/b/vcblog/archive/2010/05/03
 **Note:** DirectXTex is not supported on Windows Phone 8.0, because WIC is not available on that platform. The ``.DDS`` files it generates are suitable for use on Windows Phone 8.x assuming the pixel format is supported by the device (currently Feature Level 9.3).
 
 ## Using NuGet package manager
-Alternatively you can use NuGet to install one of the DirectXTex packages. Use *Project / Manage NuGet Packages...* then select "Online" and search for "DirectXTK".
+Alternatively you can use NuGet to install one of the DirectXTex packages. Use *Project / Manage NuGet Packages...* then select "Online" and search for "DirectXTex".
 
 * Use Id: [directxtex_desktop_2015](https://www.nuget.org/packages/directxtex_desktop_2015/) for Windows desktop C++ applications building with VS 2015 or VS 2017 Community, VS 2015 or VS 2017 Professional or higher.
 * Use id: [directxtex_uwp](https://www.nuget.org/packages/directxtex_uwp/) for Universal Windows Platform apps for Windows 10 building with VS 2015 or VS 2017 Community, VS 2015 or VS 2017 Professional or higher. _This includes DirectX 12 support._
