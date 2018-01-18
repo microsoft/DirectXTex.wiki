@@ -98,7 +98,7 @@ static HRESULT LoadTextureDataFromFile( __in_z const wchar_t* szFileName, BYTE**
         return HRESULT_FROM_WIN32( GetLastError() );
 
     // Get the file size
-    LARGE_INTEGER FileSize = {0};
+    LARGE_INTEGER FileSize = {};
     GetFileSizeEx( hFile, &FileSize );
 
     // File is too big for 32-bit allocation, so reject read
