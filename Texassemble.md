@@ -31,6 +31,10 @@ The file-name parameter indicates the file(s) to use to create the assembled ima
 
 ![Cubemap image layouts](https://docs.unity3d.com/ja/current/uploads/Textures/CubeLayout6Faces.png)
 
+**merge**: Creates a texture using two input images: RGB coming from the first image, A (via the Blue channel) from the second image.
+
+> The ``merge`` command matches the legacy DirectX Texture Tool behavior when doing "Open Alpha onto Surface..."
+
 # Optional Switches Description 
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
 
@@ -79,6 +83,10 @@ This loads the two image files 'lena.jpg' and 'peppers.tiff'. It resizes 'pepper
     texassemble h-cross cubemap.dds
 
 This loads the cubemap, and outputs a ``cubemap.bmp`` with the cubemap faces arranged in a horizontal cross.
+
+    texassemble merge -o newimage.png baboon.tif texture1.bmp
+
+This will create a new image saved as a ``png`` with the RGB values read from the baboon.tif file and the blue channel from texture1.bmp as the alpha channel in the new image.
 
 # Remarks
 
