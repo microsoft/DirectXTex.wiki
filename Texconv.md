@@ -16,7 +16,7 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     [-nmap flags] [-nmapamp number]
     [-bcuniform] [-bcmax | -bcquick] [-bcdither]
     [-wicq number] [-wiclossless] [-wicmulti]
-    [-c colorkey] [-tonemap] [-x2bias]
+    [-c colorkey] [-rotatecolor rot] [-nits number] [-tonemap] [-x2bias]
     [-timing]
     <file-name(s)>
 
@@ -122,6 +122,17 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-wicmulti**: When encoding WIC images, the use of this flag will encode multiframe images. By default it writes only the first frame like the ``hdr`` and``tga`` writers. Note that only some WIC containers support multiframe images (notably ``gif`` and ``tif``).
 
 **-c _color_**: Provides a colorkey/[chromakey](https://en.wikipedia.org/wiki/Chroma_key) value which is used to replace a specific RGB color in hexadecimal (within a tolerance) with alpha 0.0. Any existing color channel is overwritten. For example, ``-c 0000FF`` for a blue colorkey, ``-c 00FF00`` for a green colorkey, ``-c 0CFF5D`` for the typical 'green-screen' in a video.
+
+**-rotatecolor _rot_**: Performs color rotations and/or ST.2084 curves for converting image data to/from HDR10 signals.
+
+  * _709to2020_: Converts from Rec.709 color primaries to Rec.2020 color primaries.
+  * _2020to709_: Converts from Rec.2020 color primaries to Rec.709 color primaries.
+  * _709toHDR10_: Converts from Rec.709 color primaries to Rec.2020, normalizing nits, and applying the ST.2084 curve to create an HDR10 signal.
+  * _HDR10to709_: Converts an HDR10 signal back to Rec.709 color primaries with linear values.
+  * _P3to2020_: Converts from DCI-P3 color primaries to Rec.2020 color primaries.
+  * _P3toHDR10_: Converts from DCI-P3 color primaries to Rec.2020, normalizing nits, and applying the ST.2084 curve to create an HDR10 signal.
+
+**-nits _number_**: Provides a paper-white nits value for the HDR10 conversions above (defaults to 200.0) with an upper limit of 10000.
 
 **-tonemap**: Applies [tonemap operator](http://www.cs.utah.edu/~reinhard/cdrom/) based on maximum luminosity to ensure HDR image data is adjusted to an LDR range.
 
