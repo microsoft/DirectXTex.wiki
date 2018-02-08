@@ -86,7 +86,7 @@ This loads the cubemap, and outputs a ``cubemap.bmp`` with the cubemap faces arr
 
     texassemble merge -o newimage.png baboon.tif texture1.bmp
 
-This will create a new image saved as a ``png`` with the RGB values read from the baboon.tif file and the blue channel from texture1.bmp as the alpha channel in the new image.
+This will create a new image saved as a ``png`` with the RGB values read from the baboon.tif file and the blue channel from texture1.bmp copied to the alpha channel in the new image.
 
 # Remarks
 
