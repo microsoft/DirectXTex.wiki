@@ -11,6 +11,7 @@ _This utility does not support mipmap generation or texture compression, but the
     [-sepalpha] [-wrap | -mirror] [-alpha]
     [-o <outputfile>] [-y] [-dx10] [-tonemap]
     [-nologo] [-flist <filename>]
+    [-bgcolor]
     <file-name(s)>
 
 The file-name parameter indicates the file(s) to use to create the assembled image using ``dds``, ``tga``, ``hdr``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
@@ -34,6 +35,8 @@ The file-name parameter indicates the file(s) to use to create the assembled ima
 **merge**: Creates a texture using two input images: RGB coming from the first image, A (via the Blue channel) from the second image.
 
 > The ``merge`` command matches the legacy DirectX Texture Tool behavior when doing "Open Alpha onto Surface..."
+
+**gif**: Converts an animated ``gif`` into a texture array with properly composed frames.
 
 # Optional Switches Description 
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
@@ -64,6 +67,8 @@ The file-name parameter indicates the file(s) to use to create the assembled ima
 **-nologo**: Suppress copyright message. 
 
 **-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
+
+**-bgcolor**: When doing the ``gif`` command, by default it always uses a transparent background color which is consistent with most browsers. You can choose to use the background color metadata in the file with this switch instead, but the results are not likely to match most viewers.
 
 # Examples
 
