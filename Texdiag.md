@@ -57,7 +57,7 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 
 **-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
 
-**-ft _file-type_**: (``gif`` command only) A file type for the output texture. Use one of the following. The default value is ``bmp``.
+**-ft _file-type_**: (``dumpdds`` command only) A file type for the output texture. Use one of the following. The default value is ``bmp``.
  * ``bmp``: Windows BMP
  * ``hdr``: Radiance RGBE
  * ``jpg``, ``jpeg``: Joint Photographic Experts Group
