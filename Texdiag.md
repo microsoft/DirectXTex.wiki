@@ -277,6 +277,22 @@ Results in the following output:
                           E1: (R: 0.065, G: 0.063, B: 0.065)
                        Index: 2 3 3 3 | 3 3 3 3 | 3 3 3 3 | 3 3 3 3
 
+In addition to analyzing images, the tool can also be used to dump out individual images:
+
+    texdiag analyze reftexture.dds
+
+This results in a set of 9 image files, one for each miplevel:
+
+    reftexture_item000_mip000.BMP
+    reftexture_item000_mip001.BMP
+    reftexture_item000_mip002.BMP
+    reftexture_item000_mip003.BMP
+    reftexture_item000_mip004.BMP
+    reftexture_item000_mip005.BMP
+    reftexture_item000_mip006.BMP
+    reftexture_item000_mip007.BMP
+    reftexture_item000_mip008.BMP
+
 # Remarks
 
 Support for [OpenEXR](http://www.openexr.com/) (``EXR``) can be added to the *texdiag* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library.
