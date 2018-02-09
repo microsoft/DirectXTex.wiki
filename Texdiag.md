@@ -10,6 +10,7 @@ DirectXTex sample is a command-line utility analyzing the content of images.
     [-f format] [-o filename] [-y]
     [-targetx <num>] [-targety <num>]
     [-nologo] [-flist <filename>]
+    [-ft <filetype>]
     <file-name(s)>
 
 The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``, ``hdr``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
@@ -25,6 +26,8 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 **diff**: Creates an image of absolute differences between two images. _Images must be the same size in width & height_.
 
 **dumpbc**: Prints out the content of a BC compressed image in a human readable form. Can output all blocks or just a block for a given target pixel.
+
+**dumpdds**: Writes out each individual frame of a complex DDS file.
 
 # Optional Switches Description 
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
@@ -53,6 +56,15 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 **-nologo**: Suppress copyright message. 
 
 **-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
+
+**-ft _file-type_**: (``gif`` command only) A file type for the output texture. Use one of the following. The default value is ``bmp``.
+ * ``bmp``: Windows BMP
+ * ``hdr``: Radiance RGBE
+ * ``jpg``, ``jpeg``: Joint Photographic Experts Group
+ * ``png``: Portable Network Graphics
+ * ``tga``: Truevision Graphics Adapter
+ * ``tif``, ``tiff``:  Tagged Image File Format
+ * ``jxr``: Windows Media Photo
 
 # Examples
 
