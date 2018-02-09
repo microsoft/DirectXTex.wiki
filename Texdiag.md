@@ -279,7 +279,7 @@ Results in the following output:
 
 In addition to analyzing images, the tool can also be used to dump out individual images:
 
-    texdiag analyze reftexture.dds
+    texdiag dumpdds reftexture.dds
 
 This results in a set of 9 image files, one for each miplevel:
 
