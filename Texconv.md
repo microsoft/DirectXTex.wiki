@@ -169,6 +169,6 @@ This creates a ``DDS`` file for each ``BMP`` file in the current directory that 
 
 # Remarks
 
-When loading ``BMP`` files, if the WIC codec fails to load the image, the ``texconv`` tool will check to see if it's an [Extended BMP](http://www.mwgfx.co.uk/NewBmp/tech.htm) containing ``DXT1``, ``DXT3``, or ``DXT5`` compressed data. The tool does not support writing Extended BMPs. Typically you need to use ``-vflip`` with such files as well.
+When loading ``BMP`` files, if the WIC codec fails to load the image, the _texconv_ tool will check to see if it's an [Extended BMP](http://www.mwgfx.co.uk/NewBmp/tech.htm) containing ``DXT1``, ``DXT3``, or ``DXT5`` compressed data. The tool does not support writing Extended BMPs. Typically you need to use ``-vflip`` with such files as well.
 
 Support for [OpenEXR](http://www.openexr.com/) (``EXR``) can be added to the *texconv* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library.
