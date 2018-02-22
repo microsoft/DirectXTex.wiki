@@ -95,7 +95,7 @@ This will create a new image saved as a ``png`` with the RGB values read from th
 
     texassemble gif animated.gif -o output.dds
 
-This creates a DDS that contains a texture 2D array with BGRA with one item for each frame in the animation.
+This creates a DDS that contains a texture 2D array with format ``DXGI_FORMAT_B8G8AR8A8_UNORM`` with one item for each frame in the animation.
 
 # Remarks
 
