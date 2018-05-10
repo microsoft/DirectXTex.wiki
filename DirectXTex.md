@@ -170,7 +170,7 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
  </tr>
  <tr>
   <td>DirectXTex_Windows10</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (16299).<br /><I>The Windows SDK (14393) is also required unless you modify the minimum supported OS setting</I>.<br /><I>This includes DirectX 12 support.</I></td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (16299).<br /><I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
   <td>DirectXTex_XboxOneXDK_2017</td>
