@@ -162,15 +162,15 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
 <table>
  <tr>
   <td>DirectXTex_Desktop_2017</td>
-  <td>Windows desktop applications for Windows Vista SP2 or later building with VS 2017 Community, Professional or higher with the Windows 10 SDK (16299).</td>
+  <td>Windows desktop applications for Windows Vista SP2 or later building with VS 2017 Community, Professional or higher with the Windows 10 SDK (17134).</td>
  </tr>
  <tr>
   <td>DirectXTex_Desktop_2017_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (16299).<br /><I>This includes DirectX 12 support.</I></td>
+  <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (17134).<br /><I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
   <td>DirectXTex_Windows10</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (16299).<br /><I>This includes DirectX 12 support.</I></td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (17134).<br /><I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
   <td>DirectXTex_XboxOneXDK_2017</td>
