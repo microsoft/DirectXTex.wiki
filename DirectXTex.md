@@ -178,7 +178,7 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
  </tr>
 </table>
 
-> For VS 2017, use of the [15.4 update](https://blogs.msdn.microsoft.com/chuckw/2017/10/11/windows-10-fall-creators-update-sdk/) or later is recommended.
+> For VS 2017, use of the [15.7 update](https://blogs.msdn.microsoft.com/chuckw/2018/05/07/vs-2017-15-7-update/) or later is recommended.
 
 <table>
  <tr>
