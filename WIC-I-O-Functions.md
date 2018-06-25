@@ -179,6 +179,8 @@ These flags control the use of interpolation modes for image conversions/resizin
 
 * Paletted WIC formats are not supported for writing by the SaveToWIC functions.
 
+* When writing PNG files, if the input image format is ``DXGI_FORMAT_*_SRGB``, then the resulting file will have the ``sRGB`` rendering intent chunk. Otherwise, it will not have the ``sRGB`` chunk and instead will have an explicit ``gAMA`` chunk of 1.0.
+
 # WIC2
 WIC2 is available on Windows 8 and on Windows 7 Service Pack 1 with [KB 2670838](http://support.microsoft.com/kb/2670838) installed.
 
