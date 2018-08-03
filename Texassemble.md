@@ -8,7 +8,7 @@ _This utility does not support mipmap generation or texture compression, but the
     texassemble <command>
     [-r] [-w width] [-h height] [-f format]
     [-if filter] [-srgb | -srgbi | -srgbo]
-    [-sepalpha] [-wrap | -mirror] [-alpha]
+    [-sepalpha] [-nowic] [-wrap | -mirror] [-alpha]
     [-o <outputfile>] [-y] [-dx10] [-tonemap]
     [-nologo] [-flist <filename>]
     [-bgcolor]
@@ -51,6 +51,8 @@ The file-name parameter indicates the file(s) to use to create the assembled ima
 **-srgb**, **-srgbi**, or **-srgbo**: Use sRGB if both the input and output data are in the sRGB color format (ie. gamma ~2.2). Use sRGBi if only the input is in sRGB; use sRGBo if only the output is in sRGB.
 
 **-sepalpha**: Separates alpha channel for resize. 
+
+**-nowic**: Forces filtering to use non-WIC-based code paths.
 
 **-wrap**, **-mirror**: Sets the texture addressing mode for filtering to wrap or mirror, otherwise defaults to clamp. 
 
