@@ -8,7 +8,7 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
     texconv [-r] [-w number] [-h number] [-m number] [-f format]
     [-if filter] [-srgb | -srgbi | -srgbo] [-ft file-type] 
     [-px string] [-sx string] [-o directory] [-y]
-    [-hflip] [-vflip] [-sepalpha] [-wrap | -mirror]
+    [-hflip] [-vflip] [-sepalpha] [-nowic] [-wrap | -mirror]
     [-pmalpha | -alpha] [-fl feature-level] [-pow2]
     [-tu | -tf] [-dword] [-badtails] [-xlum]
     [-dx10]  [-nologo] [-flist <filename>]
@@ -58,6 +58,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-sepalpha**: Separates alpha channel for resize/mipmap generation. This implies an alpha mode setting of ``DDS_ALPHA_MODE_CUSTOM`` as this is typically only used if the alpha channel doesn't contain transparency information.
 
 > Without this flag, anywhere you have a 0 in the alpha channel, the RGB will be zero because of the fact that WIC operates with premultiplied-alpha. If the alpha channel is actually transparency, the default behavior works fine.
+
+**-nowic**: Forces filtering to use non-WIC-based code paths.
 
 **-wrap**, **-mirror**: Sets the texture addressing mode for filtering to wrap or mirror, otherwise defaults to clamp. 
 
