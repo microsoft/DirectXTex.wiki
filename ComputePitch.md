@@ -39,4 +39,4 @@ In most cases the function returns ``S_OK`` and valid output parameters ``rowPit
 
 If the input DXGI format is unknown, then it can return ``E_INVALIDARG``, which only happens if ``BitsPerPixel`` returns 0.
 
-In 32-bit builds, the function will return ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)`` if the computed pitch values exceed the size of ``size_t``.
+In 32-bit builds, the function will return ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)`` if either of the computed pitch values exceed the size of ``size_t``.
