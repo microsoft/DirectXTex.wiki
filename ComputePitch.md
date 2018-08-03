@@ -1,6 +1,6 @@
 Returns both the row and slice pitch for a given width, height, and DXGI format. It supports a number of flags for overriding the default byte-alignment usually used by ``DDS`` files and Direct3D resources.
 
-    void ComputePitch( DXGI_FORMAT fmt, size_t width, size_t height,
+    HRESULT ComputePitch( DXGI_FORMAT fmt, size_t width, size_t height,
        size_t& rowPitch, size_t& slicePitch, DWORD flags = CP_FLAGS_NONE );
 
 # Parameters
@@ -32,3 +32,11 @@ A non-standard pitch can computed by the use of the _flags_ parameter:
 * ``CP_FLAGS_8BPP`` used for computing pitch of 8bpp DDS files
 
 _These flags only effect standard color formats. They have no effect on BC, packed, or planar format._
+
+# Return values
+
+In most cases the function returns ``S_OK`` and valid output parmaeters ``rowPitch`` and ``slicePitch``.
+
+If the input DXGI format is unknown, then it can return ``E_INVALIDARG``.
+
+In 32-bit builds, the function will return ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)`` if the computed pitch values exceed the size of ``size_t``.
