@@ -59,7 +59,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 > Without this flag, anywhere you have a 0 in the alpha channel, the RGB will be zero because of the fact that WIC operates with premultiplied-alpha. If the alpha channel is actually transparency, the default behavior works fine.
 
-**-nowic**: Forces filtering to use non-WIC-based code paths.
+**-nowic**: Forces filtering to use non-WIC-based code paths. This is useful for working around known issues with WIC depending on which operating system you are using.
 
 **-wrap**, **-mirror**: Sets the texture addressing mode for filtering to wrap or mirror, otherwise defaults to clamp. 
 
