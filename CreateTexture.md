@@ -109,6 +109,8 @@ _This function is intended for use with tools or editor programs. For runtime/en
             0, 0, static_cast<unsigned int>(subresources.size()),
             subresources.data());
 
+Note the data is copied out of the ``image`` into the UPLOAD resource by the time the ``UpdateSubresources`` returns.
+
 > You can obtain the ``d3dx12.h`` header from [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/tree/master/Libraries/D3DX12). It's included in a number of DirectX 12 templates. For Xbox One, the XDK includes a ``d3dx12_x.h`` header.
 
 # Remark
