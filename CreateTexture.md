@@ -109,6 +109,8 @@ _This function is intended for use with tools or editor programs. For runtime/en
             0, 0, static_cast<unsigned int>(subresources.size()),
             subresources.data());
 
+> You can obtain the ``d3dx12.h`` header from [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/tree/master/Libraries/D3DX12). It's included in a number of DirectX 12 templates. For Xbox One, the XDK includes a ``d3dx12_x.h`` header.
+
 # Remark
 
 This function does not provide support for auto-gen mipmaps (the runtime/engine loaders can support this) because the assumption is if you need mipmaps with DirectTex you will call [[GenerateMipMaps]] or [[GenerateMipMaps3D]]
