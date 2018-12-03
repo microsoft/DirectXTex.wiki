@@ -1,8 +1,10 @@
-Returns true if the given texture metadata is supported by the device.
+Returns true if the given texture metadata describes a texture that is supported by the provided Direct3D device.
 
-    bool IsSupportedTexture( ID3D11Device* pDevice, const TexMetadata& metadata );
+```cpp
+bool IsSupportedTexture( ID3D11Device* pDevice, const TexMetadata& metadata );
 
-    bool IsSupportedTexture( ID3D12Device* pDevice, const TexMetadata& metadata );
+bool IsSupportedTexture( ID3D12Device* pDevice, const TexMetadata& metadata );
+```
 
 # Remarks
 

@@ -1,12 +1,12 @@
 This DirectXTex sample is an implementation of the **texconv** command-line texture utility from the legacy DirectX SDK utilizing DirectXTex rather than D3DX. This tool loads an image and prepares it for runtime use by resizing, format conversion, mip-map generation, block-compression, and writes the result in a file format suited for runtime use. It can also be used for other image-to-image processing.
 
-_To create cubemaps, volume maps, or texture arrays from individual files, use [[Texassemble]]_
+> To create cubemaps, volume maps, or texture arrays from individual files, use [[Texassemble]].
 
 # Syntax
 ``Texconv.exe`` uses the following command syntax:
 
     texconv [-r] [-w number] [-h number] [-m number] [-f format]
-    [-if filter] [-srgb | -srgbi | -srgbo] [-ft file-type] 
+    [-if filter] [-srgb | -srgbi | -srgbo] [-ft file-type]
     [-px string] [-sx string] [-o directory] [-y]
     [-hflip] [-vflip] [-sepalpha] [-nowic] [-wrap | -mirror]
     [-pmalpha | -alpha] [-fl feature-level] [-pow2]
@@ -22,7 +22,7 @@ _To create cubemaps, volume maps, or texture arrays from individual files, use [
 
 The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
 
-# Optional Switches Description 
+# Optional Switches Description
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
 
 **-w _number_**: Width of the output texture in pixels.    
@@ -32,7 +32,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-f _format_**: Output format. Specify the DXGI format without the ``DXGI_FORMAT_`` prefix (i.e. ``-f R10G10B10A2_UNORM``). It also supports some common aliases (``-f DXT1`` for ``DXGI_FORMAT_BC1_UNORM``, ``-f DXT5`` for ``DXGI_FORMAT_BC3_UNORM``, ``-f BGRA`` for ``DXGI_FORMAT_B8G8R8A8_UNORM``, ``-f FP16`` for ``DXGI_FORMAT_R16G16B16A16_FLOAT``, etc.)
 
-**-if _filter_**: Image filter used for resizing the images. Use one of the following: ``POINT``, ``LINEAR``, ``CUBIC``, ``FANT``, ``BOX``, ``TRIANGLE``, ``POINT_DITHER``, ``LINEAR_DITHER``, ``CUBIC_DITHER``, ``FANT_DITHER``, ``BOX_DITHER``, ``TRIANGLE_DITHER``, ``POINT_DITHER_DIFFUSION``, ``LINEAR_DITHER_DIFFUSION``, ``CUBIC_DITHER_DIFFUSION``, ``FANT_DITHER_DIFFUSION``, ``BOX_DITHER_DIFFUSION``, or ``TRIANGLE_DITHER_DIFFUSION``. Filters with ``DITHER`` in their name indicate that the 4x4 ordered dither algorithm, while ``DITHER_DIFFUSION`` is error diffusion dithering. 
+**-if _filter_**: Image filter used for resizing the images. Use one of the following: ``POINT``, ``LINEAR``, ``CUBIC``, ``FANT``, ``BOX``, ``TRIANGLE``, ``POINT_DITHER``, ``LINEAR_DITHER``, ``CUBIC_DITHER``, ``FANT_DITHER``, ``BOX_DITHER``, ``TRIANGLE_DITHER``, ``POINT_DITHER_DIFFUSION``, ``LINEAR_DITHER_DIFFUSION``, ``CUBIC_DITHER_DIFFUSION``, ``FANT_DITHER_DIFFUSION``, ``BOX_DITHER_DIFFUSION``, or ``TRIANGLE_DITHER_DIFFUSION``. Filters with ``DITHER`` in their name indicate that the 4x4 ordered dither algorithm, while ``DITHER_DIFFUSION`` is error diffusion dithering.
 
 **-srgb**, **-srgbi**, or **-srgbo**: Use sRGB if both the input and output data are in the sRGB color format (ie. gamma ~2.2). Use sRGBi if only the input is in sRGB; use sRGBo if only the output is in sRGB.
 
@@ -46,14 +46,14 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
  *  ``wdp``, ``hdp``, ``jxr``: Windows Media Photo
 
 **-px _string_**: Text string to attach to the front of the resulting texture's name.  
-**-sx _string_**: Text string to attach to the end of the resulting texture's name. 
+**-sx _string_**: Text string to attach to the end of the resulting texture's name.
 
-**-o _directory_**: Output directory. 
+**-o _directory_**: Output directory.
 
 **-y**: overwrite existing output file if any. By default, the tool will skip the write if the output file already exists.
 
 **-hflip**: Perform horizonal flip of image   
-**-vflip**: Perform horizonal flip of image 
+**-vflip**: Perform horizonal flip of image
 
 **-sepalpha**: Separates alpha channel for resize/mipmap generation. This implies an alpha mode setting of ``DDS_ALPHA_MODE_CUSTOM`` as this is typically only used if the alpha channel doesn't contain transparency information.
 
@@ -61,7 +61,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-nowic**: Forces filtering to use non-WIC-based code paths. This is useful for working around known issues with WIC depending on which operating system you are using.
 
-**-wrap**, **-mirror**: Sets the texture addressing mode for filtering to wrap or mirror, otherwise defaults to clamp. 
+**-wrap**, **-mirror**: Sets the texture addressing mode for filtering to wrap or mirror, otherwise defaults to clamp.
 
 **-pmalpha**: Converts the final texture data to use premultiplied alpha. This sets an alpha mode of ``DDS_ALPHA_MODE_PREMULTIPLIED`` unless the entire alpha channel is fully opaque.   
 
@@ -72,7 +72,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-pow2**: Fits each texture to a power-of-2 for width & height, minimizing changes to the aspect ratio. The maximum size for a dimension is based on the ``-fl`` switch (defaults to 16384).
 
 **-tu**: DDS files with TYPELESS formats are treated as UNORM    
-**-tf**: DDS files with TYPELESS formats are treated as FLOAT 
+**-tf**: DDS files with TYPELESS formats are treated as FLOAT
 
 > Generally typeless formats will fail most operations, so these options let you override the type.
 
@@ -84,32 +84,32 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-dx10**: Forces DDS file output to always use the "DX10" header extension, and allows the writing of alpha mode metadata information. The resulting file may not be compatible with the legacy D3DX10 or D3DX11 libraries.
 
-**-nologo**: Suppress copyright message. 
+**-nologo**: Suppress copyright message.
 
 **-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
 
-**-singleproc**: If the DirectXTex library and the texconv utility are built with OpenMP enabled, by default the tool will use multi-threading for CPU-based compression of BC6H and BC7 formats to spread the compression work across multiple cores. This flag disables this behavior forcing it to remain on a single core. 
+**-singleproc**: If the DirectXTex library and the texconv utility are built with OpenMP enabled, by default the tool will use multi-threading for CPU-based compression of BC6H and BC7 formats to spread the compression work across multiple cores. This flag disables this behavior forcing it to remain on a single core.
 
-**-gpu** _adapterIndex_: When compressing BC6H / BC7 content, texconv will use DirectCompute on the GPU at the given index if available. The default is 0 which is the default adapter. 
-  
+**-gpu** _adapterIndex_: When compressing BC6H / BC7 content, texconv will use DirectCompute on the GPU at the given index if available. The default is 0 which is the default adapter.
+
 **-nogpu**: When compressing BC6H / BC7 content, texconv will use DirectCompute on the GPU if available. Use of this flag forces texconv to always use the software codec instead.
 
 **-aw _number_**: Provides an alpha weighting to use with the error metric for the BC7 GPU compressor. Defaults to 1.0.
 
-**-nmap**: flags Indicates conversion from a height-map to a normal-map. The flags is a combination of one or more of the following, and must have one of r, g, b, a, or l: r Use the red channel of the input as the height 
- * **g**: Use the green channel of the input as the height 
- * **b**: Use the blue channel of the input as the height 
- * **a**: Use the alpha channel of the input as the height 
- * **l**: Use the luminance computed from red, green, and blue channels of the input as the height 
- * **m**: Use mirroring in U & V. Defaults to wrap when doing the central difference computation. 
- * **u**: Use mirroring in U. Defaults to wrap when doing the central difference computation. 
- * **v**: Use mirroring in V. Defaults to wrap when doing the central difference computation. 
- * **i**: Invert sign of the computed normal 
+**-nmap**: flags Indicates conversion from a height-map to a normal-map. The flags is a combination of one or more of the following, and must have one of r, g, b, a, or l: r Use the red channel of the input as the height
+ * **g**: Use the green channel of the input as the height
+ * **b**: Use the blue channel of the input as the height
+ * **a**: Use the alpha channel of the input as the height
+ * **l**: Use the luminance computed from red, green, and blue channels of the input as the height
+ * **m**: Use mirroring in U & V. Defaults to wrap when doing the central difference computation.
+ * **u**: Use mirroring in U. Defaults to wrap when doing the central difference computation.
+ * **v**: Use mirroring in V. Defaults to wrap when doing the central difference computation.
+ * **i**: Invert sign of the computed normal
  * **o**: Compute a rough occlusion term and encode it into the alpha channel of the output.
 
 **-nmapamp _number_**: Indicates an amplitude for the normal map, which defaults to 1.
 
-**-bcuniform** Uses uniform weighting rather than perceptual (BC1-BC3) 
+**-bcuniform** Uses uniform weighting rather than perceptual (BC1-BC3)
 
 **-bcmax** Uses maximum compression (BC7: enables mode 0 & 2 usage)
 
@@ -149,7 +149,7 @@ Open a [Command Prompt](http://windows.microsoft.com/en-us/windows/command-promp
 
 Enter the following command-line after changing to the appropriate directory:
 
-    texconv -pow2 -f BC1_UNORM cat.jpg 
+    texconv -pow2 -f BC1_UNORM cat.jpg
 
 This loads a JPEG image 'cat.jpg', resizes the image to a power of 2 in each dimension (if the original was 512 x 683 it is resized to 256 x 512), mipmaps are generated, the file is converted to ``DXGI_FORMAT_BC1_UNORM`` (aka DXT1) block compression, and written out as 'cat.dds'.
 
@@ -165,7 +165,7 @@ This loads the PNG image 'heightmap.png', converts it to a normal-map using lumi
 
 This loads the HDR (Radiance RGBE) image `myimage.hdr`, performs a tone-mapping operation, and then writes the result to `myimage.bmp`.
 
-    texconv -pow2 -fl 9.3 -f BC3_UNORM -m 1 *.bmp 
+    texconv -pow2 -fl 9.3 -f BC3_UNORM -m 1 *.bmp
 
 This creates a ``DDS`` file for each ``BMP`` file in the current directory that is sized to a power-of-2 respecting aspect ratio with a maximum size of 4096 for a given dimension. The results are compressed as ``DXGI_FORMAT_BC3_UNORM`` (a.k.a. DXT5) and have no mipmaps.
 

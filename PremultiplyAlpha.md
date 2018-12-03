@@ -2,12 +2,14 @@ This converts an image to using premultiplied alpha. The format and size are not
 
 Note that the conversion to premultipled alpha is not fully reversible. For example if alpha is 0, then all the color information becomes 0.
 
-    HRESULT PremultiplyAlpha( const Image& srcImage, DWORD flags,
-        ScratchImage& image );
+```cpp
+HRESULT PremultiplyAlpha( const Image& srcImage, DWORD flags,
+    ScratchImage& image );
 
-    HRESULT PremultiplyAlpha( const Image* srcImages, size_t nimages,
-        const TexMetadata& metadata, DWORD flags,
-        ScratchImage& result );
+HRESULT PremultiplyAlpha( const Image* srcImages, size_t nimages,
+    const TexMetadata& metadata, DWORD flags,
+    ScratchImage& result );
+```
 
 > **Breaking Change notice**: The _flags_ parameter was not present in the August 2013 and previous versions of DirectXTex.
 
@@ -21,19 +23,21 @@ _flags_: Combination of options to apply
 This controls color space transformation for conversions.
 * *``TEX_PMALPHA_SRGB_IN``* Indicates the input format is the sRGB format. This is implied if using a ``DXGI_FORMAT_*_SRGB`` format
 * *``TEX_PMALPHA_SRGB_OUT``* Indicates the output format is the sRGB format. This is implied if using a ``DXGI_FORMAT_*_SRGB`` format
-* *``TEX_PMALPHA_SRGB``* This is the same as setting both ``TEX_PMALPHA_SRGB_IN``  and ``TEX_PMALPHA_SRGB_OUT`` 
+* *``TEX_PMALPHA_SRGB``* This is the same as setting both ``TEX_PMALPHA_SRGB_IN``  and ``TEX_PMALPHA_SRGB_OUT``
 
 # Example
 
-    ScratchImage srcImage;
+```cpp
+ScratchImage srcImage;
 
+...
+
+ScratchImage destImage;
+hr = PremultiplyAlpha( srcImage.GetImages(), srcImage.GetImageCount(),
+    srcImage.GetMetadata(), TEX_PMALPHA_DEFAULT, destImage );
+if ( FAILED(hr) )
     ...
-
-    ScratchImage destImage;
-    hr = PremultiplyAlpha( srcImage.GetImages(), srcImage.GetImageCount(),
-        srcImage.GetMetadata(), TEX_PMALPHA_DEFAULT, destImage );
-    if ( FAILED(hr) )
-        ...
+```
 
 # Remarks
 
@@ -41,7 +45,7 @@ This function does not operate directly on block compressed images. See [[Decomp
 
 This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
 
-This is most useful for working with rendering that relies on premultiplied alpha blending (see [DirectXTK](http://go.microsoft.com/fwlink/?LinkId=248929)).
+This is most useful for working with rendering that relies on premultiplied alpha blending (see _DirectX Tool Kit_ for [DX11](https://github.com/Microsoft/DirectXTK) / [DX12](https://github.com/Microsoft/DirectXTK12)).
 
 # Related Links
 

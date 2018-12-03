@@ -29,13 +29,13 @@ Gamefest 2010 - [Block Compression Smorgasbord](http://download.microsoft.com/do
 [The DDS File Format Lives](http://blogs.msdn.com/b/chuckw/archive/2010/02/05/the-dds-file-format-lives.aspx)
 
 # MSDN
-[DDS Programmer's Guide](http://msdn.microsoft.com/en-us/library/bb943991.aspx)
+[DDS Programmer's Guide](https://docs.microsoft.com/en-us/windows/desktop/direct3ddds/dx-graphics-dds-pguide)
 
-[Compressed Texture Resources (Direct3D 9)](http://msdn.microsoft.com/en-us/library/bb204843.aspx)
+[Compressed Texture Resources (Direct3D 9)](https://docs.microsoft.com/en-us/windows/desktop/direct3d9/compressed-texture-resources)
 
-[Block Compression (Direct3D 10)](http://msdn.microsoft.com/en-us/library/bb694531.aspx)
+[Block Compression (Direct3D 10)](https://docs.microsoft.com/en-us/windows/desktop/direct3d10/d3d10-graphics-programming-guide-resources-block-compression)
 
-[Texture Block Compression in Direct3D 11](http://msdn.microsoft.com/en-us/library/windows/desktop/hh308955.aspx)
+[Texture Block Compression in Direct3D 11](https://docs.microsoft.com/en-us/windows/desktop/direct3d11/texture-block-compression-in-direct3d-11)
 
 # Block compression
 [Understanding BCn Texture Compression Formats](http://www.reedbeta.com/blog/2012/02/12/understanding-bcn-texture-compression-formats/)
@@ -72,4 +72,3 @@ BC5 algorithm from "Real-Time Normal Map DXT Compression" by JMP van Waveren & I
 
 # Related KB articles
 [KB2670838](http://support.microsoft.com/kb/2670838)
-

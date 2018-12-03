@@ -1,6 +1,8 @@
 Returns the number of horizontal scanlines in an image given the DXGI format and pixel height.
 
-    size_t ComputeScanlines( DXGI_FORMAT fmt, size_t height );
+```cpp
+size_t ComputeScanlines( DXGI_FORMAT fmt, size_t height );
+```
 
 # Remarks
 

@@ -1,19 +1,21 @@
 Generates mipmaps for a 3D volume texture from a set of images representing the slices.
 
-**Note:** This generates mipmaps for 3D dimension textures. For 1D and 2D dimension textures, see [[GenerateMipMaps]].
+> This generates mipmaps for 3D dimension textures (a.k.a. volume textures). For 1D and 2D dimension textures, see [[GenerateMipMaps]].
 
-    HRESULT GenerateMipMaps3D( const Image* baseImages, size_t depth,
-        DWORD filter, size_t levels,
-        ScratchImage& mipChain );
+```cpp
+HRESULT GenerateMipMaps3D( const Image* baseImages, size_t depth,
+    DWORD filter, size_t levels,
+    ScratchImage& mipChain );
 
-    HRESULT GenerateMipMaps3D( const Image* srcImages, size_t nimages,
-        const TexMetadata& metadata,
-        DWORD filter, size_t levels,
-        ScratchImage& mipChain );
+HRESULT GenerateMipMaps3D( const Image* srcImages, size_t nimages,
+    const TexMetadata& metadata,
+    DWORD filter, size_t levels,
+    ScratchImage& mipChain );
+```
 
 # Parameters
 
-_baseImages_/_srcImages_: The mipmap chain is created by repeatedly down-sizing the slices of base images. The first level of the resulting mipChain is set to a copy of the input baseImages.
+_baseImages_/_srcImages_: The mipmap chain is created by repeatedly down-sizing the slices of base images. The first level of the resulting _mipChain_ is set to a copy of the input baseImages.
 
 _depth_: The Z dimension of the volume texture which is also the number of slices in the baseImages array.
 
@@ -23,15 +25,17 @@ _levels_: Number of mip map levels including base. A value of 0 indicates creati
 
 # Example
 
-    ScratchImage baseImages;
+```cpp
+ScratchImage baseImages;
 
+...
+
+ScratchImage mipChain;
+hr = GenerateMipMaps3D( baseImages.GetImages(), baseImages.GetImageCount(),
+    baseImages.GetMetadata(), TEX_FILTER_DEAFULT, 0, mipChain );
+if ( FAILED(hr) )
     ...
-
-    ScratchImage mipChain;
-    hr = GenerateMipMaps3D( baseImages.GetImages(), baseImages.GetImageCount(),
-        baseImages.GetMetadata(), TEX_FILTER_DEAFULT, 0, mipChain );
-    if ( FAILED(hr) )
-        ...
+```
 
 # Remarks
 
@@ -43,4 +47,4 @@ Each miplevel of a 3D volume texture is half the size in width & height and half
 
 This function does not make use of WIC for resizing since volume textures require 3D filtering methods.
 
-**Note:** All slices in a miplevel must be in contiguous memory for working with Direct3D 11, which is how _ScratchImage_ is implemented.
+**Note:** All slices in a miplevel must be in contiguous memory for working with Direct3D, which is how _ScratchImage_ is implemented.

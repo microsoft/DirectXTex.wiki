@@ -1,23 +1,31 @@
-Compresses an image or set of images to a block-compressed (BC) format. 
+Compresses an image or set of images to a block-compressed (BC) format.
 
-    HRESULT Compress( const Image& srcImage, DXGI_FORMAT format,
-        DWORD compress, float threshold,
-        ScratchImage& cImage );
+## CPU Codec
+```cpp
+HRESULT Compress( const Image& srcImage, DXGI_FORMAT format,
+    DWORD compress, float threshold,
+    ScratchImage& cImage );
 
-    HRESULT Compress( const Image* srcImages, size_t nimages,
-        const TexMetadata& metadata,
-        DXGI_FORMAT format, DWORD compress, float threshold,
-        ScratchImage& cImages );
+HRESULT Compress( const Image* srcImages, size_t nimages,
+    const TexMetadata& metadata,
+    DXGI_FORMAT format, DWORD compress, float threshold,
+    ScratchImage& cImages );
+```
 
-    HRESULT Compress( ID3D11Device* pDevice, const Image& srcImage,
-        DXGI_FORMAT format, DWORD compress, float alphaWeight,
-        ScratchImage& image );
+## GPU Codec (BC6H/BC7)
+```cpp
+HRESULT Compress( ID3D11Device* pDevice, const Image& srcImage,
+    DXGI_FORMAT format, DWORD compress, float alphaWeight,
+    ScratchImage& image );
 
-    HRESULT Compress( ID3D11Device* pDevice,
-        const Image* srcImages, size_t nimages,
-        const TexMetadata& metadata,
-        DXGI_FORMAT format, DWORD compress, float alphaWeight,
-        ScratchImage& cImages );
+HRESULT Compress( ID3D11Device* pDevice,
+    const Image* srcImages, size_t nimages,
+    const TexMetadata& metadata,
+    DXGI_FORMAT format, DWORD compress, float alphaWeight,
+    ScratchImage& cImages );
+```
+
+> GPU compression is not yet supported for DirectX 12 devices.
 
 # Parameters
 
@@ -39,7 +47,7 @@ _alphaWeight_: Used to weight the error metric's alpha computation for the BC7 G
 ## Dithering
 * ``TEX_COMPRESS_RGB_DITHER``  Enables dithering RGB colors for BC1-3 compression
 * ``TEX_COMPRESS_A_DITHER`` Enables dithering alpha channel for BC1-3 compression
-* ``TEX_COMPRESS_DITHER`` Same as ``TEX_COMPRESS_RGB_DITHER`` and ``TEX_COMPRESS_A_DITHER`` 
+* ``TEX_COMPRESS_DITHER`` Same as ``TEX_COMPRESS_RGB_DITHER`` and ``TEX_COMPRESS_A_DITHER``
 
 ## Weighting
 * ``TEX_COMPRESS_UNIFORM`` By default, BC1-3 uses a perceptual weighting. By using this flag, the perceptual weighting is disabled which can be useful when using the RGB channels for other data.
@@ -50,7 +58,7 @@ _alphaWeight_: Used to weight the error metric's alpha computation for the BC7 G
 ## Color space
 * ``TEX_COMPRESS_SRGB_IN`` Indicates the input format is the sRGB format. This is implied if using a ``DXGI_FORMAT_*_SRGB`` format
 * ``TEX_COMPRESS_SRGB_OUT`` Indicates the output format is the sRGB format. This is implied if using a ``DXGI_FORMAT_*_SRGB`` format
-* ``TEX_COMPRESS_SRGB`` This is the same as setting both ``TEX_COMPRESS_SRGB_IN``  and ``TEX_COMPRESS_SRGB_OUT`` 
+* ``TEX_COMPRESS_SRGB`` This is the same as setting both ``TEX_COMPRESS_SRGB_IN``  and ``TEX_COMPRESS_SRGB_OUT``
 
 _The [sRGB color space](http://en.wikipedia.org/wiki/SRGB) overall is approximately equivalent to gamma 2.2. It's actually linear below a threshold, and gamma 2.4 beyond that._
 
@@ -61,17 +69,19 @@ _The [sRGB color space](http://en.wikipedia.org/wiki/SRGB) overall is approximat
 
 # Example
 
-    ScratchImage srcImage;
+```cpp
+ScratchImage srcImage;
 
+...
+
+ScratchImage bcImage;
+hr = Compress( srcImage.GetImages(), srcImage.GetImageCount(),
+    srcImage.GetMetadata(), DXGI_FORMAT_BC3_UNORM,
+    TEX_COMPRESS_DEFAULT, TEX_THRESHOLD_DEFAULT,
+    bcImage );
+if ( FAILED(hr) )
     ...
-
-    ScratchImage bcImage;
-    hr = Compress( srcImage.GetImages(), srcImage.GetImageCount(),
-        srcImage.GetMetadata(), DXGI_FORMAT_BC3_UNORM,
-        TEX_COMPRESS_DEFAULT, TEX_THRESHOLD_DEFAULT,
-        bcImage );
-    if ( FAILED(hr) )
-        ...
+```
 
 # Remarks
 
@@ -85,7 +95,7 @@ This function cannot operate directly on a planar format image. See [[ConvertToS
 
 # Release Notes
 
-The software based encoder for BC6H and BC7 is computationally expensive and can be quite slow. The DirectCompute based encoder which is much faster has been integrated into the DirectXTex library, but the standalone version is also available on [MSDN Code Gallery](http://code.msdn.microsoft.com/BC6HBC7-DirectCompute-35e8884a).
+The software based encoder for BC6H and BC7 is computationally expensive and can be quite slow. The DirectCompute based encoder which is much faster has been integrated into the DirectXTex library, but the standalone version is also available on [GitHub](https://github.com/walbourn/directx-sdk-samples/tree/master/BC6HBC7EncoderCS).
 
 # Threading
 
@@ -95,9 +105,9 @@ The DirectCompute GPU-based compressor makes use of the device's immediate conte
 
 # Related Links
 
-[Compressed Texture Resources (Direct3D 9)](http://msdn.microsoft.com/en-us/library/bb204843.aspx)  
-[Block Compression (Direct3D 10)](http://msdn.microsoft.com/en-us/library/bb694531.aspx])  
-[Texture Block Compression in Direct3D 11](http://msdn.microsoft.com/en-us/library/windows/desktop/hh308955.aspx)  
+[Compressed Texture Resources (Direct3D 9)](https://docs.microsoft.com/en-us/windows/desktop/direct3d9/compressed-texture-resources)  
+[Block Compression (Direct3D 10)](https://docs.microsoft.com/en-us/windows/desktop/direct3d10/d3d10-graphics-programming-guide-resources-block-compression)  
+[Texture Block Compression in Direct3D 11](https://docs.microsoft.com/en-us/windows/desktop/direct3d11/texture-block-compression-in-direct3d-11)  
 [S3 Texture Compress](http://en.wikipedia.org/wiki/S3_Texture_Compression)  
 [3Dc](http://en.wikipedia.org/wiki/3Dc)  
 [OpenGL ARB BPTC](http://developer.download.nvidia.com/opengl/specs/GL_ARB_texture_compression_bptc.txt)

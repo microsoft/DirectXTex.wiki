@@ -1,19 +1,21 @@
 Generates mipmaps for an image or a set of images.
 
-**Note:** This generates mipmaps for 1D and 2D dimension textures. For 3D dimension textures, see [[GenerateMipMaps3D]].
+> This generates mipmaps for 1D and 2D dimension textures. For 3D dimension textures (a.k.a. volume maps), see [[GenerateMipMaps3D]].
 
-    HRESULT GenerateMipMaps( const Image& baseImage, DWORD filter,
-        size_t levels,
-        ScratchImage& mipChain, bool allow1D = false );
+```cpp
+HRESULT GenerateMipMaps( const Image& baseImage, DWORD filter,
+    size_t levels,
+    ScratchImage& mipChain, bool allow1D = false );
 
-    HRESULT GenerateMipMaps( const Image* srcImages, size_t nimages,
-        const TexMetadata& metadata,
-        DWORD filter, size_t levels,
-        ScratchImage& mipChain );
-    
+HRESULT GenerateMipMaps( const Image* srcImages, size_t nimages,
+    const TexMetadata& metadata,
+    DWORD filter, size_t levels,
+    ScratchImage& mipChain );
+```
+
 # Parameters
 
-_baseImage_: The mipmap chain is created by repeatedly down-sizing a base image. The first level of the resulting mipChain is set to a copy of the input baseImage.
+_baseImage_: The mipmap chain is created by repeatedly down-sizing a base image. The first level of the resulting _mipChain_ is set to a copy of the input baseImage.
 
 _filter_: See [[Filter Flags]]
 
@@ -23,15 +25,18 @@ _allow1D_: If set to true and given an input baseImage with a height of 1 then t
 
 # Example
 
-    ScratchImage baseImage;
+```cpp
+ScratchImage baseImage;
 
+...
+
+ScratchImage mipChain;
+hr = GenerateMipMaps( baseImage.GetImages(), baseImage.GetImageCount(),
+    baseImage.GetMetadata(), TEX_FILTER_DEFAULT, 0, mipChain );
+if ( FAILED(hr) )
     ...
+```
 
-    ScratchImage mipChain;
-    hr = GenerateMipMaps( baseImage.GetImages(), baseImage.GetImageCount(),
-        baseImage.GetMetadata(), TEX_FILTER_DEFAULT, 0, mipChain );
-    if ( FAILED(hr) )
-        ...
 # Remarks
 This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
 
@@ -46,4 +51,3 @@ This function is implemented with both WIC and non-WIC code paths. The WIC code 
 * When resizing HDR images, be sure to stick with the default of ``TEX_FILTER_FANT`` when using WIC as the ``IWICBitmapScalar`` has limited supported for high bit-depth and extended range formats.  By default, the DirectXTex library chooses to use non-WIC codepaths when generating mipmaps for > 8 color-depth images with LINEAR or CUBIC filtering, with sRGB images, with MIRROR/WRAP semantics, or when using TRIANGLE filtering. It will also select non-WIC paths when dealing with 16k textures that are too large for WIC.
 
 * On Windows 10 Creators Update (16299) or later, WIC has better handling when using the ``IWICBitmapScalar`` with 10:10:10:2 and float16 formats. On older versions of Windows, it will return the results for these formats as 32bpp which is then reconverted to the target format but with a loss of precision. You may want to use ``TEX_FILTER_FORCE_NON_WIC`` if the results you are getting appear to be losing precision on older releases of Windows.
-

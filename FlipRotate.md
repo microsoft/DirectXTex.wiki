@@ -1,10 +1,12 @@
 Flip and/or rotate an image.
 
-    HRESULT FlipRotate( const Image& srcImage, DWORD flags, ScratchImage& image );
+```cpp
+HRESULT FlipRotate( const Image& srcImage, DWORD flags, ScratchImage& image );
 
-    HRESULT FlipRotate( const Image* srcImages, size_t nimages,
-        const TexMetadata& metadata
-        DWORD flags, ScratchImage& result );
+HRESULT FlipRotate( const Image* srcImages, size_t nimages,
+    const TexMetadata& metadata
+    DWORD flags, ScratchImage& result );
+```
 
 # Parameters
 
@@ -22,20 +24,21 @@ Optionally a flip
 
 # Example
 
-    ScratchImage srcImage;
+```cpp
+ScratchImage srcImage;
 
+...
+
+ScratchImage destImage;
+hr = FlipRotate( srcImage.GetImages(), srcImage.GetImageCount(),
+        srcImage.GetMetadata(),
+        TEX_FR_FLIP_HORIZONTAL, destImage );
+if ( FAILED(hr) )
     ...
-
-    ScratchImage destImage;
-    hr = FlipRotate( srcImage.GetImages(), srcImage.GetImageCount(),
-            srcImage.GetMetadata(),
-            TEX_FR_FLIP_HORIZONTAL, destImage );
-    if ( FAILED(hr) )
-        ...
+```
 
 # Remarks
 
 This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
 
 This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
-

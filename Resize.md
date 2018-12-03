@@ -1,15 +1,17 @@
 Resize an image or set of images.
 
-**Note:** that if given a set of images, the resulting ScratchImage will always have mipLevels of 1 (i.e. any mipmaps from the original are discarded)
+> If given a set of images, the resulting ScratchImage will always have mipLevels of 1 (i.e. any mipmaps from the original are discarded). You can generate mipmaps at the new size using [[GenerateMipMaps]] / [[GenerateMipMaps3D]].
 
-    HRESULT Resize( const Image& srcImage,
-        size_t width, size_t height, DWORD filter,
-        ScratchImage& image );
+```cpp
+HRESULT Resize( const Image& srcImage,
+    size_t width, size_t height, DWORD filter,
+    ScratchImage& image );
 
-    HRESULT Resize( const Image* srcImages, size_t nimages,
-        const TexMetadata& metadata,
-        size_t width, size_t height, DWORD filter,
-        ScratchImage& result );
+HRESULT Resize( const Image* srcImages, size_t nimages,
+    const TexMetadata& metadata,
+    size_t width, size_t height, DWORD filter,
+    ScratchImage& result );
+```
 
 # Parameters
 
@@ -21,36 +23,40 @@ If using ``TEX_FILTER_DEFAULT``, this routine will default to using FANT if usin
 
 If you have a 2D array of pixel data of 640 x 480 in 32 bit-per-pixel BGRA format, this products a new image 320 x 200 in size:
 
-    Image image;
-    image.width = 640;
-    image.height = 480;
-    image.format = DXGI_FORMAT_B8G8R8A8_UNORM;
-    image.rowPitch = sizeof(DWORD) * 640;
-    image.slicePitch = sizeof(DWORD) * 640 * 480;
-    image.pixels = reinterpret_cast<const uint8_t*>( pixelData );
+```cpp
+Image image;
+image.width = 640;
+image.height = 480;
+image.format = DXGI_FORMAT_B8G8R8A8_UNORM;
+image.rowPitch = sizeof(DWORD) * 640;
+image.slicePitch = sizeof(DWORD) * 640 * 480;
+image.pixels = reinterpret_cast<const uint8_t*>( pixelData );
 
-    ScratchImage destImage;
-    hr = Resize( image, 320, 200, TEX_FILTER_DEFAULT, destImage );
-    if ( FAILED(hr) )
-        ...
+ScratchImage destImage;
+hr = Resize( image, 320, 200, TEX_FILTER_DEFAULT, destImage );
+if ( FAILED(hr) )
+    ...
 
-    // result is auto img = destImage.GetImage(0,0,0); where
-    // img->width = 320, img->height = 200, img->format = DXGI_FORMAT_B8G8R8A8_UNORM;
-    // img->rowPitch = sizeof(DWORD) * 320, img->slicePitch = sizeof(DWORD) * 320 * 200
-    // img->pixels is the image data
+// result is auto img = destImage.GetImage(0,0,0); where
+// img->width = 320, img->height = 200, img->format = DXGI_FORMAT_B8G8R8A8_UNORM;
+// img->rowPitch = sizeof(DWORD) * 320, img->slicePitch = sizeof(DWORD) * 320 * 200
+// img->pixels is the image data
+```
 
 If you have an existing ``ScratchImage``, you can resize all the images in it via this function:
 
-    ScratchImage srcImage;
+```cpp
+ScratchImage srcImage;
 
+...
+
+ScratchImage destImage;
+hr = Resize( srcImage.GetImages(), srcImage.GetImageCount(),
+   srcImage.GetMetadata(),
+   100, 50, TEX_FILTER_DEFAULT, destImage );
+if ( FAILED(hr) )
     ...
-
-    ScratchImage destImage;
-    hr = Resize( srcImage.GetImages(), srcImage.GetImageCount(),
-       srcImage.GetMetadata(),
-       100, 50, TEX_FILTER_DEFAULT, destImage );
-    if ( FAILED(hr) )
-        ...
+```
 
 # Remarks
 
@@ -65,5 +71,5 @@ This function is implemented with both WIC and non-WIC code paths. The WIC code 
 # Release Notes
 * When resizing HDR images, be sure to stick with the default of ``TEX_FILTER_FANT`` when using WIC as the ``IWICBitmapScalar`` has limited supported for high bit-depth and extended range formats. By default, the DirectXTex library chooses to use non-WIC codepaths when resizing for > 8 color-depth images with LINEAR or CUBIC filtering, with sRGB images, with MIRROR/WRAP semantics, or when using TRIANGLE filtering. It will also select non-WIC paths when dealing with 16k textures that are too large for WIC.
 
-* On Windows 10 Creators Update (16299) or later, WIC has better handling when using the ``IWICBitmapScalar`` 
+* On Windows 10 Creators Update (16299) or later, WIC has better handling when using the ``IWICBitmapScalar``
 with 10:10:10:2 and float16 formats. On older versions of Windows, it will return the results for these formats as 32bpp which is then reconverted to the target format but with a loss of precision. You may want to use ``TEX_FILTER_FORCE_NON_WIC`` if the results you are getting appear to be losing precision on older releases of Windows.

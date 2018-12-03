@@ -1,8 +1,11 @@
 Computes the mean-squared error for each component based on two input images.
 
-    HRESULT ComputeMSE( const Image& image1, const Image& image2,
-        float& mse, float* mseV,
-        DWORD flags = 0 );
+```cpp
+HRESULT ComputeMSE(
+    const Image& image1, const Image& image2,
+    float& mse, float* mseV,
+    DWORD flags = 0 );
+```
 
 # Parameters
 

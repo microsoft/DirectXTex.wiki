@@ -1,13 +1,17 @@
 Converts a height-map to a normal-map.
 
-    HRESULT ComputeNormalMap( const Image& srcImage, DWORD flags,
-        float amplitude, DXGI_FORMAT format,
-        ScratchImage& normalMap );
+```cpp
+HRESULT ComputeNormalMap(
+    const Image& srcImage, DWORD flags,
+    float amplitude, DXGI_FORMAT format,
+    ScratchImage& normalMap );
 
-    HRESULT ComputeNormalMap( const Image* srcImages, size_t nimages,
-        const TexMetadata& metadata,
-        DWORD flags, float amplitude, DXGI_FORMAT format,
-        ScratchImage& normalMaps );
+HRESULT ComputeNormalMap(
+    const Image* srcImages, size_t nimages,
+    const TexMetadata& metadata,
+    DWORD flags, float amplitude, DXGI_FORMAT format,
+    ScratchImage& normalMaps );
+```
 
 # Parameters
 
@@ -36,16 +40,18 @@ _format_: Format of the resulting ScratchImage
 
 # Example
 
-    ScratchImage hmapImage;
+```cpp
+ScratchImage hmapImage;
 
+...
+
+ScratchImage normalMap;
+hr = ComputeNormalMap( hmapImage.GetImage(0,0,0),
+    CNMAP_CHANNEL_LUMINANCE | CNMAP_COMPUTE_OCCLUSION,
+    2.f, DXGI_FORMAT_R8G8B8A8_UNORM, normalMap );
+if ( FAILED(hr) )
     ...
-
-    ScratchImage normalMap;
-    hr = ComputeNormalMap( hmapImage.GetImage(0,0,0),
-        CNMAP_CHANNEL_LUMINANCE | CNMAP_COMPUTE_OCCLUSION,
-        2.f, DXGI_FORMAT_R8G8B8A8_UNORM, normalMap );
-    if ( FAILED(hr) )
-        ...
+```
 
 # Remarks
 This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].

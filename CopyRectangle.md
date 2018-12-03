@@ -1,8 +1,11 @@
 Copies a rectangle of pixels from one image to another.
 
-    HRESULT CopyRectangle( const Image& srcImage, const Rect& srcRect,
-       const Image& dstImage,
-       DWORD filter, size_t xOffset, size_t yOffset );
+```cpp
+HRESULT CopyRectangle(
+   const Image& srcImage, const Rect& srcRect,
+   const Image& dstImage,
+   DWORD filter, size_t xOffset, size_t yOffset );
+```
 
 # Parameters
 
@@ -16,19 +19,21 @@ _xOffset_, _yOffset_: Pixel location of destination rectangle in _dstImage_. The
 
 Here's an example that copies a source image to the location (100,50) location in a new, larger image.
 
-    ScratchImage srcImage;
+```cpp
+ScratchImage srcImage;
 
+...
+
+ScratchImage destImage;
+destImage.Iniitalize2D( ... );
+
+auto mdata = srcImage.GetMetadata();
+Rect r( 0, 0, mdata.width, mdata.height );
+hr = CopyRectangle( *srcImage.GetImage(0,0,0), r, *dstImage.GetImage(0,0,0),
+   TEX_FILTER_DEFAULT, 100, 50 );
+if ( FAILED(hr) )
     ...
-
-    ScratchImage destImage;
-    destImage.Iniitalize2D( ... );
-
-    auto mdata = srcImage.GetMetadata();
-    Rect r( 0, 0, mdata.width, mdata.height );
-    hr = CopyRectangle( *srcImage.GetImage(0,0,0), r, *dstImage.GetImage(0,0,0), 
-       TEX_FILTER_DEFAULT, 100, 50 );
-    if ( FAILED(hr) )
-        ...
+```
 
 # Remarks
 
@@ -37,4 +42,3 @@ Behavior of this function is not defined if the source and destination image are
 Block compressed images are not supported as either the source or destination. Use [[Decompress]] to uncompress BC images before using this function.
 
 This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
-

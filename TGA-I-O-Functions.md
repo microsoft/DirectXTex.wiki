@@ -1,29 +1,35 @@
 The [Targa Truvision](http://en.wikipedia.org/wiki/Truevision_TGA) (``.TGA``) format is commonly used as a texture source file format in game development, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
 
 # GetMetadataFromTGAMemory, GetMetadataFromTGAFile
-Returns the _TexMetadata_ from a ``.TGA`` file.
+Returns the _TexMetadata_ metadata from a ``.TGA`` file.
 
-    HRESULT GetMetadataFromTGAMemory( const void* pSource, size_t size,
-        TexMetadata& metadata );
+```cpp
+HRESULT GetMetadataFromTGAMemory( const void* pSource, size_t size,
+    TexMetadata& metadata );
 
-    HRESULT GetMetadataFromTGAFile( const wchar_t* szFile,
-        TexMetadata& metadata );
+HRESULT GetMetadataFromTGAFile( const wchar_t* szFile,
+    TexMetadata& metadata );
+```
 
 # LoadFromTGAMemory, LoadFromTGAFile
 Loads a ``.TGA`` file.
 
-    HRESULT LoadFromTGAMemory( const void* pSource, size_t size,
-        TexMetadata* metadata, ScratchImage& image );
+```cpp
+HRESULT LoadFromTGAMemory( const void* pSource, size_t size,
+    TexMetadata* metadata, ScratchImage& image );
 
-    HRESULT LoadFromTGAFile( const wchar_t* szFile,
-        TexMetadata* metadata, ScratchImage& image );
+HRESULT LoadFromTGAFile( const wchar_t* szFile,
+    TexMetadata* metadata, ScratchImage& image );
+```
 
 # SaveToTGAMemory, SaveToTGAFile
 Saves an image to a ``.TGA`` file.
 
-    HRESULT SaveToTGAMemory( const Image& image, Blob& blob );
+```cpp
+HRESULT SaveToTGAMemory( const Image& image, Blob& blob );
 
-    HRESULT SaveToTGAFile( const Image& image, const wchar_t* szFile );
+HRESULT SaveToTGAFile( const Image& image, const wchar_t* szFile );
+```
 
 * ``R8G8B8A8_UNORM``, ``R8G8B8A8_UNORM_SRGB``, ``B8G8R8A8_UNORM``, and ``B8G8R8A8_UNORM_SRGB`` data are written as a 32-bit truecolor uncompressed ``.TGA`` file
 
@@ -39,31 +45,37 @@ For the load functions, the _metadata_ parameter can be nullptr as this informat
 # Examples
 This is a simple loading example. The ``TGA`` format cannot contain complicated multi-image formats, so the _TexMetadata_ info is redundant information.
 
-    auto image = std::make_unique<ScratchImage>();
-    HRESULT hr = LoadFromTGAFile( L"ROCKS.TGA", nullptr, *image );
-    if ( FAILED(hr) )
-        // error
+```cpp
+auto image = std::make_unique<ScratchImage>();
+HRESULT hr = LoadFromTGAFile( L"ROCKS.TGA", nullptr, *image );
+if ( FAILED(hr) )
+    // error
+```
 
 A ``TGA`` file can only store one 2D image.
 
-    const Image* img = image->GetImage(0,0,0);
-    assert( img );
-    HRESULT hr = SaveToTGAFile( *img, L"NEW_IMAGE.TGA" );
-    if ( FAILED(hr) )
-        // error
+```cpp
+const Image* img = image->GetImage(0,0,0);
+assert( img );
+HRESULT hr = SaveToTGAFile( *img, L"NEW_IMAGE.TGA" );
+if ( FAILED(hr) )
+    // error
+```
 
 You can also save data directly from memory without using the intermediate **ScratchImage** at all. This example assumes a single 2D image is being written out.
 
-    Image img;
-    img.width = /*<width of pixel data>*/;
-    img.height = /*<height of pixel data>*/;
-    img.format = /*<a DXGI format from the supported list above>*/;
-    img.rowPitch = /*<number of bytes in a scanline of the source data>*/;
-    img.slicePitch = /*<number of bytes in the entire 2D image>*/;
-    img.pixels = /*<pointer to pixel data>*/;
-    HRESULT hr = SaveToTGAFile( img, L"NEW_IMAGE.TGA" );
-    if ( FAILED(hr) )
-        // error
+```cpp
+Image img;
+img.width = /*<width of pixel data>*/;
+img.height = /*<height of pixel data>*/;
+img.format = /*<a DXGI format from the supported list above>*/;
+img.rowPitch = /*<number of bytes in a scanline of the source data>*/;
+img.slicePitch = /*<number of bytes in the entire 2D image>*/;
+img.pixels = /*<pointer to pixel data>*/;
+HRESULT hr = SaveToTGAFile( img, L"NEW_IMAGE.TGA" );
+if ( FAILED(hr) )
+    // error
+```
 
 # Implementation Notes
 
@@ -76,36 +88,44 @@ You can also save data directly from memory without using the intermediate **Scr
 
 # Windows Store apps
 
-[File access and permissions (Windows Runtime apps)](https://msdn.microsoft.com/en-us/library/windows/apps/hh967755.aspx)
+[File access and permissions (Windows Runtime apps)](https://docs.microsoft.com/en-us/windows/uwp/files/file-access-permissions)
 
 ## Load
 If you wish to load an image from a file that is specified by the user from a WinRT picker, you will need to copy the file locally to a temporary location before you can use LoadFromTGAFile on it. This is because you either won't have file access rights to the user's file location, or the StorageFile is actually not a local file system path (i.e. it's a URL).
 
-    create_task(openPicker->PickSingleFileAsync()).then([this](StorageFile^ file)
+```cpp
+// Using C++/CX (/ZW) and the Parallel Patterns Library (PPL)
+create_task(openPicker->PickSingleFileAsync()).then([this](StorageFile^ file)
+{
+    if (file)
     {
-        if (file)
+        auto tempFolder = Windows::Storage::ApplicationData::Current->TemporaryFolder;
+        create_task(file->CopyAsync( tempFolder, file->Name, NameCollisionOption::GenerateUniqueName )).then([this](StorageFile^ tempFile)
         {
-            auto tempFolder = Windows::Storage::ApplicationData::Current->TemporaryFolder;
-            create_task(file->CopyAsync( tempFolder, file->Name, NameCollisionOption::GenerateUniqueName )).then([this](StorageFile^ tempFile)
+            if ( tempFile )
             {
-                if ( tempFile )
-                {
-                    HRESULT hr = LoadFromTGAFile( ..., tempFile->Path->Data(), ... );
-                    DX::ThrowIfFailed(hr);
-                }
-            });
+                HRESULT hr = LoadFromTGAFile( ..., tempFile->Path->Data(), ... );
+                DX::ThrowIfFailed(hr);
+            }
         });
+    });
+}
+```
 
 ## Save
 For SaveToTGAFile to succeed, the application must have write access to the destination path. For Windows Store apps, the file access permissions are rather restricted so you'll need to make sure you use a fully qualified path to a valid write folder. A good location to use is the app data folder:
 
-    auto folder = Windows::Storage::ApplicationData::Current->LocalFolder;
-    // use folder->Path->Data() as the path base
+```cpp
+auto folder = Windows::Storage::ApplicationData::Current->LocalFolder;
+// use folder->Path->Data() as the path base
+```
 
 If you are going to immediately copy it to another location via StorageFolder, then use the app's temporary folder:
 
-    auto folder = Windows::Storage::ApplicationData::Current->TemporaryFolder;
-    // use folder->Path->Data() as the path base
+```cpp
+auto folder = Windows::Storage::ApplicationData::Current->TemporaryFolder;
+// use folder->Path->Data() as the path base
+```
 
 # Further reading
 

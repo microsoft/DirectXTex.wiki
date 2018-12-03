@@ -1,13 +1,17 @@
 Convert an image or set of images from one pixel format to another.
 
-    HRESULT Convert( const Image& srcImage,
-        DXGI_FORMAT format, DWORD filter,
-        float threshold, ScratchImage& image );
+```cpp
+HRESULT Convert(
+    const Image& srcImage,
+    DXGI_FORMAT format, DWORD filter,
+    float threshold, ScratchImage& image );
 
-    HRESULT Convert( const Image* srcImages, size_t nimages,
-        const TexMetadata& metadata,
-        DXGI_FORMAT format, DWORD filter,
-        float threshold, ScratchImage& result );
+HRESULT Convert(
+    const Image* srcImages, size_t nimages,
+    const TexMetadata& metadata,
+    DXGI_FORMAT format, DWORD filter,
+    float threshold, ScratchImage& result );
+```
 
 # Parameters
 
@@ -19,17 +23,19 @@ _threshold_: Alpha threshold used for converting to single bit alpha channels (0
 
 # Example
 
-    ScratchImage srcImage;
+```cpp
+ScratchImage srcImage;
 
+...
+
+ScratchImage destImage;
+hr = Convert( srcImage.GetImages(), srcImage.GetImageCount(),
+    srcImage.GetMetadata(),
+    DXGI_FORMAT_R8G8B8A8_UNORM, TEX_FILTER_DEFAULT, TEX_THRESHOLD_DEFAULT,
+    destImage );
+if ( FAILED(hr) )
     ...
-
-    ScratchImage destImage;
-    hr = Convert( srcImage.GetImages(), srcImage.GetImageCount(),
-        srcImage.GetMetadata(),
-        DXGI_FORMAT_R8G8B8A8_UNORM, TEX_FILTER_DEFAULT, TEX_THRESHOLD_DEFAULT,
-        destImage );
-    if ( FAILED(hr) )
-        ...
+```
 
 # Remarks
 
