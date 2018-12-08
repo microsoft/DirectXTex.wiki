@@ -186,11 +186,17 @@ These flags control the use of dithering for image conversions. It defaults to '
 * ``WIC_FLAGS_DITHER_DIFFUSION`` WIC will use error-diffusion (Floyd-Steinberg dithering).
 
 ## Algorithm
-These flags control the use of interpolation modes for image conversions/resizing. It defaults to "Fant"
+These flags control the use of interpolation modes for image conversions/resizing--WIC containers support a limited number of pixel formats, so conversions are sometimes required to write out images. It defaults to "Fant"
 * ``WIC_FLAGS_FILTER_POINT`` Nearest-neighbor
 * ``WIC_FLAGS_FILTER_LINEAR`` - Bilinear interpolation
 * ``WIC_FLAGS_FILTER_CUBIC`` - Bicubic interpolation
 * ``WIC_FLAGS_FILTER_FANT`` - Fant which is equivalent to 'box' filteirng for down-scaling.
+
+> Note that WIC does not implement the Triangle filtering algorithm that is supported by DirectXTex's custom filtering paths.
+
+# Remarks
+
+Note that when writing out screenshots captured from Direct3D render targets, you typically do not want to write out the alpha channel. In this case, you should specify a target format of ``GUID_WICPixelFormat24bppBGR`` for RGBA 32 input images.
 
 # Release Notes
 
