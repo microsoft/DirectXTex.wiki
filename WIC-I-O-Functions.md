@@ -174,9 +174,9 @@ if ( FAILED(hr) )
 * `` WIC_FLAGS_IGNORE_SRGB`` While there is no explicit 'sRGB' pixel format defined for WIC, the load function will check for known metadata tags and may return ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents of the same size and 
 channel configuration available. If this flag is specified, any 'sRGB' metadata is ignored instead.
 
-* ``WIC_FLAGS_FORCE_SRGB`` When writing a file, the ``DXGI_*_SRGB`` formats are used to indicate the need to write with 'sRGB' metadata. If this flag is specified, 'sRGB' metadata is always written even if the input format is not explicitly an ``DXGI_*_SRGB`` format.
+* ``WIC_FLAGS_FORCE_SRGB`` When writing a file, the ``DXGI_FORMAT_*_SRGB`` formats are used to indicate the need to write with 'sRGB' metadata. If this flag is specified, 'sRGB' metadata is always written even if the input format is not explicitly an ``DXGI_FORMAT_*_SRGB`` format.
 
-* ``WIC_FLAGS_FORCE_LINEAR`` When writing a file, if the type is not a ``DXGI_*_SRGB`` format, then metadata for a gamma of 1.0 is written to indicate the file is in linear color space. If this flag is specified, 1.0 gamma metadata is always written even if the input format is a ``DXGI_*_SRGB`` format.
+* ``WIC_FLAGS_FORCE_LINEAR`` When writing a file, if the type is not a ``DXGI_FORMAT_*_SRGB`` format, then metadata for a gamma of 1.0 is written to indicate the file is in linear color space. If this flag is specified, 1.0 gamma metadata is always written even if the input format is a ``DXGI_FORMAT_*_SRGB`` format.
 
 > Note these flags apply to the JPEG, TIFF, and PNG container file formats.
 
@@ -196,7 +196,7 @@ These flags control the use of interpolation modes for image conversions/resizin
 
 # Remarks
 
-Note that when writing out screenshots captured from Direct3D render targets, you typically do not want to write out the alpha channel. In this case, you should specify a target format of ``GUID_WICPixelFormat24bppBGR``, ``GUID_WICPixelFormat16bppBGR555``, or ``GUID_WICPixelFormat16bppBGR565``.  ``GUID_WICPixelFormat96bppRGBFloat`` is also an option when using WIC version 2.
+Note that when writing out screenshots captured from Direct3D render targets, you typically do not want to write out the alpha channel. In this case, you should specify a target format of ``GUID_WICPixelFormat24bppBGR``, ``GUID_WICPixelFormat48bppBGR``, ``GUID_WICPixelFormat16bppBGR555``, or ``GUID_WICPixelFormat16bppBGR565``.  ``GUID_WICPixelFormat96bppRGBFloat`` is also an option when using WIC version 2.
 
 # Release Notes
 
