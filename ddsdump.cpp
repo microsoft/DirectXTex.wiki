@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <dxgiformat.h>
 #include <d3d11.h>
+#include <stdint.h>
 #include "dds.h"
 
 #include <memory>
@@ -194,18 +195,18 @@ static HRESULT LoadTextureDataFromFile( _In_z_ const wchar_t* fileName,
     DDS_HEADER* hdr = reinterpret_cast<DDS_HEADER*>( ddsData.get() + sizeof( uint32_t ) );
 
     // Verify header to validate DDS file
-    if( hdr->dwSize != sizeof(DDS_HEADER)
-        || hdr->ddspf.dwSize != sizeof(DDS_PIXELFORMAT) )
+    if( hdr->size != sizeof(DDS_HEADER)
+        || hdr->ddspf.size != sizeof(DDS_PIXELFORMAT) )
     {
         return E_FAIL;
     }
 
     ptrdiff_t offset = sizeof( uint32_t ) + sizeof( DDS_HEADER );
 
-    if (hdr->ddspf.dwFlags & DDS_FOURCC)
+    if (hdr->ddspf.flags & DDS_FOURCC)
     {
         // Check for DX10 extension
-        if ( MAKEFOURCC( 'D', 'X', '1', '0' ) == hdr->ddspf.dwFourCC )
+        if ( MAKEFOURCC( 'D', 'X', '1', '0' ) == hdr->ddspf.fourCC )
         {
             // Must be long enough for both headers and magic value
             if (FileSize.LowPart < ( sizeof(DDS_HEADER) + sizeof(uint32_t) + sizeof(DDS_HEADER_DXT10) ) )
@@ -225,11 +226,11 @@ static HRESULT LoadTextureDataFromFile( _In_z_ const wchar_t* fileName,
     return S_OK;
 }
 
-#define HEADER_FLAGS(x,y) if ( header->dwFlags & (x)) { wprintf( y ); }
-#define SURFACE_FLAGS(x,y) if ( header->dwCaps & (x)) { wprintf( y ); }
-#define CUBEMAP_FLAGS(x,y) if ( header->dwCaps2 & (x)) { wprintf( y ); }
-#define CAPS3_FLAGS(x,y) if ( header->dwCaps3 & (x)) { wprintf( y ); }
-#define PF_FLAGS(x,y) if ( header->ddspf.dwFlags & (x)) { wprintf( y ); }
+#define HEADER_FLAGS(x,y) if ( header->flags & (x)) { wprintf( y ); }
+#define SURFACE_FLAGS(x,y) if ( header->caps & (x)) { wprintf( y ); }
+#define CUBEMAP_FLAGS(x,y) if ( header->caps2 & (x)) { wprintf( y ); }
+#define CAPS3_FLAGS(x,y) if ( header->caps3 & (x)) { wprintf( y ); }
+#define PF_FLAGS(x,y) if ( header->ddspf.flags & (x)) { wprintf( y ); }
 #define ENUM_CASE(x) case x: wprintf( L#x ); break;
 #define MISC_FLAGS(x,y) if ( ext->miscFlag & (x)) { wprintf( y ); }
 
@@ -371,7 +372,7 @@ void PrintDxgiFormat( DXGI_FORMAT format )
 
 void OutputHeader( const DDS_HEADER *header, const wchar_t *fname )
 {
-    wprintf( L"DDS %ls\nFlags %08x: ", fname, header->dwFlags );
+    wprintf( L"DDS %ls\nFlags %08x: ", fname, header->flags );
 
     HEADER_FLAGS( DDSD_CAPS, L"CAPS " )
     HEADER_FLAGS( DDSD_HEIGHT, L"HEIGHT " )
@@ -397,21 +398,21 @@ void OutputHeader( const DDS_HEADER *header, const wchar_t *fname )
 
     wprintf( L"\n" );
 
-    if ( header->dwFlags & DDSD_DEPTH )
-        wprintf( L"%u x %u x %u\n", header->dwWidth, header->dwHeight, header->dwDepth );
+    if ( header->flags & DDSD_DEPTH )
+        wprintf( L"%u x %u x %u\n", header->width, header->height, header->depth );
     else
-        wprintf( L"%u x %u\n", header->dwWidth, header->dwHeight );
+        wprintf( L"%u x %u\n", header->width, header->height );
 
-    wprintf( L"%ls: %u\n", (header->dwFlags & DDSD_LINEARSIZE) ? L"Linear Size" : L"Pitch", header->dwPitchOrLinearSize );
+    wprintf( L"%ls: %u\n", (header->flags & DDSD_LINEARSIZE) ? L"Linear Size" : L"Pitch", header->pitchOrLinearSize );
 
-    wprintf( L"Mipmap count: %u\n", header->dwMipMapCount );
+    wprintf( L"Mipmap count: %u\n", header->mipMapCount );
 
     // Some DDS files are missing the DDSD_CAPS flag, so always dump these
     {
        // dwCaps
-       if ( header->dwCaps != 0 )
+       if ( header->caps != 0 )
        {
-           wprintf( L"Surface flags: %08x: ", header->dwCaps );
+           wprintf( L"Surface flags: %08x: ", header->caps );
 
            SURFACE_FLAGS( DDSCAPS_COMPLEX, L"COMPLEX " )
            SURFACE_FLAGS( DDSCAPS_TEXTURE, L"TEXTURE " )
@@ -450,9 +451,9 @@ void OutputHeader( const DDS_HEADER *header, const wchar_t *fname )
        }
 
        // dwCaps2
-       if ( header->dwCaps2 != 0 )
+       if ( header->caps2 != 0 )
        {
-           wprintf( L"Cubemap flags: %08x: ", header->dwCaps2 );
+           wprintf( L"Cubemap flags: %08x: ", header->caps2 );
 
            CUBEMAP_FLAGS( DDSCAPS2_CUBEMAP, L"CUBEMAP " )
            CUBEMAP_FLAGS( DDSCAPS2_CUBEMAP_POSITIVEX, L"POSX " )
@@ -490,9 +491,9 @@ void OutputHeader( const DDS_HEADER *header, const wchar_t *fname )
            wprintf( L"\n" );
        }
 
-       if ( header->dwCaps3 != 0 )
+       if ( header->caps3 != 0 )
        {
-           wprintf( L"Caps3 flags: %08x:", header->dwCaps3 );
+           wprintf( L"Caps3 flags: %08x:", header->caps3 );
 
            CAPS3_FLAGS( DDSCAPS3_LIGHTWEIGHTMIPMAP, L"LWMIPMAP! " )
            CAPS3_FLAGS( DDSCAPS3_AUTOGENMIPMAP, L"AUTOGEN! " )
@@ -507,15 +508,15 @@ void OutputHeader( const DDS_HEADER *header, const wchar_t *fname )
            wprintf( L"\n" );
        }
 
-       if ( header->dwCaps4 != 0 )
-           wprintf( L"Caps4 flags: %08x\n", header->dwCaps4 );
+       if ( header->caps4 != 0 )
+           wprintf( L"Caps4 flags: %08x\n", header->caps4 );
     }
 
     bool dx10ext = false;
 
     // Some DDS files are missing the DDSD_PIXELFORMAT flag, so always dump these
     {
-        wprintf( L"PIXELFORMAT: %08x: ", header->ddspf.dwFlags );
+        wprintf( L"PIXELFORMAT: %08x: ", header->ddspf.flags );
 
         PF_FLAGS( DDPF_ALPHAPIXELS, L"ALPHAPIXELS " )
         PF_FLAGS( DDPF_ALPHA, L"ALPHA " )
@@ -540,26 +541,26 @@ void OutputHeader( const DDS_HEADER *header, const wchar_t *fname )
 
         wprintf( L"\n" );
 
-        if ( header->ddspf.dwFlags & DDPF_FOURCC )
+        if ( header->ddspf.flags & DDPF_FOURCC )
         {
-            wprintf( L"FourCC = %u '%c%c%c%c'\n", header->ddspf.dwFourCC,
-                    (char)(header->ddspf.dwFourCC & 0xff),
-                    (char)((header->ddspf.dwFourCC >> 8) & 0xff),
-                    (char)((header->ddspf.dwFourCC >> 16) & 0xff),
-                    (char)((header->ddspf.dwFourCC >> 24) & 0xff) );
+            wprintf( L"FourCC = %u '%c%c%c%c'\n", header->ddspf.fourCC,
+                    (char)(header->ddspf.fourCC & 0xff),
+                    (char)((header->ddspf.fourCC >> 8) & 0xff),
+                    (char)((header->ddspf.fourCC >> 16) & 0xff),
+                    (char)((header->ddspf.fourCC >> 24) & 0xff) );
 
-            if ( header->ddspf.dwFourCC == MAKEFOURCC( 'D', 'X', '1', '0' ) )
+            if ( header->ddspf.fourCC == MAKEFOURCC( 'D', 'X', '1', '0' ) )
                dx10ext = true;
         }
 
-        if ( header->ddspf.dwRGBBitCount != 0 )
+        if ( header->ddspf.RGBBitCount != 0 )
         {
             wprintf( L"bitCount %u\nR: %08x G: %08x B: %08x A: %08x\n",
-                     header->ddspf.dwRGBBitCount,
-                     header->ddspf.dwRBitMask,
-                     header->ddspf.dwGBitMask,
-                     header->ddspf.dwBBitMask,
-                     header->ddspf.dwABitMask );
+                     header->ddspf.RGBBitCount,
+                     header->ddspf.RBitMask,
+                     header->ddspf.GBitMask,
+                     header->ddspf.BBitMask,
+                     header->ddspf.ABitMask );
         }
     }
 
@@ -621,12 +622,12 @@ void OutputHeader( const DDS_HEADER *header, const wchar_t *fname )
             wprintf( L"\n" );
         }
     }
-    else if ( header->ddspf.dwFlags & DDPF_FOURCC )
+    else if ( header->ddspf.flags & DDPF_FOURCC )
     {
         for( int j=0; j < _countof(g_FOURCCPF); ++j )
         {
             const FOURCCPF* entry = &g_FOURCCPF[j];
-            if ( entry->fourCC == header->ddspf.dwFourCC )
+            if ( entry->fourCC == header->ddspf.fourCC )
             {
                 wprintf( L"%hs\n", entry->name );
                 break;
@@ -638,11 +639,11 @@ void OutputHeader( const DDS_HEADER *header, const wchar_t *fname )
         for( int j=0; j < _countof(g_DDPF); ++j )
         {
             const DDPF* entry = &g_DDPF[j];
-            if ( header->ddspf.dwFlags & entry->ddpf.dwFlags )
+            if ( header->ddspf.flags & entry->ddpf.flags )
             {
-                if ( header->ddspf.dwFlags & DDS_PAL8 )
+                if ( header->ddspf.flags & DDS_PAL8 )
                 {
-                    if ( header->ddspf.dwRGBBitCount == entry->ddpf.dwRGBBitCount )
+                    if ( header->ddspf.RGBBitCount == entry->ddpf.RGBBitCount )
                     {
                         wprintf( L"%hs\n", entry->name );
                         break;
@@ -650,10 +651,10 @@ void OutputHeader( const DDS_HEADER *header, const wchar_t *fname )
                 }
                 else
                 {
-                    if ( header->ddspf.dwRBitMask == entry->ddpf.dwRBitMask
-                         && header->ddspf.dwGBitMask == entry->ddpf.dwGBitMask
-                         && header->ddspf.dwBBitMask == entry->ddpf.dwBBitMask
-                         && header->ddspf.dwABitMask == entry->ddpf.dwABitMask )
+                    if ( header->ddspf.RBitMask == entry->ddpf.RBitMask
+                         && header->ddspf.GBitMask == entry->ddpf.GBitMask
+                         && header->ddspf.BBitMask == entry->ddpf.BBitMask
+                         && header->ddspf.ABitMask == entry->ddpf.ABitMask )
                     {
                         wprintf( L"%hs\n", entry->name );
                         break;
