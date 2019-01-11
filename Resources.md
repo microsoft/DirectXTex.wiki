@@ -59,13 +59,13 @@ BC5 algorithm from "Real-Time Normal Map DXT Compression" by JMP van Waveren & I
 "Real-Time BC6H Compression on GPU" by Narkowicz (GDC2016) [link](https://knarkowicz.files.wordpress.com/2016/03/knarkowicz_realtime_bc6h_gdc_2016.pdf) [source](https://github.com/knarkowicz/GPURealTimeBC6H)
 
 # Gamma correct rendering
-[Gamma-correct rendering](http://molecularmusings.wordpress.com/2011/11/21/gamma-correct-rendering/)
-
-[Linear-Space Lighting (i.e. Gamma)](http://filmicgames.com/archives/299)
-
 [Gamma correction](http://en.wikipedia.org/wiki/Gamma_correction)
 
-[GPU Gems3](http://http.developer.nvidia.com/GPUGems3/gpugems3_ch24.html)
+[Linear-Space Lighting (i.e. Gamma)](http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/)
+
+[Chapter 24. The Importance of Being Linear](https://developer.nvidia.com/gpugems/GPUGems3/gpugems3_ch24.html), GPU Gems 3
+
+[Gamma-correct rendering](https://blog.molecular-matters.com/2011/11/21/gamma-correct-rendering/)   
 
 # GPU Compression
 [BC6H/BC7 DirectCompute Encoder Tool](http://go.microsoft.com/fwlink/?LinkId=254494)
