@@ -16,7 +16,7 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
     [-nmap flags] [-nmapamp number]
     [-bcuniform] [-bcmax | -bcquick] [-bcdither]
     [-wicq number] [-wiclossless] [-wicmulti]
-    [-c colorkey] [-rotatecolor rot] [-nits number] [-tonemap] [-x2bias]
+    [-c colorkey] [-rotatecolor rot] [-nits number] [-tonemap] [-x2bias] [-inverty]
     [-timing]
     <file-name(s)>
 
@@ -139,6 +139,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-tonemap**: Applies [tonemap operator](http://www.cs.utah.edu/~reinhard/cdrom/) based on maximum luminosity to ensure HDR image data is adjusted to an LDR range.
 
 **-x2bias**: Enables special ``*2 -1`` conversion cases for converting unorm <-> float, and positive-only-floats <-> float/snorm. These are typically used with normal maps.
+
+**-inverty**: Inverts the value of the green channel. This is typically used for normal maps to deal with OpenGL vs. Direct3D conventions for 'push in' vs. 'push out'.
 
 **-timing**: Displays compression timing information
 
