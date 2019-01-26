@@ -9,6 +9,7 @@
 
 #include <windows.h>
 #include <stdio.h>
+#include <memory>
 
 enum TGAImageType
 {
@@ -85,79 +86,95 @@ struct TGA_EXTENSION
 };
 #pragma pack(pop)
 
-#define SAFE_DELETE_ARRAY(x) delete [] x
+//---------------------------------------------------------------------------------
+struct handle_closer { void operator()(HANDLE h) { if (h) CloseHandle(h); } };
+
+typedef std::unique_ptr<void, handle_closer> ScopedHandle;
+
+inline HANDLE safe_handle( HANDLE h ) { return (h == INVALID_HANDLE_VALUE) ? nullptr : h; }
 
 //--------------------------------------------------------------------------------------
-static HRESULT LoadTextureDataFromFile( __in_z const wchar_t* szFileName, BYTE** ppHeapData,
-                                        TGA_HEADER** ppHeader, CHAR** ppId, TGA_FOOTER** ppFooter, TGA_EXTENSION** ppExt )
+static HRESULT LoadTextureDataFromFile( _In_z_ const wchar_t* fileName,
+                                        std::unique_ptr<uint8_t[]>& tgaData,
+                                        const TGA_HEADER** ppHeader,
+                                        const CHAR** ppId,
+                                        const TGA_FOOTER** ppFooter,
+                                        const TGA_EXTENSION** ppExt )
 
 {
     // open the file
-    HANDLE hFile = CreateFileW( szFileName, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
-                               FILE_FLAG_SEQUENTIAL_SCAN, nullptr );
-    if( INVALID_HANDLE_VALUE == hFile )
+#if (_WIN32_WINNT >= 0x0602 /*_WIN32_WINNT_WIN8*/)
+    ScopedHandle hFile( safe_handle( CreateFile2( fileName,
+                                                  GENERIC_READ,
+                                                  FILE_SHARE_READ,
+                                                  OPEN_EXISTING,
+                                                  nullptr ) ) );
+#else
+    ScopedHandle hFile( safe_handle( CreateFileW( fileName,
+                                                  GENERIC_READ,
+                                                  FILE_SHARE_READ,
+                                                  nullptr,
+                                                  OPEN_EXISTING,
+                                                  FILE_ATTRIBUTE_NORMAL,
+                                                  nullptr ) ) );
+#endif
+    if ( !hFile )
         return HRESULT_FROM_WIN32( GetLastError() );
 
     // Get the file size
-    LARGE_INTEGER FileSize = {};
-    GetFileSizeEx( hFile, &FileSize );
+    FILE_STANDARD_INFO fileInfo;
+    if ( !GetFileInformationByHandleEx( hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo) ) )
+    {
+        return HRESULT_FROM_WIN32( GetLastError() );
+    }
 
     // File is too big for 32-bit allocation, so reject read
-    if( FileSize.HighPart > 0 )
+    if( fileInfo.EndOfFile.HighPart > 0 )
     {
-        CloseHandle( hFile );
         return E_FAIL;
     }
 
     // Need at least enough data to fill the header and magic number to be a valid DDS
-    if( FileSize.LowPart < (sizeof(TGA_HEADER)) )
+    if( fileInfo.EndOfFile.LowPart < (sizeof(TGA_HEADER)) )
     {
-        CloseHandle( hFile );
         return E_FAIL;
     }
 
     // create enough space for the file data
-    *ppHeapData = new BYTE[ FileSize.LowPart ];
-    if( !( *ppHeapData ) )
+    tgaData.reset( new uint8_t[ fileInfo.EndOfFile.LowPart ] );
+    if ( !tgaData )
     {
-        CloseHandle( hFile );
         return E_OUTOFMEMORY;
     }
 
     // read the data in
     DWORD BytesRead = 0;
-    if( !ReadFile( hFile, *ppHeapData, FileSize.LowPart, &BytesRead, nullptr ) )
+    if( !ReadFile( hFile.get(), tgaData.get(), fileInfo.EndOfFile.LowPart, &BytesRead, nullptr ) )
     {
-        CloseHandle( hFile );
-        SAFE_DELETE_ARRAY( *ppHeapData );
         return HRESULT_FROM_WIN32( GetLastError() );
     }
 
-    if( BytesRead < FileSize.LowPart )
+    if( BytesRead < fileInfo.EndOfFile.LowPart )
     {
-        CloseHandle( hFile );
-        SAFE_DELETE_ARRAY( *ppHeapData );
         return E_FAIL;
     }
 
-    TGA_HEADER* pHeader = reinterpret_cast<TGA_HEADER*>( *ppHeapData );
+    auto pHeader = reinterpret_cast<const TGA_HEADER*>( tgaData.get() );
 
     if ( pHeader->bIDLength != 0 )
     {
-        if ( FileSize.LowPart < (sizeof(TGA_HEADER)+pHeader->bIDLength) )
+        if ( fileInfo.EndOfFile.LowPart < (sizeof(TGA_HEADER)+pHeader->bIDLength) )
         {
-            CloseHandle( hFile );
-            SAFE_DELETE_ARRAY( *ppHeapData );
             return E_FAIL;
         }
     }
 
-    TGA_FOOTER* pFooter = nullptr;
-    TGA_EXTENSION* pExtension = nullptr;
+    const TGA_FOOTER* pFooter = nullptr;
+    const TGA_EXTENSION* pExtension = nullptr;
 
-    if ( FileSize.LowPart >= (sizeof(TGA_HEADER)+pHeader->bIDLength+sizeof(TGA_FOOTER)) )
+    if ( fileInfo.EndOfFile.LowPart >= (sizeof(TGA_HEADER)+pHeader->bIDLength+sizeof(TGA_FOOTER)) )
     {
-        pFooter = reinterpret_cast<TGA_FOOTER*>( *ppHeapData + FileSize.LowPart - sizeof(TGA_FOOTER) );
+        pFooter = reinterpret_cast<const TGA_FOOTER*>( tgaData.get() + fileInfo.EndOfFile.LowPart - sizeof(TGA_FOOTER) );
 
         if ( strncmp( pFooter->Signature, g_TGA20_Signature, 18 ) != 0 )
         {
@@ -165,9 +182,9 @@ static HRESULT LoadTextureDataFromFile( __in_z const wchar_t* szFileName, BYTE**
         }
         else if ( pFooter->dwExtensionOffset != 0 )
         {
-            if ( pFooter->dwExtensionOffset+sizeof(TGA_EXTENSION) < FileSize.LowPart )
+            if ( pFooter->dwExtensionOffset+sizeof(TGA_EXTENSION) < fileInfo.EndOfFile.LowPart )
             {
-                pExtension = reinterpret_cast<TGA_EXTENSION*>( *ppHeapData + pFooter->dwExtensionOffset );
+                pExtension = reinterpret_cast<const TGA_EXTENSION*>( tgaData.get() + pFooter->dwExtensionOffset );
 
                 if ( pExtension->wSize != sizeof(TGA_EXTENSION) )
                 {
@@ -184,10 +201,8 @@ static HRESULT LoadTextureDataFromFile( __in_z const wchar_t* szFileName, BYTE**
 
     if ( pHeader->bIDLength != 0 )
     {
-        *ppId = (CHAR*)(*ppHeapData + sizeof(TGA_HEADER));
+        *ppId = (CHAR*)(tgaData.get() + sizeof(TGA_HEADER));
     }
-
-    CloseHandle( hFile );
 
     return S_OK;
 }
@@ -283,22 +298,20 @@ int __cdecl wmain( int argc, wchar_t *argv[ ], wchar_t *envp[ ]  )
        return -1;
     }
  
-    BYTE* pHeapData = nullptr;
-    TGA_HEADER* pHeader = nullptr;
-    TGA_FOOTER* pFooter = nullptr;
-    TGA_EXTENSION* pExtension = nullptr;
-    CHAR* pId = nullptr;
+    const TGA_HEADER* pHeader = nullptr;
+    const TGA_FOOTER* pFooter = nullptr;
+    const TGA_EXTENSION* pExtension = nullptr;
+    const CHAR* pId = nullptr;
 
-    HRESULT hr = LoadTextureDataFromFile( argv[1], &pHeapData, &pHeader, &pId, &pFooter, &pExtension );
+    std::unique_ptr<uint8_t[]> tgaData;
+    HRESULT hr = LoadTextureDataFromFile( argv[1], tgaData, &pHeader, &pId, &pFooter, &pExtension );
     if(FAILED(hr))
     {
         wprintf( L"ERROR: failed to load %ls\n", argv[1] );
-        SAFE_DELETE_ARRAY( pHeapData );
         return -1;
     }
 
     OutputHeader( pHeader, argv[1], pId, pFooter, pExtension );
 
-    SAFE_DELETE_ARRAY( pHeapData );
     return 0;
 }

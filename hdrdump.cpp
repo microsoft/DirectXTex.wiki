@@ -61,33 +61,26 @@ static HRESULT LoadTextureDataFromFile( _In_z_ const wchar_t* fileName,
         return HRESULT_FROM_WIN32( GetLastError() );
 
     // Get the file size
-    LARGE_INTEGER FileSize = {};
-
-#if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)
     FILE_STANDARD_INFO fileInfo;
     if ( !GetFileInformationByHandleEx( hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo) ) )
     {
         return HRESULT_FROM_WIN32( GetLastError() );
     }
-    FileSize = fileInfo.EndOfFile;
-#else
-    GetFileSizeEx( hFile.get(), &FileSize );
-#endif
 
     // File is too big for 32-bit allocation, so reject read
-    if( FileSize.HighPart > 0 )
+    if( fileInfo.EndOfFile.HighPart > 0 )
     {
         return E_FAIL;
     }
 
     // Need at least enough data to fill the basic header
-    if ( FileSize.LowPart <= 10 )
+    if ( fileInfo.EndOfFile.LowPart <= 10 )
     {
         return E_FAIL;
     }
 
     // create enough space for the file data
-    size_t dataLen = std::min<size_t>(FileSize.LowPart, 16384);
+    size_t dataLen = std::min<size_t>(fileInfo.EndOfFile.LowPart, 16384);
 
     hdrData.reset( new uint8_t[ dataLen + 1 ] );
     if ( !hdrData )
@@ -97,7 +90,7 @@ static HRESULT LoadTextureDataFromFile( _In_z_ const wchar_t* fileName,
 
     // read the data in
     DWORD BytesRead = 0;
-    if( !ReadFile( hFile.get(), hdrData.get(), dataLen, &BytesRead, NULL ) )
+    if( !ReadFile( hFile.get(), hdrData.get(), dataLen, &BytesRead, nullptr ) )
     {
         return HRESULT_FROM_WIN32( GetLastError() );
     }
@@ -110,8 +103,9 @@ static HRESULT LoadTextureDataFromFile( _In_z_ const wchar_t* fileName,
     // Ensure buffer has an eof marker
     hdrData[dataLen] = 0;
 
-    // Valid HDR requires "#?RADIANCE"
-    if (memcmp(hdrData.get(), "#?RADIANCE", 10) != 0)
+    // Valid HDR requires "#?RADIANCE" or "#?RGBE"
+    if (memcmp(hdrData.get(), "#?RADIANCE", 10) != 0
+        && memcmp(hdrData.get(), "#?RGBE", 6) != 0)
     {
         return E_FAIL;
     }

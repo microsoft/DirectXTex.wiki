@@ -17,6 +17,18 @@
 
 #include <memory>
 
+namespace
+{
+    enum DDS_ALPHA_MODE
+    {
+        DDS_ALPHA_MODE_UNKNOWN       = 0,
+        DDS_ALPHA_MODE_STRAIGHT      = 1,
+        DDS_ALPHA_MODE_PREMULTIPLIED = 2,
+        DDS_ALPHA_MODE_OPAQUE        = 3,
+        DDS_ALPHA_MODE_CUSTOM        = 4,
+    };
+}
+
 using namespace DirectX;
 
 //---------------------------------------------------------------------------------
@@ -141,33 +153,26 @@ static HRESULT LoadTextureDataFromFile( _In_z_ const wchar_t* fileName,
         return HRESULT_FROM_WIN32( GetLastError() );
 
     // Get the file size
-    LARGE_INTEGER FileSize = {};
-
-#if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)
     FILE_STANDARD_INFO fileInfo;
     if ( !GetFileInformationByHandleEx( hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo) ) )
     {
         return HRESULT_FROM_WIN32( GetLastError() );
     }
-    FileSize = fileInfo.EndOfFile;
-#else
-    GetFileSizeEx( hFile.get(), &FileSize );
-#endif
 
     // File is too big for 32-bit allocation, so reject read
-    if( FileSize.HighPart > 0 )
+    if( fileInfo.EndOfFile.HighPart > 0 )
     {
         return E_FAIL;
     }
 
     // Need at least enough data to fill the header and magic number to be a valid DDS
-    if( FileSize.LowPart < (sizeof(DDS_HEADER)+sizeof(DWORD)) )
+    if( fileInfo.EndOfFile.LowPart < (sizeof(DDS_HEADER)+sizeof(DWORD)) )
     {
         return E_FAIL;
     }
 
     // create enough space for the file data
-    ddsData.reset( new uint8_t[ FileSize.LowPart ] );
+    ddsData.reset( new uint8_t[ fileInfo.EndOfFile.LowPart ] );
     if ( !ddsData )
     {
         return E_OUTOFMEMORY;
@@ -175,12 +180,12 @@ static HRESULT LoadTextureDataFromFile( _In_z_ const wchar_t* fileName,
 
     // read the data in
     DWORD BytesRead = 0;
-    if( !ReadFile( hFile.get(), ddsData.get(), FileSize.LowPart, &BytesRead, NULL ) )
+    if( !ReadFile( hFile.get(), ddsData.get(), fileInfo.EndOfFile.LowPart, &BytesRead, nullptr ) )
     {
         return HRESULT_FROM_WIN32( GetLastError() );
     }
 
-    if( BytesRead < FileSize.LowPart )
+    if( BytesRead < fileInfo.EndOfFile.LowPart )
     {
         return E_FAIL;
     }
@@ -209,7 +214,7 @@ static HRESULT LoadTextureDataFromFile( _In_z_ const wchar_t* fileName,
         if ( MAKEFOURCC( 'D', 'X', '1', '0' ) == hdr->ddspf.fourCC )
         {
             // Must be long enough for both headers and magic value
-            if (FileSize.LowPart < ( sizeof(DDS_HEADER) + sizeof(uint32_t) + sizeof(DDS_HEADER_DXT10) ) )
+            if ( fileInfo.EndOfFile.LowPart < ( sizeof(DDS_HEADER) + sizeof(uint32_t) + sizeof(DDS_HEADER_DXT10) ) )
             {
                 return E_FAIL;
             }
@@ -221,7 +226,7 @@ static HRESULT LoadTextureDataFromFile( _In_z_ const wchar_t* fileName,
     // setup the pointers in the process request
     *header = hdr;
     *bitData = ddsData.get() + offset;
-    *bitSize = FileSize.LowPart - offset;
+    *bitSize = fileInfo.EndOfFile.LowPart - offset;
 
     return S_OK;
 }
