@@ -10,7 +10,7 @@ HRESULT ScaleMipMapsAlphaForCoverage(
 
 # Parameters
 
-_srcImages_: The image array of miplevels to use as the image source which has _nimages_ images. The first level of the resulting _mipChain_ is set to a copy of the first image. Each level after that contains the RGB data, but the alpha value is scaled.
+_srcImages_: The image array of miplevels to use as the image source which has _nimages_ images. The first level of the resulting _mipChain_ is set to a copy of the first image. Each level after that contains the same RGB data, but the alpha value is scaled.
 
 _metadata_: Metadata describing the texture. The ``info.mipLevels`` value should match the ``nimages`` value passed to this function.
 
