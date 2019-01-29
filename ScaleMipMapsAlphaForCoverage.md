@@ -33,17 +33,19 @@ hr = GenerateMipMaps( baseImage.GetImages(), baseImage.GetImageCount(),
 if ( FAILED(hr) )
     …
 
+auto& info = mipChain.GetMetadata();
 ScratchImage coverageMipChain;
-hr = coverageMipChain.Initialize(mipChain.GetMetadata());
+hr = coverageMipChain.Initialize(info);
 if (FAILED(hr))
    …
             
-for (size_t item = 0; item < mipChain.GetMetadata().arraySize; ++item)
+for (size_t item = 0; item < info.arraySize; ++item)
 {
     auto img = mipChain.GetImage(0, item, 0);
     assert(img);
 
-    hr = ScaleMipMapsAlphaForCoverage(img, mipChain.GetMetadata().mipLevels, info, item, 0.5f, coverageMipChain);
+    hr = ScaleMipMapsAlphaForCoverage(img, info.mipLevels, info, item, 0.5f,
+        coverageMipChain);
     if (FAILED(hr))
         …
 }
