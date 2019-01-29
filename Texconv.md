@@ -17,6 +17,7 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
     [-bcuniform] [-bcmax | -bcquick] [-bcdither]
     [-wicq number] [-wiclossless] [-wicmulti]
     [-c colorkey] [-rotatecolor rot] [-nits number] [-tonemap] [-x2bias] [-inverty]
+    [-keepcoverage number]
     [-timing]
     <file-name(s)>
 
@@ -141,6 +142,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-x2bias**: Enables special ``*2 -1`` conversion cases for converting unorm <-> float, and positive-only-floats <-> float/snorm. These are typically used with normal maps.
 
 **-inverty**: Inverts the value of the green channel. This is typically used for normal maps to deal with OpenGL vs. Direct3D conventions for 'push in' vs. 'push out'.
+
+**-keepcoverage _number_**: Preserves alpha coerage in generate mipmaps for alpha test reference value (0 to 1).
 
 **-timing**: Displays compression timing information
 
