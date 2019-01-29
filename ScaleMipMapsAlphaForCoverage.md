@@ -1,0 +1,30 @@
+Scales mipmap alpha values to preserve alpha coverage based on an alpha test reference value.
+
+> This is intended for use after generating mipimaps with [[GenerateMipMaps]]. It does not support volume mipmaps.
+
+```cpp
+HRESULT ScaleMipMapsAlphaForCoverage(
+    const Image* srcImages, size_t nimages, const TexMetadata& metadata, size_t item,
+    float alphaReference, ScratchImage& mipChain);
+```
+
+# Parameters
+
+_srcImages_: The image array of miplevels to use as a source which has _nimages_ images. The first level of the resulting _mipChain_ is set to a copy of the first image.
+
+_metadata_: Metadata describing the texture. The ``info.mipLevels`` value should match the ``nimages`` value passed to this function.
+
+_item_: Is used when processing texture arrays to look up the right entry in ``mipChain``.
+
+_alphaReference_: Is the alpha test reference value which ranges from 0 to 1.
+
+_mipChain_: Is where the results are written. Generally it should be created to match the ``mipChain`` returned by [[GenerateMipMaps]] and then this function is called once for each array item to set all the values.
+
+# Remarks
+This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
+
+This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
+# Further reading
+
+[Computing Alpha Mipmaps](http://the-witness.net/news/2010/09/computing-alpha-mipmaps/)
