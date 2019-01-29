@@ -93,6 +93,7 @@ _The majority of these functions cannot operate on planar or palettized formats.
 * [[ConvertToSinglePlane]] - Converts a planar image or set of images to a single-plane pixel format
 * [[GenerateMipMaps]] - Generates mipmaps for an image or a set of images
 * [[GenerateMipMaps3D]] - Generates mipmaps for a 3D volume texture from a set of images representing the slices
+* [[ScaleMipMapsAlphaForCoverage]] - Scales mipmaps to preserve alpha coverage
 * [[PremultiplyAlpha]] - This converts to/from premultiplied alpha
 * [[Compress]] - Compresses an image or set of images to a BC format
 * [[Decompress]] - Decompresses a BC format to a non-BC format image
