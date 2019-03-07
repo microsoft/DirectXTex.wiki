@@ -49,6 +49,8 @@ This is most useful for working with rendering that relies on premultiplied alph
 
 # Related Links
 
-[Premultiplied Alpha (ShawnHar)](http://blogs.msdn.com/b/shawnhar/archive/2009/11/06/premultiplied-alpha.aspx)  
-[Premultiplied alpha (Tom Forsyth)](http://home.comcast.net/~tom_forsyth/blog.wiki.html#%5B%5BPremultiplied%20alpha%5D%5D)  
+[Premultiplied alpha](http://www.shawnhargreaves.com/blog/premultiplied-alpha.html)  
+[Premultiplied alpha and image composition](http://www.shawnhargreaves.com/blog/premultiplied-alpha-and-image-composition.html)  
+[Premultiplied alpha in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/premultiplied-alpha-in-xna-game-studio-4-0.html)
+
 [Gamma Correction vs. Premultiplied Pixels](http://ssp.impulsetrain.com/2011-08-10_Gamma_Correction_vs__Premultiplied_Pixels.html)
