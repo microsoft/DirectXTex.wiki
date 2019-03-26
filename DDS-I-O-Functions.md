@@ -154,6 +154,6 @@ auto folder = Windows::Storage::ApplicationData::Current->TemporaryFolder;
 
 # Further reading
 
-[The DDS File Format Lives](http://blogs.msdn.com/b/chuckw/archive/2010/02/05/the-dds-file-format-lives.aspx)
+[The DDS File Format Lives](https://walbourn.github.io/the-dds-file-format-lives/)
 
 [DDS Programmer's Guide](https://docs.microsoft.com/en-us/windows/desktop/direct3ddds/dx-graphics-dds-pguide)

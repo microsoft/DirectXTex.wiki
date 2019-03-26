@@ -6,27 +6,27 @@ Gamefest 2010 - [Block Compression Smorgasbord](http://download.microsoft.com/do
 # Blog posts
 
 ## DirectX SDK and Games for Windows Blog
-[GitHub](http://blogs.msdn.com/b/chuckw/archive/2015/04/18/github.aspx)
+[GitHub](https://walbourn.github.io/github/)
 
-[CodePlex July 2014 Refresh](http://blogs.msdn.com/b/chuckw/archive/2014/07/31/codeplex-july-2014-refresh.aspx)
+[CodePlex July 2014 Refresh](https://walbourn.github.io/codeplex-july-2014-refresh/)
 
-[CodePlex VS 2013 Refresh](http://blogs.msdn.com/b/chuckw/archive/2013/10/29/codeplex-vs-2013-refresh.aspx)
+[CodePlex VS 2013 Refresh](https://walbourn.github.io/codeplex-vs-2013-refresh/)
 
-[DirectXTex and Effects 11 Update](http://blogs.msdn.com/b/chuckw/archive/2013/08/15/directxtex-and-effects-11-update.aspx)
+[DirectXTex and Effects 11 Update](https://walbourn.github.io/directxtex-and-effects-11-update/)
 
-[DirectXTex Update](http://blogs.msdn.com/b/chuckw/archive/2013/06/15/directxtex-update.aspx)
+[DirectXTex Update](https://walbourn.github.io/directxtex-update/)
 
-[DirectXTex](http://blogs.msdn.com/b/chuckw/archive/2011/10/28/directxtex.aspx)
+[DirectXTex](https://walbourn.github.io/directxtex/)
 
-[Direct3D 11 Textures and Block Compression](http://blogs.msdn.com/b/chuckw/archive/2012/05/04/direct3d-11-textures-and-block-compression.aspx)
+[Direct3D 11 Textures and Block Compression](https://walbourn.github.io/direct3d-11-textures-and-block-compression/)
 
-[Windows Imaging Component and Windows 8](http://blogs.msdn.com/b/chuckw/archive/2012/11/19/windows-imaging-component-and-windows-8.aspx)
+[Windows Imaging Component and Windows 8](https://walbourn.github.io/windows-imaging-component-and-windows-8/)
 
-[Visual Studio 2013 and Windows 8.1 SDK RTM are now available](http://blogs.msdn.com/b/chuckw/archive/2013/10/18/visual-studio-2013-and-windows-8-1-sdk-rtm-are-now-available.aspx)
+[Visual Studio 2013 and Windows 8.1 SDK RTM are now available](https://walbourn.github.io/visual-studio-2013-and-windows-8-1-sdk-rtm-are-now-available/)
 
-[Visual Studio 2012 and Windows 8.0 SDK RTM are now available](http://blogs.msdn.com/b/chuckw/archive/2012/08/15/visual-studio-2012-and-windows-8-0-sdk-rtm-are-now-available.aspx)
+[Visual Studio 2012 and Windows 8.0 SDK RTM are now available](https://walbourn.github.io/visual-studio-2012-and-windows-8-0-sdk-rtm-are-now-available/)
 
-[The DDS File Format Lives](http://blogs.msdn.com/b/chuckw/archive/2010/02/05/the-dds-file-format-lives.aspx)
+[The DDS File Format Lives](https://walbourn.github.io/the-dds-file-format-lives/)
 
 # MSDN
 [DDS Programmer's Guide](https://docs.microsoft.com/en-us/windows/desktop/direct3ddds/dx-graphics-dds-pguide)

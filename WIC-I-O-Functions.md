@@ -219,7 +219,7 @@ WIC2 is available on Windows 8 and on Windows 7 Service Pack 1 with [KB 2670838]
 
 * Conversions cases for WIC2 pixel formats ``GUID_WICPixelFormat32bppRGB``, ``GUID_WICPixelFormat64bppRGB``, and ``GUID_WICPixelFormat64bppPRGBAHalf`` are included. The pixel format ``GUID_WICPixelFormat96bppRGBFixedPoint`` is converted to ``DXGI_FORMAT_R32G32B32_FLOAT`` rather than ``DXGI_FORMAT_R32G32B32A32_FLOAT``
 
-See [Windows Imaging Component and Windows 8](http://blogs.msdn.com/b/chuckw/archive/2012/11/19/windows-imaging-component-and-windows-8.aspx)
+See [Windows Imaging Component and Windows 8](https://walbourn.github.io/windows-imaging-component-and-windows-8/)
 
 # Windows Store apps
 
