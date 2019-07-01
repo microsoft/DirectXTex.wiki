@@ -180,6 +180,10 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
   <td>DirectXTex_Desktop_2019_Win10</td>
   <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the Windows 10 SDK (17763) or later.<br /><I>This includes DirectX 12 support.</I></td>
  </tr>
+ <tr>
+  <td>DirectXTex_Windows10_2019</td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2019 with the latest installed Windows 10 SDK.<br /><I>This includes DirectX 12 support.</I></td>
+ </tr>
 </table>
 
 <table>
@@ -192,7 +196,7 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
   <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (17763).<br /><I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
-  <td>DirectXTex_Windows10</td>
+  <td>DirectXTex_Windows10_2017</td>
   <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (17763).<br /><I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
