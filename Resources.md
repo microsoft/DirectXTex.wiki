@@ -54,6 +54,8 @@ BC1 & BC3 algorithm from "Real-Time DXT Compression" by JMP van Waveren
 
 BC5 algorithm from "Real-Time Normal Map DXT Compression" by JMP van Waveren & Ignacio Castaño [link](http://www.nvidia.com/object/real-time-normal-map-dxt-compression.html)
 
+Fast Block Compress Xbox One sample [link](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/XDKSamples/Graphics/FastBlockCompress)
+
 "Texture Compression in Real-time using the GPU" by Tranchida (GDC2010) [link](http://twvideo01.ubm-us.net/o1/vault/gdc10/slides/Tranchida_TextureCompressionInRealtime.pdf)
 
 "Real-Time BC6H Compression on GPU" by Narkowicz (GDC2016) [link](https://knarkowicz.files.wordpress.com/2016/03/knarkowicz_realtime_bc6h_gdc_2016.pdf) [source](https://github.com/knarkowicz/GPURealTimeBC6H)
