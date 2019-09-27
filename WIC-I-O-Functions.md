@@ -141,8 +141,8 @@ HRESULT hr = SaveToWICFile( *img, WIC_FLAGS_NONE,
     [&](IPropertyBag2* props)
     {
         PROPBAG2 options[2] = { 0, 0 };
-        options[0].pstrName = L"CompressionQuality";
-        options[1].pstrName = L"TiffCompressionMethod";
+        options[0].pstrName = const_cast<wchar_t*>(L"CompressionQuality");
+        options[1].pstrName = const_cast<wchar_t*>(L"TiffCompressionMethod");
 
         VARIANT varValues[2];
         varValues[0].vt = VT_R4;
