@@ -15,6 +15,22 @@ _cimage_: Must be a BC compressed image or this function will fail.
 
 _format_: Format to decompress to. If set to ``DXGI_FORMAT_UNKNOWN`` the routine picks a reasonable default based on the input BC format.
 
+| Source format |Uncompressed format|
+| ------------- |:-------------:|
+| BC1/DXT1 | DXGI_FORMAT_R8G8B8A8_UNORM |
+| BC2/DXT3 | |
+| BC3/DXT5 | |
+| BC7  | |
+| BC1_SRGB | DXGI_FORMAT_R8G8B8A8_UNORM_SRGB |
+| BC2_SRGB/DXT2 | |
+| BC3_SRGB/DXT4 | |
+| BC7_SRGB | |
+| BC4_UNORM | DXGI_FORMAT_R8_UNORM |
+| BC4_SNORM | DXGI_FORMAT_R8_SNORM |
+| BC5_UNORM | DXGI_FORMAT_R8G8_UNORM |
+| BC5_SNORM | DXGI_FORMAT_R8G8_SNORM |
+| BC6H | DXGI_FORMAT_R32G32B32A32_FLOAT | 
+
 # Example
 
 ```cpp
