@@ -49,12 +49,16 @@ struct TGA_HEADER
     BYTE    bDescriptor;
 };
 
+static_assert(sizeof(TGA_HEADER) == 18, "TGA 2.0 size mismatch");
+
 struct TGA_FOOTER
 {
     DWORD   dwExtensionOffset;
     DWORD   dwDeveloperOffset;
     CHAR    Signature[18];
 };
+
+static_assert(sizeof(TGA_FOOTER) == 26, "TGA 2.0 size mismatch");
 
 struct TGA_EXTENSION
 {
@@ -84,6 +88,9 @@ struct TGA_EXTENSION
     DWORD   dwScanOffset;
     BYTE    bAttributesType;
 };
+
+static_assert(sizeof(TGA_EXTENSION) == 495, "TGA 2.0 size mismatch");
+
 #pragma pack(pop)
 
 //---------------------------------------------------------------------------------
@@ -214,13 +221,12 @@ void OutputHeader( const TGA_HEADER *header, const wchar_t *fname, const CHAR* p
 {
     wprintf( L"TGA %ls\n", fname );
 
-    if ( header->bIDLength != 0 )
+    if ( header->bIDLength != 0 && pId)
     {
-        char buff[256];
+        char buff[256] = {};
         strncpy_s( buff, pId, header->bIDLength );
         buff[ header->bIDLength ] = 0;
-        wprintf( L"id = \"%hs\"\n", buff );
-
+        wprintf( L"id = \"%hs\" (%u)\n", buff, header->bIDLength );
     }
 
     wprintf( L"ColorMap Type = %d\n", header->bColorMapType );
