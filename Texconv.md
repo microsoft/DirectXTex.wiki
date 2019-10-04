@@ -14,12 +14,12 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
     [-nowic] [-wrap | -mirror]
     [-pmalpha | -alpha] 
     [-fl feature-level] [-pow2]
+    [-nmap flags] [-nmapamp number]
     [-tu | -tf] [-dword] [-badtails] [-xlum]
     [-dx10]
     [-wicq number] [-wiclossless] [-wicmulti]
     [-nologo] [-timing]
     [-singleproc] [-gpu number | -nogpu] [-aw number]
-    [-nmap flags] [-nmapamp number]
     [-bcuniform] [-bcmax | -bcquick] [-bcdither]
     [-c colorkey] [-rotatecolor rot] [-nits number] [-tonemap]
     [-x2bias] [-inverty]
@@ -80,6 +80,19 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-pow2**: Fits each texture to a power-of-2 for width & height, minimizing changes to the aspect ratio. The maximum size for a dimension is based on the ``-fl`` switch (defaults to 16384).
 
+**-nmap**: flags Indicates conversion from a height-map to a normal-map. The flags is a combination of one or more of the following, and must have one of r, g, b, a, or l: r Use the red channel of the input as the height
+ * **g**: Use the green channel of the input as the height
+ * **b**: Use the blue channel of the input as the height
+ * **a**: Use the alpha channel of the input as the height
+ * **l**: Use the luminance computed from red, green, and blue channels of the input as the height
+ * **m**: Use mirroring in U & V. Defaults to wrap when doing the central difference computation.
+ * **u**: Use mirroring in U. Defaults to wrap when doing the central difference computation.
+ * **v**: Use mirroring in V. Defaults to wrap when doing the central difference computation.
+ * **i**: Invert sign of the computed normal
+ * **o**: Compute a rough occlusion term and encode it into the alpha channel of the output.
+
+**-nmapamp _number_**: Indicates an amplitude for the normal map, which defaults to 1.
+
 **-tu**: DDS files with TYPELESS formats are treated as UNORM    
 **-tf**: DDS files with TYPELESS formats are treated as FLOAT
 
@@ -110,19 +123,6 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-nogpu**: When compressing BC6H / BC7 content, texconv will use DirectCompute on the GPU if available. Use of this flag forces texconv to always use the software codec instead.
 
 **-aw _number_**: Provides an alpha weighting to use with the error metric for the BC7 GPU compressor. Defaults to 1.0.
-
-**-nmap**: flags Indicates conversion from a height-map to a normal-map. The flags is a combination of one or more of the following, and must have one of r, g, b, a, or l: r Use the red channel of the input as the height
- * **g**: Use the green channel of the input as the height
- * **b**: Use the blue channel of the input as the height
- * **a**: Use the alpha channel of the input as the height
- * **l**: Use the luminance computed from red, green, and blue channels of the input as the height
- * **m**: Use mirroring in U & V. Defaults to wrap when doing the central difference computation.
- * **u**: Use mirroring in U. Defaults to wrap when doing the central difference computation.
- * **v**: Use mirroring in V. Defaults to wrap when doing the central difference computation.
- * **i**: Invert sign of the computed normal
- * **o**: Compute a rough occlusion term and encode it into the alpha channel of the output.
-
-**-nmapamp _number_**: Indicates an amplitude for the normal map, which defaults to 1.
 
 **-bcuniform** Uses uniform weighting rather than perceptual (BC1-BC3)
 
