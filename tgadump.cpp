@@ -276,20 +276,38 @@ void OutputHeader( const TGA_HEADER *header, const wchar_t *fname, const CHAR* p
 
     if ( ext )
     {
-        wprintf( L"Author Name = %hs\n", ext->szAuthorName );
-        wprintf( L"Author Comment = %hs\n", ext->szAuthorComment );
+        wprintf( L"Author Name = \"%hs\"\n", ext->szAuthorName );
+        wprintf( L"Author Comment = \"%hs\"\n", ext->szAuthorComment );
         wprintf( L"Timestamp = %d/%d/%d %02d:%02d:%02d\n", ext->wStampMonth, ext->wStampDay, ext->wStampYear,
                  ext->wStampHour, ext->wStampMinute, ext->wStampSecond );
-        wprintf( L"Job Name = %hs\n", ext->szJobName );
+        wprintf( L"Job Name = \"%hs\"\n", ext->szJobName );
         wprintf( L"Job %02d:%02d:%02d\n", ext->wJobHour, ext->wJobMinute, ext->wJobSecond );
         wprintf( L"Software Id = %hs (Version %d, '%c')\n", ext->szSoftwareId, ext->wVersionNumber, ext->bVersionLetter );
         wprintf( L"Key Color = %08X\n", ext->dwKeyColor );
         wprintf( L"Pixel Aspect Ratio = %d/%d\n", ext->wPixelNumerator, ext->wPixelDenominator );
-        wprintf( L"Gamma = %d/%d\n", ext->wGammaNumerator, ext->wGammaDenominator );
+        if (ext->wGammaDenominator != 0)
+        {
+            wprintf( L"Gamma = %d/%d (%.1f)\n", ext->wGammaNumerator, ext->wGammaDenominator, float(ext->wGammaNumerator) / float(ext->wGammaDenominator) );
+        }
+        else
+        {
+            wprintf( L"Gamma = %d/%d\n", ext->wGammaNumerator, ext->wGammaDenominator );
+        }
         wprintf( L"Color Offset = %d\n", ext->dwColorOffset );
         wprintf( L"Stamp Offset = %d\n", ext->dwStampOffset );
         wprintf( L"Scan-line Offset = %d\n", ext->dwScanOffset );
-        wprintf( L"Attributes Type = %02X\n", ext->bAttributesType );
+
+        const wchar_t* attrType = L"*Unknown*";
+        switch (ext->bAttributesType)
+        {
+        case 0: attrType = L"no alpha data included"; break;
+        case 1: attrType = L"undefined data, can be ignored"; break;
+        case 2: attrType = L"udefined data, should be retained"; break;
+        case 3: attrType = L"useful alpha channel data"; break;
+        case 4: attrType = L"pre-multiplied alpha"; break;
+        }
+
+        wprintf( L"Attributes Type = %02X: %ls\n", ext->bAttributesType, attrType );
     }
 
     wprintf( L"\n" ); 
