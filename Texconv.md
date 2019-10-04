@@ -5,26 +5,32 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
 # Syntax
 ``Texconv.exe`` uses the following command syntax:
 
-    texconv [-r] [-w number] [-h number] [-m number] [-f format]
-    [-if filter] [-srgb | -srgbi | -srgbo] [-ft file-type]
-    [-px string] [-sx string] [-o directory] [-y]
-    [-hflip] [-vflip] [-sepalpha] [-nowic] [-wrap | -mirror]
-    [-pmalpha | -alpha] [-fl feature-level] [-pow2]
+    texconv [-r] [-flist <filename>]
+    [-w number] [-h number] [-m number] [-f format]
+    [-if filter] [-srgb | -srgbi | -srgbo] 
+    [-px string] [-sx string] [-o directory] [-y] [-ft file-type]
+    [-hflip] [-vflip]
+    [-sepalpha] [-keepcoverage number]
+    [-nowic] [-wrap | -mirror]
+    [-pmalpha | -alpha] 
+    [-fl feature-level] [-pow2]
     [-tu | -tf] [-dword] [-badtails] [-xlum]
-    [-dx10]  [-nologo] [-flist <filename>]
+    [-dx10]
+    [-wicq number] [-wiclossless] [-wicmulti]
+    [-nologo] [-timing]
     [-singleproc] [-gpu number | -nogpu] [-aw number]
     [-nmap flags] [-nmapamp number]
     [-bcuniform] [-bcmax | -bcquick] [-bcdither]
-    [-wicq number] [-wiclossless] [-wicmulti]
-    [-c colorkey] [-rotatecolor rot] [-nits number] [-tonemap] [-x2bias] [-inverty]
-    [-keepcoverage number]
-    [-timing]
+    [-c colorkey] [-rotatecolor rot] [-nits number] [-tonemap]
+    [-x2bias] [-inverty]
     <file-name(s)>
 
 The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
 
 # Optional Switches Description
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
+
+**-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
 
 **-w _number_**: Width of the output texture in pixels.    
 **-h _number_**: Height of the output texture in pixels. If no size is given, the size is taken from the first input image.
@@ -37,6 +43,13 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-srgb**, **-srgbi**, or **-srgbo**: Use sRGB if both the input and output data are in the sRGB color format (ie. gamma ~2.2). Use sRGBi if only the input is in sRGB; use sRGBo if only the output is in sRGB.
 
+**-px _string_**: Text string to attach to the front of the resulting texture's name.  
+**-sx _string_**: Text string to attach to the end of the resulting texture's name.
+
+**-o _directory_**: Output directory.
+
+**-y**: overwrite existing output file if any. By default, the tool will skip the write if the output file already exists.
+
 **-ft _file-type_**: A file type for the output texture. Use one of the following. The default value is ``dds``.
  * ``bmp``: Windows BMP
  * ``hdr``: Radiance RGBE
@@ -46,19 +59,14 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
  * ``tif``, ``tiff``:  Tagged Image File Format
  *  ``wdp``, ``hdp``, ``jxr``: Windows Media Photo
 
-**-px _string_**: Text string to attach to the front of the resulting texture's name.  
-**-sx _string_**: Text string to attach to the end of the resulting texture's name.
-
-**-o _directory_**: Output directory.
-
-**-y**: overwrite existing output file if any. By default, the tool will skip the write if the output file already exists.
-
 **-hflip**: Perform horizonal flip of image   
 **-vflip**: Perform horizonal flip of image
 
 **-sepalpha**: Separates alpha channel for resize/mipmap generation. This implies an alpha mode setting of ``DDS_ALPHA_MODE_CUSTOM`` as this is typically only used if the alpha channel doesn't contain transparency information.
 
 > Without this flag, anywhere you have a 0 in the alpha channel, the RGB will be zero because of the fact that WIC operates with premultiplied-alpha. If the alpha channel is actually transparency, the default behavior works fine.
+
+**-keepcoverage _number_**: Preserves alpha coerage in generate mipmaps for alpha test reference value (0 to 1).
 
 **-nowic**: Forces filtering to use non-WIC-based code paths. This is useful for working around known issues with WIC depending on which operating system you are using.
 
@@ -85,9 +93,15 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-dx10**: Forces DDS file output to always use the "DX10" header extension, and allows the writing of alpha mode metadata information. The resulting file may not be compatible with the legacy D3DX10 or D3DX11 libraries.
 
+**-wicq _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, and ``jxr``.
+
+**-wiclossless**: Enable lossless encoding when encoding WIC images. Applies to ``jpg``, ``tiff``, and ``jxr``.
+
+**-wicmulti**: When encoding WIC images, the use of this flag will encode multiframe images. By default it writes only the first frame like the ``hdr`` and``tga`` writers. Note that only some WIC containers support multiframe images (notably ``gif`` and ``tif``).
+
 **-nologo**: Suppress copyright message.
 
-**-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
+**-timing**: Displays compression timing information
 
 **-singleproc**: If the DirectXTex library and the texconv utility are built with OpenMP enabled, by default the tool will use multi-threading for CPU-based compression of BC6H and BC7 formats to spread the compression work across multiple cores. This flag disables this behavior forcing it to remain on a single core.
 
@@ -118,12 +132,6 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-bcdither** Uses dithering (BC1-BC3)
 
-**-wicq _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, and ``jxr``.
-
-**-wiclossless**: Enable lossless encoding when encoding WIC images. Applies to ``jpg``, ``tiff``, and ``jxr``.
-
-**-wicmulti**: When encoding WIC images, the use of this flag will encode multiframe images. By default it writes only the first frame like the ``hdr`` and``tga`` writers. Note that only some WIC containers support multiframe images (notably ``gif`` and ``tif``).
-
 **-c _color_**: Provides a colorkey/[chromakey](https://en.wikipedia.org/wiki/Chroma_key) value which is used to replace a specific RGB color in hexadecimal (within a tolerance) with alpha 0.0. Any existing color channel is overwritten. For example, ``-c 0000FF`` for a blue colorkey, ``-c 00FF00`` for a green colorkey, ``-c 0CFF5D`` for the typical 'green-screen' in a video.
 
 **-rotatecolor _rot_**: Performs color rotations and/or ST.2084 curves for converting image data to/from HDR10 signals.
@@ -142,10 +150,6 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-x2bias**: Enables special ``*2 -1`` conversion cases for converting unorm <-> float, and positive-only-floats <-> float/snorm. These are typically used with normal maps.
 
 **-inverty**: Inverts the value of the green channel. This is typically used for normal maps to deal with OpenGL vs. Direct3D conventions for 'push in' vs. 'push out'.
-
-**-keepcoverage _number_**: Preserves alpha coerage in generate mipmaps for alpha test reference value (0 to 1).
-
-**-timing**: Displays compression timing information
 
 > Run without any command-line options for a full list of options.
 
