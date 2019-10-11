@@ -15,7 +15,7 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
     [-pmalpha | -alpha] 
     [-fl feature-level] [-pow2]
     [-nmap flags] [-nmapamp number]
-    [-tu | -tf] [-dword] [-badtails] [-xlum]
+    [-tu | -tf] [-dword] [-badtails] [-fixbc4x4] [-xlum]
     [-dx10]
     [-wicq number] [-wiclossless] [-wicmulti]
     [-nologo] [-timing]
@@ -101,6 +101,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-dword**: For DDS files that use a DWORD alignment instead of BYTE alignment (used for some legacy files typically 24bpp).
 
 **-badtails**: For older DDS files that incorrectly encode the DXTn block compression mipchain surface blocks smaller than 4x4. This switch causes the loader to tolerate the slightly too short file length and to copy the 4x4 blocks to the smaller ones. The result is not identical to re-computing computing the mipchain fully, but does provide non-corrupted data.
+
+**-fixbc4x4**: DDS files can contain BC compressed BC files of arbitrary size, but Direct3D can only create BC resources where the top-level if a multiple of 4. This switch will resize the image to the proper size for loading, but any mipmaps will have to be regenerated.
 
 **-xlum**: DDS files with L8, A8L8, or L16 formats are expanded to 8:8:8:8 or 16:16:16:16. Without this flag, they are converted to 1-channel (red) or 2-channel (red/green) formats.
 
