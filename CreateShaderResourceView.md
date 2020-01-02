@@ -56,7 +56,7 @@ else
 }
 if ( SUCCEEDED(hr) )
 {
-    ID3D11ShaderResourceView* * pSRV = nullptr;
+    ID3D11ShaderResourceView* pSRV = nullptr;
     hr = CreateShaderResourceView( device,
         image.GetImages(), image.GetImageCount(),
         image.GetMetadata(), &pSRV );
