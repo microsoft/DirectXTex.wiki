@@ -24,6 +24,14 @@ For a Universal Windows Platform (UWP) app using ``/ZW``, the Windows Runtime an
 For a classic Windows desktop application you have to do this explicitly:
 
 ```cpp
+HRESULT hr = CoInitializeEx(nullptr, COINITBASE_MULTITHREADED);
+if (FAILED(hr))
+    // error
+```
+
+If you need Windows Runtime functionality in your application on Windows 10, use:
+
+```cpp
 #if (_WIN32_WINNT >= 0x0A00 /*_WIN32_WINNT_WIN10*/)
     Microsoft::WRL::Wrappers::RoInitializeWrapper initialize(RO_INIT_MULTITHREADED);
     if (FAILED(initialize))
