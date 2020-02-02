@@ -184,15 +184,15 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
 <table>
  <tr>
   <td>DirectXTex_Desktop_2019</td>
-  <td>Windows desktop applications for Windows 7 Service Pack 1 or later building with VS 2019 Community, Professional or higher with the Windows 10 SDK (17763) or later.</td>
+  <td>Windows desktop applications for Windows 7 Service Pack 1 or later building with VS 2019 Community, Professional or higher with the latest installed Windows 10 SDK.</td>
  </tr>
  <tr>
   <td>DirectXTex_Desktop_2019_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the Windows 10 SDK (17763) or later.<br /><I>This includes DirectX 12 support.</I></td>
+  <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with with the latest installed Windows 10 SDK. <I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
   <td>DirectXTex_Windows10_2019</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2019 with the latest installed Windows 10 SDK.<br /><I>This includes DirectX 12 support.</I></td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2019 with the latest installed Windows 10 SDK. <I>This includes DirectX 12 support.</I></td>
  </tr>
 </table>
 
@@ -203,11 +203,11 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
  </tr>
  <tr>
   <td>DirectXTex_Desktop_2017_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (17763).<br /><I>This includes DirectX 12 support.</I></td>
+  <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (17763). <I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
   <td>DirectXTex_Windows10_2017</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (17763).<br /><I>This includes DirectX 12 support.</I></td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (17763). <I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
   <td>DirectXTex_XboxOneXDK_2017</td>
