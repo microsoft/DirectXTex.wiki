@@ -217,27 +217,6 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
 
 > For VS 2017, use of the [15.9 update](https://walbourn.github.io/vs-2017-15-9-update/) is recommended.
 
-<table>
- <tr>
-  <td>DirectXTex_Desktop_2015</td>
-  <td>Windows desktop applications for Windows 7 Service Pack 1 or later building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher.</td>
- </tr>
- <tr>
-  <td>DirectXTex_Desktop_2015_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher.<br /><I>This includes DirectX 12 support.</I></td>
- </tr>
- <tr>
-  <td>DirectXTex_Windows10_2015</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2015 with the Windows 10 SDK (14393).<br /><I>This includes DirectX 12 support.</I></td>
- </tr>
- <tr>
-  <td>DirectXTex_XboxOneXDK_2015</td>
-  <td>Xbox One exclusive apps building with VS 2015 using the Xbox One XDK.</td>
- </tr>
-</table>
-
-> For VS 2015, use of the [Update 3](https://walbourn.github.io/visual-studio-2015-update-3/) is recommended.
-
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the DirectXTex project name and click OK. For a Universal Windows Platform (UWP) app or Xbox One solution, you need to set _Reference Assembly Output_ to false since DirectXTex is a static C++ library and not a WinRT component.
 
 In your application's project settings, on the "C++ / General" page set Configuration to "All Configurations", set Platform to "All Platforms", and then add the relative path to `DirectXTex;`--assuming you have the DirectXTex folder in the same directory as your ``sln`` file, it should be `$(SolutionDir$)\DirectXTex;`--to the _Additional Include Directories_ properties. Click Apply.
@@ -249,9 +228,9 @@ See the [Visual C++ Team Blog](https://devblogs.microsoft.com/cppblog/flexible-p
 ## Using NuGet package manager
 Alternatively you can use NuGet to install one of the DirectXTex packages. Use *Project / Manage NuGet Packages...* then select "Online" and search for "DirectXTex".
 
-* Use Id: [directxtex_desktop_2015](https://www.nuget.org/packages/directxtex_desktop_2015/) for Windows desktop C++ applications building with VS 2015, VS 2017, or VS 2019 Community/Professional or higher for Windows 7 Service Pack 1 or later..
-* Use Id: [directxtex_desktop_2015_win10](https://www.nuget.org/packages/directxtex_desktop_win10/) for Windows desktop C++ applications building with VS 2015, VS 2017, or VS 2019 Community/Professional or higher for Windows 10. _This includes DirectX 12 support._
-* Use id: [directxtex_uwp](https://www.nuget.org/packages/directxtex_uwp/) for Universal Windows Platform apps for Windows 10 building with VS 2015, VS 2017, or VS 2019 Community/Professional or higher. _This includes DirectX 12 support._
+* Use Id: [directxtex_desktop_2015](https://www.nuget.org/packages/directxtex_desktop_2015/) for Windows desktop C++ applications building with VS 2017 or VS 2019 Community/Professional or higher for Windows 7 Service Pack 1 or later..
+* Use Id: [directxtex_desktop_2015_win10](https://www.nuget.org/packages/directxtex_desktop_win10/) for Windows desktop C++ applications building with VS 2017 or VS 2019 Community/Professional or higher for Windows 10. _This includes DirectX 12 support._
+* Use id: [directxtex_uwp](https://www.nuget.org/packages/directxtex_uwp/) for Universal Windows Platform apps for Windows 10 building with VS 2017 or VS 2019 Community/Professional or higher. _This includes DirectX 12 support._
 
 You should use the NuGet interface to check for updates if you have an older version installed.
 
