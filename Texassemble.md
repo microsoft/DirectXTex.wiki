@@ -1,3 +1,5 @@
+[![texassemble.exe](https://img.shields.io/github/downloads/Microsoft/DirectXTex/latest/texassemble.exe?style=for-the-badge)](https://github.com/Microsoft/DirectXTex/releases/latest/download/texassemble.exe)
+
 This DirectXTex sample is a command-line texture utility for creating ``DDS`` files containing cubemaps, volume maps, or texture arrays created from individual images.
 
 > This utility does not support mipmap generation or texture compression, but the resulting ``DDS`` file can be further processed by the [[Texconv]] utility. Any texture compressed input file is decompressed on load.

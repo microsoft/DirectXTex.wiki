@@ -1,8 +1,8 @@
+[![texconv.exe](https://img.shields.io/github/downloads/Microsoft/DirectXTex/latest/texconv.exe?style=for-the-badge)](https://github.com/Microsoft/DirectXTex/releases/latest/download/texconv.exe)
+
 This DirectXTex sample is an implementation of the **texconv** command-line texture utility from the legacy DirectX SDK utilizing DirectXTex rather than D3DX. This tool loads an image and prepares it for runtime use by resizing, format conversion, mip-map generation, block-compression, and writes the result in a file format suited for runtime use. It can also be used for other image-to-image processing.
 
 > To create cubemaps, volume maps, or texture arrays from individual files, use [[Texassemble]].
-
-[![texconv.exe](https://img.shields.io/github/downloads/Microsoft/DirectXTex/latest/texconv.exe?style=for-the-badge)](https://github.com/Microsoft/DirectXTex/releases/latest/download/texconv.exe)
 
 # Syntax
 ``Texconv.exe`` uses the following command syntax:

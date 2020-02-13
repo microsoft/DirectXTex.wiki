@@ -1,3 +1,5 @@
+[![texdiag.exe](https://img.shields.io/github/downloads/Microsoft/DirectXTex/latest/texdiag.exe?style=for-the-badge)](https://github.com/Microsoft/DirectXTex/releases/latest/download/texdiag.exe)
+
 DirectXTex sample is a command-line utility analyzing the content of images.
 
 > This tool is primarily used for debugging and development purposes.
