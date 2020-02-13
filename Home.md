@@ -2,6 +2,8 @@ http://go.microsoft.com/fwlink/?LinkId=248926
  
 [![GitHub All Releases](https://img.shields.io/github/downloads/Microsoft/DirectXTex/total?style=for-the-badge) ![GitHub Release Date](https://img.shields.io/github/release-date/Microsoft/DirectXTex?style=for-the-badge)](https://github.com/microsoft/DirectXTex/releases/latest)
 
+[![Nuget](https://img.shields.io/nuget/dt/directxtex_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtex_uwp/) [![Nuget](https://img.shields.io/nuget/dt/directxtex_desktop_2015?label=NuGet%20%28Win32%29&style=for-the-badge)](https://www.nuget.org/packages/directxtex_desktop_2015/) [![Nuget](https://img.shields.io/nuget/dt/directxtex_desktop_win10?label=NuGet%20%28Win10%29&style=for-the-badge)](https://www.nuget.org/packages/directxtex_desktop_win10/)
+
 ![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTex?style=for-the-badge)
 ![Azure DevOps build](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/1143?style=for-the-badge)
 ![Azure DevOps test suite build](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/1154?label=BUILD%20%28TEST%20SUITE%29&style=for-the-badge)
