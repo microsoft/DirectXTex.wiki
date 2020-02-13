@@ -2,6 +2,8 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
 
 > To create cubemaps, volume maps, or texture arrays from individual files, use [[Texassemble]].
 
+![texconv.exe](https://img.shields.io/github/downloads/Microsoft/DirectXTex/latest/texconv.exe?style=for-the-badge)
+
 # Syntax
 ``Texconv.exe`` uses the following command syntax:
 
