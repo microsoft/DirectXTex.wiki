@@ -228,9 +228,11 @@ See the [Visual C++ Team Blog](https://devblogs.microsoft.com/cppblog/flexible-p
 ## Using NuGet package manager
 Alternatively you can use NuGet to install one of the DirectXTex packages. Use *Project / Manage NuGet Packages...* then select "Online" and search for "DirectXTex".
 
-* Use Id: [directxtex_desktop_2015](https://www.nuget.org/packages/directxtex_desktop_2015/) for Windows desktop C++ applications building with VS 2017 or VS 2019 Community/Professional or higher for Windows 7 Service Pack 1 or later..
+* Use Id: [directxtex_desktop_2017](https://www.nuget.org/packages/directxtex_desktop_2017/) for Windows desktop C++ applications building with VS 2017 or VS 2019 Community/Professional or higher for Windows 7 Service Pack 1 or later..
 * Use Id: [directxtex_desktop_2015_win10](https://www.nuget.org/packages/directxtex_desktop_win10/) for Windows desktop C++ applications building with VS 2017 or VS 2019 Community/Professional or higher for Windows 10. _This includes DirectX 12 support._
 * Use id: [directxtex_uwp](https://www.nuget.org/packages/directxtex_uwp/) for Universal Windows Platform apps for Windows 10 building with VS 2017 or VS 2019 Community/Professional or higher. _This includes DirectX 12 support._
+
+> Id [directxtex_desktop_2015](https://www.nuget.org/packages/directxtex_desktop_2015/) is a deprecated version that supports VS 2015 Update 3. Use [directxtex_desktop_2017](https://www.nuget.org/packages/directxtex_desktop_2017/) instead.
 
 You should use the NuGet interface to check for updates if you have an older version installed.
 
