@@ -11,7 +11,7 @@ The majority of the header files here are intended for internal implementation o
 #include "DirectXTex.h"
 ```
 
-> By default, the library supports Direct3D 11. If you want to support Direct3D 12, then you need to ``#include <d3d12.h>`` before you do ``#include "DirectXMesh.h"``.
+> By default, the library supports Direct3D 11. If you want to support Direct3D 12, then you need to ``#include <d3d12.h>`` before you do ``#include "DirectXTex.h"``.
 
 # Namespace
 All the functions in the library are in the **DirectX** C++ namespace.
