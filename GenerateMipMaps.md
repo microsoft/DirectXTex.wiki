@@ -17,7 +17,7 @@ HRESULT GenerateMipMaps( const Image* srcImages, size_t nimages,
 
 _baseImage_: The mipmap chain is created by repeatedly down-sizing a base image. The first level of the resulting _mipChain_ is set to a copy of the input baseImage.
 
-_filter_: See [[Filter Flags]]
+_filter_: One or more [[Filter Flags]]. The default value is ``TEX_FILTER_DEFAULT``.
 
 _levels_: Number of mip map levels including base. A value of 0 indicates creating a full mipmap chain down to 1x1
 
