@@ -11,7 +11,7 @@ HRESULT CopyRectangle(
 
 _srcRect_: A rectangle described with _x_, _y_ of the upper right corner, and _w_ and _h_ with the width and height, which indicates pixel location from _srcImage_ to copy. The _w_ and _h_ also define the size of the destination rectangle in _dstImage_. Both rectangles must be valid for the size of the images (i.e. the API does not support clipping).
 
-_filter_: See [[Filter Flags]]. Source and destination images do not need to be the same format, in which case conversions will use these flags.
+_filter_: One or more [[Filter Flags]]. The default value is ``TEX_FILTER_DEFAULT``. Source and destination images do not need to be the same format, in which case conversions will use these flags.
 
 _xOffset_, _yOffset_: Pixel location of destination rectangle in _dstImage_. The width and height of the destination rectangle is the same as _srcRect.w_ and _srcRect.h_.
 
