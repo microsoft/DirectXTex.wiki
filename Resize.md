@@ -15,7 +15,7 @@ HRESULT Resize( const Image* srcImages, size_t nimages,
 
 # Parameters
 
-_filter_: See [[Filter Flags]]
+_filter_: One or more [[Filter Flags]]. The default value is ``TEX_FILTER_DEFAULT``.
 
 If using ``TEX_FILTER_DEFAULT``, this routine will default to using FANT if using the WIC code paths. If using the non-WIC codepaths, it defaults to BOX if the destination image is half the size in both dimensions of the source image, otherwise it defaults to LINEAR.
 
