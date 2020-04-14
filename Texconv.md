@@ -10,7 +10,7 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
     texconv [-r] [-flist <filename>]
     [-w number] [-h number] [-m number] [-f format]
     [-if filter] [-srgb | -srgbi | -srgbo] 
-    [-px string] [-sx string] [-o directory] [-y] [-ft file-type]
+    [-px string] [-sx string] [-o directory] [-l] [-y] [-ft file-type]
     [-hflip] [-vflip]
     [-sepalpha] [-keepcoverage number]
     [-nowic] [-wrap | -mirror]
@@ -49,6 +49,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-sx _string_**: Text string to attach to the end of the resulting texture's name.
 
 **-o _directory_**: Output directory.
+
+**-l**: Forces the output path & filename to all lower-case. *Windows file system is case-insensitive by default, but some programs like git are case-sensitive*.
 
 **-y**: overwrite existing output file if any. By default, the tool will skip the write if the output file already exists.
 
