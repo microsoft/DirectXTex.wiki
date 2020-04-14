@@ -11,7 +11,7 @@ This DirectXTex sample is a command-line texture utility for creating ``DDS`` fi
     [-r] [-w width] [-h height] [-f format]
     [-if filter] [-srgb | -srgbi | -srgbo]
     [-sepalpha] [-nowic] [-wrap | -mirror] [-alpha]
-    [-o <outputfile>] [-y] [-dx10] [-tonemap]
+    [-o <outputfile>] [-l] [-y] [-dx10] [-tonemap]
     [-nologo] [-flist <filename>]
     [-bgcolor]
     <file-name(s)>
@@ -63,6 +63,8 @@ The file-name parameter indicates the file(s) to use to create the assembled ima
 **-alpha**: Converts a premultiplied alpha image to non-premultiplied alpha (a.k.a. straight alpha).
 
 **-o _Output-filename_**: The default name is a ``.DDS`` file based on the first input image file. For cross/strip generation, the default is a ``.BMP`` file and you can specify any of the extensions supported for input.
+
+**-l**: Forces the output path & filename to all lower-case. *Windows file system is case-insensitive by default, but some programs like git are case-sensitive*.
 
 **-y**: overwrite existing output file if any. By default, the tool will abort if the output file already exists.
 
