@@ -9,7 +9,7 @@ DirectXTex sample is a command-line utility analyzing the content of images.
 
     texdiag <command> [-r]
     [-if filter] [-tu | -tf] [-dword] [-badtails] [-xlum]
-    [-f format] [-o filename] [-y]
+    [-f format] [-o filename] [-l] [-y]
     [-targetx <num>] [-targety <num>]
     [-nologo] [-flist <filename>]
     [-ft <filetype>]
@@ -50,6 +50,8 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 **-f** _format_: Provides the desired output format for a ``diff`` command. Defaults to BRGA32.
 
 **-o** _filename_: Provides the output filename and file type for a ``diff`` command. Defaults to the same as the first input image as a ``bmp``.
+
+**-l**: Forces the output path & filename to all lower-case. *Windows file system is case-insensitive by default, but some programs like git are case-sensitive*.
 
 **-y**: overwrite existing output file (if any) for ``diff`` command.
 
