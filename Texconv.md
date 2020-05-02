@@ -7,14 +7,16 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
 # Syntax
 ``Texconv.exe`` uses the following command syntax:
 
-    texconv [-r] [-flist <filename>]
+```
+texconv [-r] [-flist <filename>]
     [-w number] [-h number] [-m number] [-f format]
-    [-if filter] [-srgb | -srgbi | -srgbo] 
-    [-px string] [-sx string] [-o directory] [-l] [-y] [-ft file-type]
+    [-if filter] [-srgb | -srgbi | -srgbo]
+    [-px string] [-sx string] [-o directory] [-l] [-y]
+    [-ft file-type]
     [-hflip] [-vflip]
     [-sepalpha] [-keepcoverage number]
     [-nowic] [-wrap | -mirror]
-    [-pmalpha | -alpha] 
+    [-pmalpha | -alpha]
     [-fl feature-level] [-pow2]
     [-nmap flags] [-nmapamp number]
     [-tu | -tf] [-dword] [-badtails] [-fixbc4x4] [-xlum]
@@ -26,6 +28,7 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
     [-c colorkey] [-rotatecolor rot] [-nits number] [-tonemap]
     [-x2bias] [-inverty]
     <file-name(s)>
+```
 
 The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
 
@@ -164,23 +167,33 @@ Open a [Command Prompt](http://windows.microsoft.com/en-us/windows/command-promp
 
 Enter the following command-line after changing to the appropriate directory:
 
-    texconv -pow2 -f BC1_UNORM cat.jpg
+```
+texconv -pow2 -f BC1_UNORM cat.jpg
+```
 
 This loads a JPEG image 'cat.jpg', resizes the image to a power of 2 in each dimension (if the original was 512 x 683 it is resized to 256 x 512), mipmaps are generated, the file is converted to ``DXGI_FORMAT_BC1_UNORM`` (aka DXT1) block compression, and written out as 'cat.dds'.
 
-    texconv -r C:\Textures\*.png
+```
+texconv -r C:\Textures\*.png
+```
 
 This converts all the ``.png`` files in the ``C:\Textures`` directory tree to ``dds`` files written into the current working directory.
 
-    texconv -nmap lo -nmapamp 2 -f R8G8B8A8_UNORM heightmap.png
+```
+texconv -nmap lo -nmapamp 2 -f R8G8B8A8_UNORM heightmap.png
+```
 
 This loads the PNG image 'heightmap.png', converts it to a normal-map using luminance and an amplitude of 2, and writes the data out as a 'heightmap.dds' with mipmaps and an occlusion term in the alpha channel using the ``DXGI_FORMAT_R8G8B8A8_UNORM`` format.
 
-    texconv myimage.hdr -tonemap -ft BMP
+```
+texconv myimage.hdr -tonemap -ft BMP
+```
 
 This loads the HDR (Radiance RGBE) image `myimage.hdr`, performs a tone-mapping operation, and then writes the result to `myimage.bmp`.
 
-    texconv -pow2 -fl 9.3 -f BC3_UNORM -m 1 *.bmp
+```
+texconv -pow2 -fl 9.3 -f BC3_UNORM -m 1 *.bmp
+```
 
 This creates a ``DDS`` file for each ``BMP`` file in the current directory that is sized to a power-of-2 respecting aspect ratio with a maximum size of 4096 for a given dimension. The results are compressed as ``DXGI_FORMAT_BC3_UNORM`` (a.k.a. DXT5) and have no mipmaps.
 
