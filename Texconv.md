@@ -20,7 +20,7 @@ texconv [-r] [-flist <filename>]
     [-fl feature-level] [-pow2]
     [-nmap flags] [-nmapamp number]
     [-tu | -tf] [-dword] [-badtails] [-fixbc4x4] [-xlum]
-    [-dx10]
+    [-dx10 | -dx9]
     [-wicq number] [-wiclossless] [-wicmulti]
     [-nologo] [-timing]
     [-singleproc] [-gpu number | -nogpu] [-aw number]
@@ -113,7 +113,9 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-xlum**: DDS files with L8, A8L8, or L16 formats are expanded to 8:8:8:8 or 16:16:16:16. Without this flag, they are converted to 1-channel (red) or 2-channel (red/green) formats.
 
-**-dx10**: Forces DDS file output to always use the "DX10" header extension, and allows the writing of alpha mode metadata information. The resulting file may not be compatible with the legacy D3DX10 or D3DX11 libraries.
+**-dx10**: Forces DDS file output to always use the "DX10" header extension, and allows the writing of alpha mode metadata information. The resulting file may not be compatible with the legacy D3DX10 or D3DX11 libraries or older DDS readers.
+
+**-dx9**: Forces DDS file output to always use legacy DX9 headers. This will fail for ``BC6``, ``BC7``, ``UINT``, and ``SINT`` formats. ``SRGB`` formats will be written using non-SRGB formats. It will also fail for texture 2D arrays and cubemap arrays. *This is primarily of use with DX9 era DDS texture loaders.*
 
 **-wicq _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, and ``jxr``.
 
