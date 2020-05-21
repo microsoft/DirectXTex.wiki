@@ -9,10 +9,13 @@
 
 #include <Windows.h>
 #include <ddraw.h>
+
 #include <stdio.h>
 #include <dxgiformat.h>
 #include <d3d11.h>
-#include <stdint.h>
+
+#include <cstdint>
+
 #include "DDS.h"
 
 #include <memory>
