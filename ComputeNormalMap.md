@@ -2,14 +2,14 @@ Converts a height-map to a normal-map.
 
 ```cpp
 HRESULT ComputeNormalMap(
-    const Image& srcImage, DWORD flags,
+    const Image& srcImage, CNMAP_FLAGS flags,
     float amplitude, DXGI_FORMAT format,
     ScratchImage& normalMap );
 
 HRESULT ComputeNormalMap(
     const Image* srcImages, size_t nimages,
     const TexMetadata& metadata,
-    DWORD flags, float amplitude, DXGI_FORMAT format,
+    CNMAP_FLAGS flags, float amplitude, DXGI_FORMAT format,
     ScratchImage& normalMaps );
 ```
 

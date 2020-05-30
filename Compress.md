@@ -3,25 +3,25 @@ Compresses an image or set of images to a block-compressed (BC) format.
 ## CPU Codec
 ```cpp
 HRESULT Compress( const Image& srcImage, DXGI_FORMAT format,
-    DWORD compress, float threshold,
+    TEX_COMPRESS_FLAGS compress, float threshold,
     ScratchImage& cImage );
 
 HRESULT Compress( const Image* srcImages, size_t nimages,
     const TexMetadata& metadata,
-    DXGI_FORMAT format, DWORD compress, float threshold,
+    DXGI_FORMAT format, TEX_COMPRESS_FLAGS compress, float threshold,
     ScratchImage& cImages );
 ```
 
 ## GPU Codec (BC6H/BC7)
 ```cpp
 HRESULT Compress( ID3D11Device* pDevice, const Image& srcImage,
-    DXGI_FORMAT format, DWORD compress, float alphaWeight,
+    DXGI_FORMAT format, TEX_COMPRESS_FLAGS compress, float alphaWeight,
     ScratchImage& image );
 
 HRESULT Compress( ID3D11Device* pDevice,
     const Image* srcImages, size_t nimages,
     const TexMetadata& metadata,
-    DXGI_FORMAT format, DWORD compress, float alphaWeight,
+    DXGI_FORMAT format, TEX_COMPRESS_FLAGS compress, float alphaWeight,
     ScratchImage& cImages );
 ```
 

@@ -1,11 +1,11 @@
 Flip and/or rotate an image.
 
 ```cpp
-HRESULT FlipRotate( const Image& srcImage, DWORD flags, ScratchImage& image );
+HRESULT FlipRotate( const Image& srcImage, TEX_FR_FLAGS flags, ScratchImage& image );
 
 HRESULT FlipRotate( const Image* srcImages, size_t nimages,
     const TexMetadata& metadata
-    DWORD flags, ScratchImage& result );
+    TEX_FR_FLAGS flags, ScratchImage& result );
 ```
 
 # Parameters

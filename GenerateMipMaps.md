@@ -3,13 +3,13 @@ Generates mipmaps for an image or a set of images.
 > This generates mipmaps for 1D and 2D dimension textures. For 3D dimension textures (a.k.a. volume maps), see [[GenerateMipMaps3D]].
 
 ```cpp
-HRESULT GenerateMipMaps( const Image& baseImage, DWORD filter,
+HRESULT GenerateMipMaps( const Image& baseImage, TEX_FILTER_FLAGS filter,
     size_t levels,
     ScratchImage& mipChain, bool allow1D = false );
 
 HRESULT GenerateMipMaps( const Image* srcImages, size_t nimages,
     const TexMetadata& metadata,
-    DWORD filter, size_t levels,
+    TEX_FILTER_FLAGS filter, size_t levels,
     ScratchImage& mipChain );
 ```
 

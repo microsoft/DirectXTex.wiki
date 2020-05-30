@@ -4,12 +4,12 @@ Generates mipmaps for a 3D volume texture from a set of images representing the 
 
 ```cpp
 HRESULT GenerateMipMaps3D( const Image* baseImages, size_t depth,
-    DWORD filter, size_t levels,
+    TEX_FILTER_FLAGS filter, size_t levels,
     ScratchImage& mipChain );
 
 HRESULT GenerateMipMaps3D( const Image* srcImages, size_t nimages,
     const TexMetadata& metadata,
-    DWORD filter, size_t levels,
+    TEX_FILTER_FLAGS filter, size_t levels,
     ScratchImage& mipChain );
 ```
 

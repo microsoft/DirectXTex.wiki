@@ -3,11 +3,11 @@ This converts an image to using premultiplied alpha. The format and size are not
 Note that the conversion to premultipled alpha is not fully reversible. For example if alpha is 0, then all the color information becomes 0.
 
 ```cpp
-HRESULT PremultiplyAlpha( const Image& srcImage, DWORD flags,
+HRESULT PremultiplyAlpha( const Image& srcImage, TEX_PMALPHA_FLAGS flags,
     ScratchImage& image );
 
 HRESULT PremultiplyAlpha( const Image* srcImages, size_t nimages,
-    const TexMetadata& metadata, DWORD flags,
+    const TexMetadata& metadata, TEX_PMALPHA_FLAGS flags,
     ScratchImage& result );
 ```
 

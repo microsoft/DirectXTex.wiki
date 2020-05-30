@@ -5,11 +5,11 @@ Returns the _TexMetadata_ metadata from a WIC-supported bitmap file.
 
 ```cpp
 HRESULT GetMetadataFromWICMemory( const void* pSource, size_t size,
-    DWORD flags, TexMetadata& metadata,
+    WIC_FLAGS flags, TexMetadata& metadata,
     std::function<void(IWICMetadataQueryReader*)> getMQR = nullptr );
 
 HRESULT GetMetadataFromWICFile( const wchar_t* szFile,
-    DWORD flags, TexMetadata& metadata,
+    WIC_FLAGS flags, TexMetadata& metadata,
     std::function<void(IWICMetadataQueryReader*)> getMQR = nullptr );
 ```
 
@@ -18,11 +18,11 @@ Loads a WIC-supported bitmap file.
 
 ```cpp
 HRESULT LoadFromWICMemory( const void* pSource, size_t size,
-    DWORD flags, TexMetadata* metadata, ScratchImage& image,
+    WIC_FLAGS flags, TexMetadata* metadata, ScratchImage& image,
     std::function<void(IWICMetadataQueryReader*)> getMQR = nullptr );
 
 HRESULT LoadFromWICFile( const wchar_t* szFile,
-    DWORD flags, TexMetadata* metadata, ScratchImage& image,
+    WIC_FLAGS flags, TexMetadata* metadata, ScratchImage& image,
     std::function<void(IWICMetadataQueryReader*)> getMQR = nullptr );
 ```
 
@@ -31,22 +31,22 @@ Saves a single image or a set of images to a WIC-supported bitmap file. The call
 
 ```cpp
 HRESULT SaveToWICMemory( const Image& image,
-    DWORD flags, REFGUID guidContainerFormat,
+    WIC_FLAGS flags, REFGUID guidContainerFormat,
     Blob& blob, const GUID* targetFormat = nullptr,
     std::function<void(IPropertyBag2*)> setCustomProps = nullptr );
 
 HRESULT SaveToWICMemory( const Image* images, size_t nimages,
-    DWORD flags, REFGUID guidContainerFormat,
+    WIC_FLAGS flags, REFGUID guidContainerFormat,
     Blob& blob, const GUID* targetFormat = nullptr,
     std::function<void(IPropertyBag2*)> setCustomProps = nullptr );
 
 HRESULT SaveToWICFile( const Image& image,
-    DWORD flags, REFGUID guidContainerFormat,
+    WIC_FLAGS flags, REFGUID guidContainerFormat,
     const wchar_t* szFile, const GUID* targetFormat = nullptr,
     std::function<void(IPropertyBag2*)> setCustomProps = nullptr );
 
 HRESULT SaveToWICFile( const Image* images, size_t nimages,
-    DWORD flags, REFGUID guidContainerFormat,
+    WIC_FLAGS flags, REFGUID guidContainerFormat,
     const wchar_t* szFile, const GUID* targetFormat = nullptr,
     std::function<void(IPropertyBag2*)> setCustomProps = nullptr );
 ```
@@ -171,7 +171,7 @@ if ( FAILED(hr) )
 * ``WIC_FLAGS_ALL_FRAMES`` By default, only the first frame of a multi-frame file is loaded. If this flag is provided, all frames are loaded and resized to match the size of the first image to fit the DirectXTex requirements for a 2D array.
 
 ## Color space
-* `` WIC_FLAGS_IGNORE_SRGB`` While there is no explicit 'sRGB' pixel format defined for WIC, the load function will check for known metadata tags and may return ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents of the same size and 
+* ``WIC_FLAGS_IGNORE_SRGB`` While there is no explicit 'sRGB' pixel format defined for WIC, the load function will check for known metadata tags and may return ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents of the same size and
 channel configuration available. If this flag is specified, any 'sRGB' metadata is ignored instead.
 
 * ``WIC_FLAGS_DEFAULT_SRGB`` When there is no explicit colorspace information, the loader assumes it's a 'standard' type unless this flag is set to indicate it should use ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents.

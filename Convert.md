@@ -3,13 +3,13 @@ Convert an image or set of images from one pixel format to another.
 ```cpp
 HRESULT Convert(
     const Image& srcImage,
-    DXGI_FORMAT format, DWORD filter,
+    DXGI_FORMAT format, TEX_FILTER_FLAGS filter,
     float threshold, ScratchImage& image );
 
 HRESULT Convert(
     const Image* srcImages, size_t nimages,
     const TexMetadata& metadata,
-    DXGI_FORMAT format, DWORD filter,
+    DXGI_FORMAT format, TEX_FILTER_FLAGS filter,
     float threshold, ScratchImage& result );
 ```
 

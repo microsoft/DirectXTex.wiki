@@ -4,12 +4,12 @@ Resize an image or set of images.
 
 ```cpp
 HRESULT Resize( const Image& srcImage,
-    size_t width, size_t height, DWORD filter,
+    size_t width, size_t height, TEX_FILTER_FLAGS filter,
     ScratchImage& image );
 
 HRESULT Resize( const Image* srcImages, size_t nimages,
     const TexMetadata& metadata,
-    size_t width, size_t height, DWORD filter,
+    size_t width, size_t height, TEX_FILTER_FLAGS filter,
     ScratchImage& result );
 ```
 
@@ -28,8 +28,8 @@ Image image;
 image.width = 640;
 image.height = 480;
 image.format = DXGI_FORMAT_B8G8R8A8_UNORM;
-image.rowPitch = sizeof(DWORD) * 640;
-image.slicePitch = sizeof(DWORD) * 640 * 480;
+image.rowPitch = sizeof(uint32_t) * 640;
+image.slicePitch = sizeof(uint32_t) * 640 * 480;
 image.pixels = reinterpret_cast<const uint8_t*>( pixelData );
 
 ScratchImage destImage;
@@ -39,7 +39,7 @@ if ( FAILED(hr) )
 
 // result is auto img = destImage.GetImage(0,0,0); where
 // img->width = 320, img->height = 200, img->format = DXGI_FORMAT_B8G8R8A8_UNORM;
-// img->rowPitch = sizeof(DWORD) * 320, img->slicePitch = sizeof(DWORD) * 320 * 200
+// img->rowPitch = sizeof(uint32_t) * 320, img->slicePitch = sizeof(uint32_t) * 320 * 200
 // img->pixels is the image data
 ```
 

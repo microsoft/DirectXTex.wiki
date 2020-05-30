@@ -5,10 +5,10 @@ Returns the _TexMetadata_ structure from a ``.DDS`` file.
 
 ```cpp
 HRESULT GetMetadataFromDDSMemory( const void* pSource, size_t size,
-    DWORD flags, TexMetadata& metadata );
+    DDS_FLAGS flags, TexMetadata& metadata );
 
 HRESULT GetMetadataFromDDSFile( const wchar_t* szFile,
-    DWORD flags, TexMetadata& metadata );
+    DDS_FLAGS flags, TexMetadata& metadata );
 ```
 
 # LoadFromDDSMemory, LoadFromDDSFile
@@ -16,27 +16,27 @@ Loads a ``.DDS`` file (including performing any necessary legacy conversions).
 
 ```cpp
 HRESULT LoadFromDDSMemory( const void* pSource, size_t size,
-    DWORD flags, TexMetadata* metadata, ScratchImage& image );
+    DDS_FLAGS flags, TexMetadata* metadata, ScratchImage& image );
 
 HRESULT LoadFromDDSFile( _In_z_ const wchar_t* szFile,
-    DWORD flags, TexMetadata* metadata, ScratchImage& image );
+    DDS_FLAGS flags, TexMetadata* metadata, ScratchImage& image );
 ```
 
 # SaveToDDSMemory, SaveToDDSFile
 Saves a single image or a set of images to a ``.DDS`` file.
 
 ```cpp
-HRESULT SaveToDDSMemory( const Image& image, DWORD flags,
+HRESULT SaveToDDSMemory( const Image& image, DDS_FLAGS flags,
     Blob& blob );
 
 HRESULT SaveToDDSMemory( const Image* images, size_t nimages,
-    const TexMetadata& metadata, DWORD flags, Blob& blob );
+    const TexMetadata& metadata, DDS_FLAGS flags, Blob& blob );
 
-HRESULT SaveToDDSFile( const Image& image, DWORD flags,
+HRESULT SaveToDDSFile( const Image& image, DDS_FLAGS flags,
      const wchar_t* szFile );
 
 HRESULT SaveToDDSFile( const Image* images, size_t nimages,
-    const TexMetadata& metadata, DWORD flags, const wchar_t* szFile );
+    const TexMetadata& metadata, DDS_FLAGS flags, const wchar_t* szFile );
 ```
 
 # Parameters

@@ -3,7 +3,7 @@ Returns both the row and slice pitch for a given width, height, and DXGI format.
 ```cpp
 HRESULT ComputePitch(
    DXGI_FORMAT fmt, size_t width, size_t height,
-   size_t& rowPitch, size_t& slicePitch, DWORD flags = CP_FLAGS_NONE );
+   size_t& rowPitch, size_t& slicePitch, CP_FLAGS flags = CP_FLAGS_NONE );
 ```
 
 # Parameters

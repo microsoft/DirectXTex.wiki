@@ -4,7 +4,7 @@ Copies a rectangle of pixels from one image to another.
 HRESULT CopyRectangle(
    const Image& srcImage, const Rect& srcRect,
    const Image& dstImage,
-   DWORD filter, size_t xOffset, size_t yOffset );
+   TEX_FILTER_FLAGS filter, size_t xOffset, size_t yOffset );
 ```
 
 # Parameters
