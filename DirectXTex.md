@@ -24,7 +24,7 @@ For a Universal Windows Platform (UWP) app using ``/ZW``, the Windows Runtime an
 For a classic Windows desktop application you have to do this explicitly:
 
 ```cpp
-HRESULT hr = CoInitializeEx(nullptr, COINITBASE_MULTITHREADED);
+HRESULT hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
 if (FAILED(hr))
     // error
 ```
