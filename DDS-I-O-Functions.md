@@ -106,7 +106,7 @@ if ( FAILED(hr) )
 
 * ``DDS_FLAGS_FORCE_DX9_LEGACY`` - When saving ``DDS`` files, never use the 'DX10' header extension. This will return a failure if it can't encode the metadata using legacy DX9 headers.
 
-* ``DDS_FLAGS_ALLOW_LARGE_FILES`` - When reading ``DDS`` files, the codec will check if the sizes exceed known Direct3D hardware limitations (larger than 16k texture dimension for example) and return a failure if the resource is too large to be supported. For tools scenarios expected to process large images on the CPU (likely using x64 native memory sizes), you can use this flag to skip the additional bounds checks.
+* ``DDS_FLAGS_ALLOW_LARGE_FILES`` - When reading ``DDS`` files, the codec will check if the sizes exceed known Direct3D hardware limitations (larger than 16k texture dimension for example) and return a failure if the resource is too large to be supported. For tools scenarios expected to process large images on the CPU (likely using x64 native memory sizes), you can use this flag to skip the additional bounds checks. Even with this enabled, however, the ``DDS`` file format is limited to 4 GB.
 
 # Remarks
 Many older Direct3D 9 formats that do not directly map to DXGI formats are converted at load-time. For example, ``D3DFMT_R8G8B8`` is always converted to ``DXGI_FORMAT_R8G8B8A8_UNORM`` since there is no 24bpp DXGI format.
