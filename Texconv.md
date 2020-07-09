@@ -30,7 +30,7 @@ texconv [-r] [-flist <filename>]
     <file-name(s)>
 ```
 
-The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
+The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, ``ppm``, ``pfm``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
 
 # Optional Switches Description
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
@@ -59,12 +59,14 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-ft _file-type_**: A file type for the output texture. Use one of the following. The default value is ``dds``.
  * ``bmp``: Windows BMP
- * ``hdr``: Radiance RGBE
  *  ``jpg``, ``jpeg``: Joint Photographic Experts Group
  * ``png``: Portable Network Graphics
+ * ``dds``: DirectDraw Surface (Direct3D texture file format)
  * ``tga``: Truevision Graphics Adapter
+ * ``hdr``: Radiance RGBE
  * ``tif``, ``tiff``:  Tagged Image File Format
  *  ``wdp``, ``hdp``, ``jxr``: Windows Media Photo
+ * ``ppm``, ``pfm``: Portable PixMap, Portable FloatMap (Netpbm)
 
 **-hflip**: Perform horizonal flip of image   
 **-vflip**: Perform horizonal flip of image
@@ -201,4 +203,5 @@ This creates a ``DDS`` file for each ``BMP`` file in the current directory that 
 
 When loading ``BMP`` files, if the WIC codec fails to load the image, the _texconv_ tool will check to see if it's an [Extended BMP](http://www.mwgfx.co.uk/NewBmp/tech.htm) containing ``DXT1``, ``DXT3``, or ``DXT5`` compressed data. The tool does not support writing Extended BMP files. Typically you need to use ``-vflip`` with such files as well.
 
-Support for [OpenEXR](http://www.openexr.com/) (``EXR``) can be added to the *texconv* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library.
+Support for [OpenEXR](http://www.openexr.com/) (``EXR``) can be added to the *texconv* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library. This adds ``exr`` as an option for ``-ft``.
+
