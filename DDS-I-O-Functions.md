@@ -88,8 +88,6 @@ if ( FAILED(hr) )
 
 * ``DDS_FLAGS_LEGACY_DWORD`` is used for loading some legacy Direct3D 8 era 24bpp ``.DDS`` files that use the non-standard DWORD alignment instead of BYTE. There's no reliable way to determine this from the file, so this requires trial-and-error.
 
-* ``DDS_FLAGS_BAD_DXTN_TAILS`` is used for loading some legacy Direct3D 8 era DXTn (aka BC1, BC2, BC3) ``.DDS`` files. These older files have partial blocks for mipmap surfaces smaller than 4x4. Using this flag, the last 4x4 blocks are replicated to the smaller blocks and the slightly shorter file length is tolerated. A normal load that results in ``HRESULT_FROM_WIN32( ERROR_HANDLE_EOF )`` might indicate this scenario. Use of this flag for correctly written DDS files is not recommended. This flag only impacts block-compressed formats.
-
 * ``DDS_FLAGS_NO_LEGACY_EXPANSION`` - By default the loader will expand many legacy Direct3D 9 ``.DDS`` files to supported formats. The use of this flag prevents expansions that increase the size of the pixels, and will return a failure instead.
 
 * ``DDS_FLAGS_NO_R10B10G10A2_FIXUP`` - By default, the loader uses a work-around for a long-standing issue with the D3DX ``DDS`` file format which reverses the RGB bit-masks for 10:10:10:2 formats. If this flag is used, then the loader instead assumes such data was written 'correctly'.
@@ -100,9 +98,15 @@ if ( FAILED(hr) )
 
 * ``DDS_FLAGS_EXPAND_LUMINANCE`` - By default, legacy luminance formats are mapped to the same size formats in DXGI (L8 -> ``R8_UNORM``, L16 -> ``R16_UNORM``, A8L8 -> ``R8G8_UNORM``), but this requires some shader swizzling to replicate the original luminance greyscale behavior (.rrr or .rrrg)--this matches the implementation of [DDSTextureLoader](https://github.com/Microsoft/DirectXTK/wiki/DDSTextureLoader). Specifying this flag will instead expand these formats on load and replicate the colors to achieve the proper greyscale without any shader changes, but they will be significantly larger (8:8:8:8 or 16:16:16:16).
 
+* ``DDS_FLAGS_BAD_DXTN_TAILS`` is used for loading some legacy Direct3D 8 era DXTn (aka BC1, BC2, BC3) ``.DDS`` files. These older files have partial blocks for mipmap surfaces smaller than 4x4. Using this flag, the last 4x4 blocks are replicated to the smaller blocks and the slightly shorter file length is tolerated. A normal load that results in ``HRESULT_FROM_WIN32( ERROR_HANDLE_EOF )`` might indicate this scenario. Use of this flag for correctly written DDS files is not recommended. This flag only impacts block-compressed formats.
+
 * ``DDS_FLAGS_FORCE_DX10_EXT`` - When saving DDS files, the writer tries to use legacy Direct3D 9 ``.DDS`` file formats if possible rather than the 'DX10' header extension for better compatibility with older tools. Using this flag, the writer will always generate 'DX10' extension header files which are much faster to parse at load-time. These files are compatible with the legacy D3DX10 or D3DX11 library.
 
 * ``DDS_FLAGS_FORCE_DX10_EXT_MISC2`` - When saving ``DDS`` files, always use the 'DX10' header extension and write _miscFlags2_ data as needed, if even if the resulting file is not compatible with the legacy D3DX10 or D3DX11 libraries.
+
+* ``DDS_FLAGS_FORCE_DX9_LEGACY`` - When saving ``DDS`` files, never use the 'DX10' header extension. This will return a failure if it can't encode the metadata using legacy DX9 headers.
+
+* ``DDS_FLAGS_ALLOW_LARGE_FILES`` - When reading ``DDS`` files, the codec will check if the sizes exceed known Direct3D hardware limitations (larger than 16k texture dimension for example) and return a failure if the resource is too large to be supported. For tools scenarios expected to process large images on the CPU (likely using x64 native memory sizes), you can use this flag to skip the additional bounds checks.
 
 # Remarks
 Many older Direct3D 9 formats that do not directly map to DXGI formats are converted at load-time. For example, ``D3DFMT_R8G8B8`` is always converted to ``DXGI_FORMAT_R8G8B8A8_UNORM`` since there is no 24bpp DXGI format.
