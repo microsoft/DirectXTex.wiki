@@ -25,6 +25,9 @@ struct TexMetadata
 
 * **mipLevels** should be 1 for non-mipmapped images.
 
+* **dimension** can be 1D, 2D, or 3D.  ``D3D1x_RESOURCE_DIMENSION_BUFFER`` is not a valid value.
+
+
 # Methods
 
 * **ComputeIndex**: Returns the image index given the parameters for _miplevel_ (0-based), array _item_ (0-based), and volume _slice_ (0-based). Returns size_t(-1) to indicate an out-of-range error.
@@ -45,7 +48,7 @@ The alpha modes are ``TEX_ALPHA_MODE_UNKNOWN``, ``TEX_ALPHA_MODE_STRAIGHT``, ``T
 
 # Remarks
 
-* ``TEX_DIMENSION_TEXTURE1D``, ``TEX_DIMENSION_TEXTURE2D``, and ``TEX_DIMENSION_TEXTURE3D`` are aliases for ``D3D10_RESOURCE_DIMEMSION`` and ``D3D11_RESOURCE_DIMENSION``.
+* ``TEX_DIMENSION_TEXTURE1D``, ``TEX_DIMENSION_TEXTURE2D``, and ``TEX_DIMENSION_TEXTURE3D`` are aliases for ``D3D10_RESOURCE_DIMEMSION``,  ``D3D11_RESOURCE_DIMENSION``, and ``D3D12_RESOURCE_DIMENSION`` values.
 
 * ``TEX_MISC_TEXTURECUBE`` is an alias for the same ``D3D10_RESOURCE_MISC_FLAG`` and ``D3D11_RESOURCE_MISC_FLAG``.
 

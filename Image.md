@@ -12,6 +12,18 @@ struct Image
 }
 ```
 
+## Fields
+
+* **height**: For a 1D image this value should be 1.
+
+* **rowPitch**: The number of bytes in a row of pixels including any alignment. It's at least as large as ``width * BitsPerPixel(format)``.
+
+* **slicePitch**:  The number of bytes in a 3D slice of a volume map. It's at least as large as ``rowPitch * height``.
+
+> You should make use of [[ComputePitch]] to obtain the row & slice pitch values to ensure you are properly checking for any potential overflow.
+
+* **pixels**: Pointer to the system memory buffer for the pixel data.
+
 > Note that for 1D and 2D images, _slicePitch_ should be set to the full size of the image.
 
 # ScratchImage
@@ -38,6 +50,8 @@ For DirectXTex functions that create new images, the results are returned in an 
 
 * **Initialize3DFromImages**: Creates a volume from an array of ``Image`` instances. The result has no mipmaps.
 
+> The ``Initialize`` functions all accept [[CP_FLAGS|ComputePitch]], which is defaulted to ``CP_FLAGS_NONE``.
+
 * **Release**: Releases all memory associated with the ``ScratchImage``.
 
 * **OverrideFormat**: Changes the format for all ``Image`` instances in the instance.
@@ -46,7 +60,7 @@ For DirectXTex functions that create new images, the results are returned in an 
 
 * **GetMetadata**: Returns the [[TexMetadata]] structure which describes the instance.
 
-* **GetImage(size_t mip, size_t item, size_t slice)**: Returns the ``Image`` for a given index set.
+* **GetImage**: Returns the ``Image`` given parameters for _miplevel_ (0-based), array _item_ (0-based), and volume _slice_ (0-based). Returns ``nullptr`` if the input parameters are out of range.
 
 * **GetImages**, **GetImageCount**: Returns the array of ``Image`` instances and the count.
 
