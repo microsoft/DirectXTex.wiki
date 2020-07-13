@@ -165,7 +165,7 @@ _Note if there is no format that matches the desired property for the input form
 
 [[Blob]] is a helper class that manages for functions that return a binary blob of data.
 
-[[Rect||CopyRectangle]] contains a simple pixel-based rectangle used by the [[CopyRectangle]] function.
+[[Rect|CopyRectangle]] contains a simple pixel-based rectangle used by the [[CopyRectangle]] function.
 
 # Adding to a VS solution
 ## Using project-to-project references
