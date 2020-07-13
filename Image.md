@@ -16,7 +16,7 @@ struct Image
 
 # ScratchImage
 
-For DirectXTex functions that create new images, the results are returned in an instance of ``ScracthImage`` which is a 'container' for ``Image`` instances:
+For DirectXTex functions that create new images, the results are returned in an instance of **ScratchImage** which is a 'container' for ``Image`` instances:
 
 ## Methods
 
