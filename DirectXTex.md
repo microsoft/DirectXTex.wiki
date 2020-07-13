@@ -47,50 +47,43 @@ If you need Windows Runtime functionality in your application on Windows 10, use
 ## DDS I/O Functions
 These functions perform file I/O for [DirectDraw Surface](https://docs.microsoft.com/en-us/windows/desktop/direct3ddds/dx-graphics-dds-pguide) (``.DDS``) files. These functions support many legacy Direct3D 9 ``.DDS`` files and all [Direct3D 10.x/11.x era](https://walbourn.github.io/the-dds-file-format-lives/) ``DX10`` extension ``.DDS`` files.
 
-* **GetMetadataFromDDSMemory** - Extracts the metadata from a ``DDS`` file in memory
-* **GetMetadataFromDDSFile** - Extracts the metadata from a ``DDS`` file on disk
-* **LoadFromDDSMemory** - Loads image data from a ``DDS`` file in memory
-* **LoadFromDDSFile** - Loads image data from a ``DDS`` file on disk
-* **SaveToDDSMemory** - Creates a ``DDS`` file in memory
-* **SaveToDDSFile** - Creates a ``DDS`` file on disk
+* [[GetMetadataFromDDSMemory|DDS I/O Functions]] - Extracts the metadata from a ``DDS`` file in memory
+* [[GetMetadataFromDDSFile|DDS I/O Functions]] - Extracts the metadata from a ``DDS`` file on disk
+* [[LoadFromDDSMemory|DDS I/O Functions]] - Loads image data from a ``DDS`` file in memory
+* [[LoadFromDDSFile|DDS I/O Functions]] - Loads image data from a ``DDS`` file on disk
+* [[SaveToDDSMemory|DDS I/O Functions]] - Creates a ``DDS`` file in memory
+* [[SaveToDDSFile|DDS I/O Functions]] - Creates a ``DDS`` file on disk
 
-See [[DDS I/O Functions]]
 
 ## HDR I/O Functions
 The [Radiance RGBE](https://en.wikipedia.org/wiki/RGBE_image_format) (``.HDR``) format is commonly used as a texture source file format in game development for high-dynamic range images, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
 
-* **GetMetadataFromHDRMemory** - Extracts the metadata from a ``HDR`` file in memory
-* **GetMetadataFromHDRFile** - Extracts the metadata from a ``HDR`` file on disk
-* **LoadFromHDRMemory** - Loads image data from a ``HDR`` file in memory
-* **LoadFromHDRFile** - Loads image data from a ``HDR`` file on disk
-* **SaveToHDRMemory** - Creates a ``HDR`` file in memory
-* **SaveToHDRFile** - Creates a ``HDR`` file on disk
-
-See [[HDR I/O Functions]]
+* [[GetMetadataFromHDRMemory|HDR I/O Functions]] - Extracts the metadata from a ``HDR`` file in memory
+* [[GetMetadataFromHDRFile|HDR I/O Functions]] - Extracts the metadata from a ``HDR`` file on disk
+* [[LoadFromHDRMemory|HDR I/O Functions]] - Loads image data from a ``HDR`` file in memory
+* [[LoadFromHDRFile|HDR I/O Functions]] - Loads image data from a ``HDR`` file on disk
+* [[SaveToHDRMemory|HDR I/O Functions]] - Creates a ``HDR`` file in memory
+* [[SaveToHDRFile|HDR I/O Functions]] - Creates a ``HDR`` file on disk
 
 ## TGA I/O Functions
 The [Targa Truevision](http://en.wikipedia.org/wiki/Truevision_TGA) (``.TGA``) format is commonly used as a texture source file format in game development, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
 
-* **GetMetadataFromTGAMemory** - Extracts the metadata from a ``TGA`` file in memory
-* **GetMetadataFromTGAFile** - Extracts the metadata from a ``TGA`` file on disk
-* **LoadFromTGAMemory** - Loads image data from a ``TGA`` file in memory
-* **LoadFromTGAFile** - Loads image data from a ``TGA`` file on disk
-* **SaveToTGAMemory** - Creates a ``TGA`` file in memory
-* **SaveToTGAFile** - Creates a ``TGA`` file on disk
-
-See [[TGA I/O Functions]]
+* [[GetMetadataFromTGAMemory|TGA I/O Functions]] - Extracts the metadata from a ``TGA`` file in memory
+* [[GetMetadataFromTGAFile|TGA I/O Functions]] - Extracts the metadata from a ``TGA`` file on disk
+* [[LoadFromTGAMemory|TGA I/O Functions]] - Loads image data from a ``TGA`` file in memory
+* [[LoadFromTGAFile|TGA I/O Functions]] - Loads image data from a ``TGA`` file on disk
+* [[SaveToTGAMemory|TGA I/O Functions]] - Creates a ``TGA`` file in memory
+* [[SaveToTGAFile|TGA I/O Functions]] - Creates a ``TGA`` file on disk
 
 ## WIC I/O Functions
 These functions use the [Windows Imaging Component](https://docs.microsoft.com/en-us/windows/desktop/wic/-wic-about-windows-imaging-codec) (WIC) to read or write an image file. There are built-in WIC codecs in Windows for ``.BMP``, ``.PNG``, ``.GIF``, ``.TIFF``, ``.JPEG``, and JPEG-XR / HD Photo images. Some containers (``.GIF`` and ``.TIFF``) can contain multi-frame bitmaps files.
 
-* **GetMetadataFromWICMemory** - Extracts the metadata from a WIC-supported file in memory
-* **GetMetadataFromWICFile** - Extracts the metadata from a WIC-supported file on disk
-* **LoadFromWICMemory** - Loads image data from a WIC-supported file in memory
-* **LoadFromWICFile** - Loads image data from a WIC-supported file on disk
-* **SaveToWICMemory** - Creates a WIC-supported file in memory
-* **SaveToWICFile** - Creates a WIC-supported file on disk
-
-See [[WIC I/O Functions]]
+* [[GetMetadataFromWICMemory|WIC I/O Functions]] - Extracts the metadata from a WIC-supported file in memory
+* [[GetMetadataFromWICFile|WIC I/O Functions]] - Extracts the metadata from a WIC-supported file on disk
+* [[LoadFromWICMemory|WIC I/O Functions]] - Loads image data from a WIC-supported file in memory
+* [[LoadFromWICFile|WIC I/O Functions]] - Loads image data from a WIC-supported file on disk
+* [[SaveToWICMemory|WIC I/O Functions]] - Creates a WIC-supported file in memory
+* [[SaveToWICFile|WIC I/O Functions]] - Creates a WIC-supported file on disk
 
 ## Texture Functions
 Functions for doing texture processing based on DirectXTex data typically loaded from a WIC or ``TGA`` image file and then written to a ``.DDS`` file.
