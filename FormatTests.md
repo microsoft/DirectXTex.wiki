@@ -1,7 +1,7 @@
-These functions perform a Boolean test on the given DXGI format
+These functions perform a Boolean test on the given DXGI format.
 
 ```cpp
-constexpr bool __cdecl IsValid(_In_ DXGI_FORMAT fmt);
+bool IsValid(_In_ DXGI_FORMAT fmt);
 ```
 
 ```cpp
@@ -35,3 +35,10 @@ bool IsSRGB(DXGI_FORMAT fmt);
 ```cpp
 bool IsTypeless(DXGI_FORMAT fmt, bool partialTypeless = true);
 ```
+
+# Parameters
+
+The majority of these tests take just the ``DXGI_FORMAT`` value.
+
+The ``IsTypeless`` test also takes *partialTypeless* to determine how to categorize mixed typeless types like ``DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS``.
+
