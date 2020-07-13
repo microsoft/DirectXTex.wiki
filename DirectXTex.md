@@ -161,7 +161,7 @@ _Note if there is no format that matches the desired property for the input form
 
 [[Image]] contains information about the surface including width, height, format, rowPitch, slicePitch, and a pointer to pixel data. Note that for 1D and 2D images, slicePitch should be set to the full size of the image.
 
-[[ScratchImage]] is a helper class that manages memory for functions that return a Image or set of Images.
+[[ScratchImage|Image]] is a helper class that manages memory for functions that return a Image or set of Images.
 
 [[Blob]] is a helper class that manages for functions that return a binary blob of data.
 
