@@ -14,6 +14,8 @@ struct Image
 
 > Note that for 1D and 2D images, _slicePitch_ should be set to the full size of the image.
 
+# ScratchImage
+
 For DirectXTex functions that create new images, the results are returned in an instance of ``ScracthImage`` which is a 'container' for ``Image`` instances:
 
 ## Methods
