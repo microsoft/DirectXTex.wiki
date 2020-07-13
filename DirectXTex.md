@@ -124,8 +124,8 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 
 > This function exists to make it easier to use the WIC I/O DirectXTex functions without having to include the ``wincodec.h`` header globally.
 
-* **GetWICFactory** - Helper to obtain a WIC factory. If not already initialized, a new one is created.
-* **SetWICFactory** - Helper to set the WIC factory to use in _DirectXTex_.
+* [[GetWICFactory|WICFactory]] - Helper to obtain a WIC factory. If not already initialized, a new one is created.
+* [[SetWICFactory|WICFactory]] - Helper to set the WIC factory to use in _DirectXTex_.
 
 ### DXGI format tests
 * [[IsValid|FormatTests]] - Returns false if the DXGI format is unknown.
@@ -149,10 +149,10 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 * [[ComputeScanlines]] - Returns the number of horizontal scanlines in an image given the DXGI format and pixel height.
 
 ### DXGI format type promoters
-* **MakeSRGB** - Converts a DXGI format to the sRGB equivalent if any.
-* **MakeTypeless** - Converts a DXGI format to a TYPELESS equivalent if any. This does not modify depth/stencil formats which have multiple 'typeless' mappings.
-* **MakeTypelessUNORM** - Converts a TYPELESS DXGI format to a UNORM equivalent if any.
-* **MakeTypelessFLOAT** - Converts a TYPELESS DXGI format to a FLOAT equivalent if any.
+* [[MakeSRGB|FormatPromoters]] - Converts a DXGI format to the sRGB equivalent if any.
+* [[MakeTypeless|FormatPromoters]] - Converts a DXGI format to a TYPELESS equivalent if any. This does not modify depth/stencil formats which have multiple 'typeless' mappings.
+* [[MakeTypelessUNORM|FormatPromoters]] - Converts a TYPELESS DXGI format to a UNORM equivalent if any.
+* [[MakeTypelessFLOAT|FormatPromoters]] - Converts a TYPELESS DXGI format to a FLOAT equivalent if any.
 
 _Note if there is no format that matches the desired property for the input format, the original format is returned._
 
