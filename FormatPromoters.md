@@ -23,3 +23,9 @@ These functions all take a ``DXGI_FORMAT`` as input.
 # Return value
 
 The return value is the promoted type if it exists. Otherwise, the original input type is returned.
+
+# Remarks
+
+``MakeTypelessUNORM`` will promote a ``_TYPELESS`` format to a matching ``_UNORM`` data type if it exists. Otherwise it returns the original type.
+
+``MakeTypelessFLOAT`` will promote a ``_TYPELESS`` format to a matching ``_FLOAT`` data type if it exists. Otherwise it returns the original type.
