@@ -149,6 +149,7 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 * **HasAlpha** - Returns true of the DXGI format includes an alpha channel. Note that BC1 formats return true because they have a 'transparency bit' trick in the encoding to handle 1-bit alpha.
 * **BitsPerPixel** - Returns the bits-per-pixel for a given DXGI format. For example, it returns 32 for ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 * **BitsPerColor** - Returns the color-depth (aka bit-depth) for a given DXGI format. For formats with a mix of different channel sizes, it returns the color-depth of the largest channel. For example, it returns 10 for ``DXGI_FORMAT_R10G10B10A2_UNORM``.
+* **FormatDataType** - Returns the primary data-type for the given DXGI format. The result is ``FORMAT_TYPE_FLOAT``, ``FORMAT_TYPE_UNORM``, ``FORMAT_TYPE_SNORM``, ``FORMAT_TYPE_UINT``, ``FORMAT_TYPE_SINT``, or ``FORMAT_TYPE_TYPELESS``.
 
 ### Image layout
 * [[ComputePitch]] - Returns both the row and slice pitch for a given width, height, and DXGI format. It supports a number of flags for overriding the default byte-alignment usually used by ``DDS`` files and Direct3D 11 resources.
@@ -156,7 +157,7 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 
 ### DXGI format type promoters
 * **MakeSRGB** - Converts a DXGI format to the sRGB equivalent if any.
-* **MakeTypeless** - Converts a DXGI format to a TYPELESS equiavlent if any. This does not modify depth/stencil formats which have multiple 'typeless' mappings.
+* **MakeTypeless** - Converts a DXGI format to a TYPELESS equivalent if any. This does not modify depth/stencil formats which have multiple 'typeless' mappings.
 * **MakeTypelessUNORM** - Converts a TYPELESS DXGI format to a UNORM equivalent if any.
 * **MakeTypelessFLOAT** - Converts a TYPELESS DXGI format to a FLOAT equivalent if any.
 
