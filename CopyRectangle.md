@@ -35,7 +35,7 @@ ScratchImage srcImage;
 ...
 
 ScratchImage destImage;
-destImage.Iniitalize2D( ... );
+destImage.Initialize2D( ... );
 
 auto mdata = srcImage.GetMetadata();
 Rect r( 0, 0, mdata.width, mdata.height );
