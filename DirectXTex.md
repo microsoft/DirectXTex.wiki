@@ -43,6 +43,8 @@ If you need Windows Runtime functionality in your application on Windows 10, use
 #endif
 ```
 
+> If you get an ``E_NOINTERFACE`` HRESULT back from a DirectXTex function, then you likely didn't initialize COM on the calling thread.
+
 # Functions
 ## DDS I/O Functions
 These functions perform file I/O for [DirectDraw Surface](https://docs.microsoft.com/en-us/windows/desktop/direct3ddds/dx-graphics-dds-pguide) (``.DDS``) files. These functions support many legacy Direct3D 9 ``.DDS`` files and all [Direct3D 10.x/11.x era](https://walbourn.github.io/the-dds-file-format-lives/) ``DX10`` extension ``.DDS`` files.
