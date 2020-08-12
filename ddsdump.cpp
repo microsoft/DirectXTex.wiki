@@ -661,6 +661,47 @@ namespace
                 }
             }
         }
+
+        bool reservedUsed = false;
+        for(size_t j = 0; j < 11; ++j)
+        {
+            if (header->reserved1[j] != 0)
+            {
+                reservedUsed = true;
+                break;
+            }
+        }
+
+        if (header->reserved2 != 0)
+        {
+            reservedUsed = true;
+        }
+
+        if (reservedUsed)
+        {
+            wprintf(L"Reserved area:\n   %08X %08X %08X %08X\n   %08X %08X %08X %08X\n   %08X %08X %08X\n   %08X\n",
+                header->reserved1[0], header->reserved1[1], header->reserved1[2], header->reserved1[3],
+                header->reserved1[4], header->reserved1[5], header->reserved1[6], header->reserved1[7],
+                header->reserved1[8], header->reserved1[9], header->reserved1[10], header->reserved2);
+
+            if (((header->reserved1[9]) & 0xffffff) == MAKEFOURCC('N', 'V', 'T', 0))
+            {
+                wprintf(L"nVidia Texture Tool extension present '%c%c%c%c'\n",
+                    static_cast<char>(header->reserved1[9] & 0xff),
+                    static_cast<char>((header->reserved1[9] >> 8) & 0xff),
+                    static_cast<char>((header->reserved1[9] >> 16) & 0xff),
+                    static_cast<char>((header->reserved1[9] >> 24) & 0xff));
+
+                if (header->ddspf.flags & 0x80000000U)
+                {
+                    wprintf(L"   NVTT custom flag: DDPF_NORMAL\n");
+                }
+                if (header->ddspf.flags & 0x40000000U)
+                {
+                    wprintf(L"   NVTT custom flag: DDPF_SRGB\n");
+                }
+            }
+        }
     }
 }
 
