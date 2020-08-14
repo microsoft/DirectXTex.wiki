@@ -5,6 +5,7 @@
 * Windows 8.1
 * Windows 7 Service Pack 1
 * Xbox One
+* Xbox Series X
 
 # For Development
 * Visual Studio 2019
