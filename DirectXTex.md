@@ -4,7 +4,7 @@ This library is intended primarily for tool usage. For a library that is more op
 
 > Support for ``EXR`` requires the OpenEXR library and additional code. See [[Adding OpenEXR]] for more details.
 
-# Headers
+# Header
 The majority of the header files here are intended for internal implementation of the library only (BC.h, DDS.h, DirectXTexP.h, and scoped.h). Only **DirectXTex.h** (and **DirectXTex.inl**) is meant as a 'public' header for the library.
 
 ```cpp
