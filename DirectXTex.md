@@ -247,6 +247,10 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/en-us/nuget/what-is
 
 You should use the NuGet interface to check for updates if you have an older version installed.
 
+## Extensions
+
+* To support offline texture operations for Xbox, there are [[DirectXTexXbox]] extension functions available as well. This also supports the XboxDDSTextureLoader module for *DirectX Tool Kit* [DX11](https://github.com/Microsoft/DirectXTK/wiki/XboxDDSTextureLoader) / [DX12](https://github.com/Microsoft/DirectXTK12/wiki/XboxDDSTextureLoader).
+
 ## Dependencies
 
 The _DirectXTex_ library assumes your binary is linking with the following system libraries:
