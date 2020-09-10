@@ -4,7 +4,7 @@
 * Windows 10
 * Windows 8.1
 * Windows 7 Service Pack 1
-* Xbox One/S/X
+* Xbox One
 * Xbox Series S/X
 
 # For Development
