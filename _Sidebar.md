@@ -4,8 +4,8 @@
 * Windows 10
 * Windows 8.1
 * Windows 7 Service Pack 1
-* Xbox One
-* Xbox Series X
+* Xbox One/S/X
+* Xbox Series S/X
 
 # For Development
 * Visual Studio 2019
