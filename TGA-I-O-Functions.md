@@ -5,9 +5,11 @@ Returns the _TexMetadata_ metadata from a ``.TGA`` file.
 
 ```cpp
 HRESULT GetMetadataFromTGAMemory( const void* pSource, size_t size,
+    TGA_FLAGS flags,
     TexMetadata& metadata );
 
 HRESULT GetMetadataFromTGAFile( const wchar_t* szFile,
+    TGA_FLAGS flags,
     TexMetadata& metadata );
 ```
 
@@ -16,9 +18,11 @@ Loads a ``.TGA`` file.
 
 ```cpp
 HRESULT LoadFromTGAMemory( const void* pSource, size_t size,
+    TGA_FLAGS flags,
     TexMetadata* metadata, ScratchImage& image );
 
 HRESULT LoadFromTGAFile( const wchar_t* szFile,
+    TGA_FLAGS flags,
     TexMetadata* metadata, ScratchImage& image );
 ```
 
@@ -26,9 +30,15 @@ HRESULT LoadFromTGAFile( const wchar_t* szFile,
 Saves an image to a ``.TGA`` file.
 
 ```cpp
-HRESULT SaveToTGAMemory( const Image& image, Blob& blob );
+HRESULT SaveToTGAMemory( const Image& image,
+    TGA_FLAGS flags,
+    Blob& blob,
+    const TexMetadata* metadata = nullptr );
 
-HRESULT SaveToTGAFile( const Image& image, const wchar_t* szFile );
+HRESULT SaveToTGAFile( const Image& image,
+    TGA_FLAGS flags,
+    const wchar_t* szFile,
+    const TexMetadata* metadata = nullptr );
 ```
 
 * ``R8G8B8A8_UNORM``, ``R8G8B8A8_UNORM_SRGB``, ``B8G8R8A8_UNORM``, and ``B8G8R8A8_UNORM_SRGB`` data are written as a 32-bit truecolor uncompressed ``.TGA`` file
@@ -42,12 +52,18 @@ HRESULT SaveToTGAFile( const Image& image, const wchar_t* szFile );
 # Parameters
 For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
 
+For the save functions, a TGA 2.0 extension footer is written if _metadata_ is non-null.
+
+> Support for writing the TGA 2.0 extension footer was added in DirectXTex for October 2019.
+
+> ``TGA_FLAGS`` was added to DirectXTex for September 2020. Prior to that, these functions didn't take a ``flags`` parameter. For code compatibility, the library continues to support the non-flags version which forwards with ``TGA_FLAGS_NONE``.
+
 # Examples
 This is a simple loading example. The ``TGA`` format cannot contain complicated multi-image formats, so the _TexMetadata_ info is redundant information.
 
 ```cpp
 auto image = std::make_unique<ScratchImage>();
-HRESULT hr = LoadFromTGAFile( L"ROCKS.TGA", nullptr, *image );
+HRESULT hr = LoadFromTGAFile( L"ROCKS.TGA", TGA_FLAGS_NONE, nullptr, *image );
 if ( FAILED(hr) )
     // error
 ```
@@ -57,7 +73,7 @@ A ``TGA`` file can only store one 2D image.
 ```cpp
 const Image* img = image->GetImage(0,0,0);
 assert( img );
-HRESULT hr = SaveToTGAFile( *img, L"NEW_IMAGE.TGA" );
+HRESULT hr = SaveToTGAFile( *img, TGA_FLAGS_NONE, L"NEW_IMAGE.TGA" );
 if ( FAILED(hr) )
     // error
 ```
@@ -72,10 +88,18 @@ img.format = /*<a DXGI format from the supported list above>*/;
 img.rowPitch = /*<number of bytes in a scanline of the source data>*/;
 img.slicePitch = /*<number of bytes in the entire 2D image>*/;
 img.pixels = /*<pointer to pixel data>*/;
-HRESULT hr = SaveToTGAFile( img, L"NEW_IMAGE.TGA" );
+HRESULT hr = SaveToTGAFile( img, TGA_FLAGS_NONE, L"NEW_IMAGE.TGA" );
 if ( FAILED(hr) )
     // error
 ```
+
+# Related Flags
+
+* ``TGA_FLAGS_NONE`` is the default.
+
+* ``TGA_FLAGS_BGR`` indicates you want 24bpp data returned as ``DXGI_FORMAT_B8G8R8X8_UNORM``, and 32bpp returned as ``DXGI_FORMAT_B8G8R8A8_UNORM`` which are DXGI 1.1 formats. Normally these are returned as ``DXGI_FORMAT_R8G8B8A8_UNORM``.
+
+* ``TGA_FLAGS_ALLOW_ALL_ZERO_ALPHA`` indicates you want any all-zero alpha channel found in a 16bpp or 32bpp TGA left as all zeros. Normally these are converted to opaque 255 when returned as an alpha channel by the reader.
 
 # Implementation Notes
 
@@ -83,8 +107,8 @@ if ( FAILED(hr) )
 * The reader does not support interleaved files (this feature was deprecated)
 * The reader only supports 8-bit greyscale, 16-bit truecolor, 24-bit truecolor, and 32-bit truecolor images
 * The writer always creates uncompressed files, although the reader can load RLE compressed files
-* The reader and writer do not support the ``TGA`` header extension metadata, which is ignored by the reader.
-* For 16-bit and 32-bit truecolor images, there is a special-case fixup if the entire alpha channel is 0 it is assumed to be fully opaque.
+* The reader does not support the ``TGA`` header extension metadata, which is ignored by the reader. The writer can optionally write the TGA 2.0 extension area.
+* For 16-bit and 32-bit truecolor images, there is a special-case fixup if the entire alpha channel is 0 it is assumed to be fully opaque unless you use ``TGA_FLAGS_ALLOW_ALL_ZERO_ALPHA``.
 
 # Windows Store apps
 
