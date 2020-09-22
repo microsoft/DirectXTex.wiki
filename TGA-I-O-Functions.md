@@ -52,7 +52,7 @@ HRESULT SaveToTGAFile( const Image& image,
 # Parameters
 For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
 
-For the save functions, a TGA 2.0 extension footer is written if _metadata_ is non-null. It sets a 1/2.2 gamma for SRGB formats, and includes the alpha mode.
+For the save functions, a TGA 2.0 extension footer is written if _metadata_ is non-null. It sets a 2.2 gamma for SRGB formats, and includes the alpha mode.
 
 > Support for writing the TGA 2.0 extension footer was added in DirectXTex for October 2019.
 
