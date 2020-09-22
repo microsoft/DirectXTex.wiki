@@ -99,7 +99,7 @@ if ( FAILED(hr) )
 
 * ``TGA_FLAGS_BGR`` indicates you want 24bpp data returned as ``DXGI_FORMAT_B8G8R8X8_UNORM``, and 32bpp returned as ``DXGI_FORMAT_B8G8R8A8_UNORM`` which are DXGI 1.1 formats. Normally these are returned as ``DXGI_FORMAT_R8G8B8A8_UNORM``.
 
-* ``TGA_FLAGS_ALLOW_ALL_ZERO_ALPHA`` indicates you want any all-zero alpha channel found in a 16bpp or 32bpp TGA left as all zeros. Normally these are converted to opaque 255 when returned as an alpha channel by the reader.
+* ``TGA_FLAGS_ALLOW_ALL_ZERO_ALPHA`` indicates you want any all-zero alpha channel found in a 16bpp or 32bpp TGA left as all zeros. Normally these are converted to opaque (i.e. 255) when returned as an alpha channel by the reader.
 
 # Implementation Notes
 
