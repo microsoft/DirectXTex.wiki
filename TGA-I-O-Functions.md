@@ -101,6 +101,18 @@ if ( FAILED(hr) )
 
 * ``TGA_FLAGS_ALLOW_ALL_ZERO_ALPHA`` indicates you want any all-zero alpha channel found in a 16bpp or 32bpp TGA left as all zeros. Normally these are converted to opaque (i.e. 255) when returned as an alpha channel by the reader.
 
+## Color space
+
+* ``TGA_FLAGS_IGNORE_SRGB`` When reading TGA files with TGA 2.0 metadata, if gamma is set to 2.2 or 2.4 the format is returned as ``_SRGB``. Using this flag disable this behavior.
+
+* ``TGA_FLAGS_DEFAULT_SRGB`` When reading TGA files with TGA 2.0 metadata, if gamma is not set then the format is returned as 'linear'. Using this flag will assume no gamma metadata indicates a sRGB colorspace instead. *This flag is ignored if you use ``TGA_FLAGS_IGNORE_SRGB``*.
+
+* ``TGA_FLAGS_FORCE_SRGB`` When writing a file, the ``DXGI_FORMAT_*_SRGB`` formats are used to indicate the need to write with 'sRGB' metadata. If this flag is specified, 'sRGB' metadata with gamma 2.2 is always written even if the input format is not explicitly an ``DXGI_FORMAT_*_SRGB`` format.
+
+* ``TGA_FLAGS_FORCE_LINEAR`` When writing a file, if the type is not a ``DXGI_FORMAT_*_SRGB`` format, then metadata for a gamma of 1.0 is written to indicate the file is in linear color space. If this flag is specified, 1.0 gamma metadata is always written even if the input format is a ``DXGI_FORMAT_*_SRGB`` format.
+
+> Using the FORCE flags above requires _metadata_ parameter for the TGA writer functions as they only impact TGA 2.0 metadata
+
 # Implementation Notes
 
 * The reader does not support ``.TGA`` files that contain color maps (which are rare in practice)
