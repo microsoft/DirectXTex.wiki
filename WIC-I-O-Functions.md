@@ -174,7 +174,7 @@ if ( FAILED(hr) )
 * ``WIC_FLAGS_IGNORE_SRGB`` While there is no explicit 'sRGB' pixel format defined for WIC, the load function will check for known metadata tags and may return ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents of the same size and
 channel configuration available. If this flag is specified, any 'sRGB' metadata is ignored instead.
 
-* ``WIC_FLAGS_DEFAULT_SRGB`` When there is no explicit colorspace information, the loader assumes it's a 'standard' type unless this flag is set to indicate it should use ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents. In other words, unless this flag is set or the incoming color format is explicitly ``_SRGB``, the writer does not set sRGB colorspace metadata.
+* ``WIC_FLAGS_DEFAULT_SRGB`` When there is no explicit colorspace information, the loader assumes it's a 'standard' type unless this flag is set to indicate it should use ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents. In other words, unless this flag is set or the incoming color format is explicitly ``_SRGB``, the reader does not set sRGB colorspace metadata. *This flag is ignored if you use ``WIC_FLAGS_IGNORE_SRGB``*.
 
 * ``WIC_FLAGS_FORCE_SRGB`` When writing a file, the ``DXGI_FORMAT_*_SRGB`` formats are used to indicate the need to write with 'sRGB' metadata. If this flag is specified, 'sRGB' metadata is always written even if the input format is not explicitly an ``DXGI_FORMAT_*_SRGB`` format.
 
