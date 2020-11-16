@@ -4,6 +4,8 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
 
 > To create cubemaps, volume maps, or texture arrays from individual files, use [[Texassemble]].
 
+*The 'texconv' in the [Azure Remote Rendering](https://docs.microsoft.com/en-us/azure/remote-rendering/) tooling is completely unrelated to this 'texconv' tool.*
+
 # Syntax
 ``Texconv.exe`` uses the following command syntax:
 
