@@ -254,6 +254,12 @@ _DirectXTex_ is also available through the [vcpkg](https://github.com/microsoft/
 .\vcpkg\vcpkg install directxtex
 ```
 
+For the 64-bit version of the library, use:
+
+```
+.\vcpkg\vcpkg install directxtex:x64-windows
+```
+
 ## Extensions
 
 * To support offline texture operations for Xbox, there are [[DirectXTexXbox]] extension functions available as well. This also supports the XboxDDSTextureLoader module for *DirectX Tool Kit* [DX11](https://github.com/Microsoft/DirectXTK/wiki/XboxDDSTextureLoader) / [DX12](https://github.com/Microsoft/DirectXTK12/wiki/XboxDDSTextureLoader).
