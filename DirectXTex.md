@@ -247,6 +247,13 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/en-us/nuget/what-is
 
 You should use the NuGet interface to check for updates if you have an older version installed.
 
+## vcpkg
+_DirectXTex_ is also available through the [vcpkg](https://github.com/microsoft/vcpkg) C++ Library Manager.
+
+```
+.\vcpkg\vcpkg install directxtex
+```
+
 ## Extensions
 
 * To support offline texture operations for Xbox, there are [[DirectXTexXbox]] extension functions available as well. This also supports the XboxDDSTextureLoader module for *DirectX Tool Kit* [DX11](https://github.com/Microsoft/DirectXTK/wiki/XboxDDSTextureLoader) / [DX12](https://github.com/Microsoft/DirectXTK12/wiki/XboxDDSTextureLoader).
