@@ -278,7 +278,7 @@ find_package(directxtex CONFIG)
 target_link_libraries(foo Microsoft::DirectXTex)
 ```
 
-> If using vcpkg, then you add the ``CMAKE_TOOLCHAIN_FILE`` path to ``vcpkg.cmake`` -or- you need to provide a path to the installed package per-configuration in the ``directxmesh_DIR`` variable. Otherwise the ``find_package`` will fail.
+> If using vcpkg, then you add the ``CMAKE_TOOLCHAIN_FILE`` path to ``vcpkg.cmake`` -or- you need to provide a path to the installed package per-configuration in the ``directxtex_DIR`` variable. Otherwise the ``find_package`` will fail.
 
 ## Extensions
 
