@@ -273,7 +273,7 @@ For the Universal Windows Platform (UWP) versions, use:
 You can reference the *DirectXTex* CMake package using:
 
 ```
-find_package(directxtex CONFIG)
+find_package(directxtex CONFIG REQUIRED)
 
 target_link_libraries(foo Microsoft::DirectXTex)
 ```
