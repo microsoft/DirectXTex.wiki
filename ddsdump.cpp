@@ -622,7 +622,7 @@ namespace
         }
         else if (header->ddspf.flags & DDPF_FOURCC)
         {
-            for (size_t j = 0; j < _countof(g_FOURCCPF); ++j)
+            for (size_t j = 0; j < std::size(g_FOURCCPF); ++j)
             {
                 const FOURCCPF* entry = &g_FOURCCPF[j];
                 if (entry->fourCC == header->ddspf.fourCC)
@@ -634,7 +634,7 @@ namespace
         }
         else
         {
-            for (size_t j = 0; j < _countof(g_DDPF); ++j)
+            for (size_t j = 0; j < std::size(g_DDPF); ++j)
             {
                 const DDPF* entry = &g_DDPF[j];
                 if (header->ddspf.flags & entry->ddpf.flags)
