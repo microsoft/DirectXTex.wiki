@@ -10,7 +10,7 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
 ``Texconv.exe`` uses the following command syntax:
 
 ```
-texconv [-r] [-flist <filename>]
+texconv [-r | -r:keep | -r:flatten] [-flist <filename>]
     [-w number] [-h number] [-m number] [-f format]
     [-if filter] [-srgb | -srgbi | -srgbo]
     [-px string] [-sx string] [-o directory] [-l] [-y]
@@ -18,24 +18,23 @@ texconv [-r] [-flist <filename>]
     [-hflip] [-vflip]
     [-sepalpha] [-keepcoverage number]
     [-nowic] [-wrap | -mirror]
-    [-pmalpha | -alpha]
+    [-pmalpha | -alpha] [-at number]
     [-fl feature-level] [-pow2]
     [-nmap flags] [-nmapamp number]
     [-tu | -tf] [-dword] [-badtails] [-fixbc4x4] [-xlum]
-    [-dx10 | -dx9]
+    [-dx10 | -dx9] [-tga20]
     [-wicq number] [-wiclossless] [-wicmulti]
     [-nologo] [-timing]
-    [-singleproc] [-gpu number | -nogpu] [-aw number]
-    [-bc flags]
+    [-singleproc] [-gpu number | -nogpu] [-bc flags] [-aw number]
     [-c colorkey] [-rotatecolor rot] [-nits number] [-tonemap]
-    [-x2bias] [-inverty]
+    [-x2bias] [-inverty] [-reconstructz] [-swizzle rgbamask]
     <file-name(s)>
 ```
 
 The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, ``ppm``, ``pfm``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
 
 # Optional Switches Description
-**-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
+**-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched. If ``-r:keep`` is specified, then the output directory includes the subdirectory structure of the source tree. If no option is specified or ``-r:flatten`` is used, then the resulting output directory just includes the files.
 
 **-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
 
@@ -77,7 +76,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 > Without this flag, anywhere you have a 0 in the alpha channel, the RGB will be zero because of the fact that WIC operates with premultiplied-alpha. If the alpha channel is actually transparency, the default behavior works fine.
 
-**-keepcoverage _number_**: Preserves alpha coerage in generate mipmaps for alpha test reference value (0 to 1).
+**-keepcoverage _number_**: Preserves alpha coverage in generate mipmaps for alpha test reference value (0 to 1).
 
 **-nowic**: Forces filtering to use non-WIC-based code paths. This is useful for working around known issues with WIC depending on which operating system you are using.
 
@@ -86,6 +85,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-pmalpha**: Converts the final texture data to use premultiplied alpha. This sets an alpha mode of ``DDS_ALPHA_MODE_PREMULTIPLIED`` unless the entire alpha channel is fully opaque.   
 
 **-alpha**: Converts a premultiplied alpha image to non-premultiplied alpha (a.k.a. straight alpha).
+
+**-at _number_**: Sets the alpha threshold value for 1-bit alpha such as BC1 or RGBA5551. Defaults to 0.5.
 
 **-fl _feature-level_**: Sets the target feature level which determines the maximum supported texture size: ``9.1``, ``9.2``, ``9.3``, ``10.0``, ``10.1``, ``11.0``, ``11.1``, ``12.0``, or ``12.1``. Defaults to ``11.0`` which is 16834, the limit for 11.x and 12.x [Direct3D Hardware Feature Level](https://aka.ms/Apsgrj).
 
@@ -121,6 +122,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-dx9**: Forces DDS file output to always use legacy DX9 headers. This will fail for ``BC6``, ``BC7``, ``UINT``, and ``SINT`` formats. ``SRGB`` formats will be written using non-SRGB formats. It will also fail for texture 2D arrays and cubemap arrays. *This is primarily of use with DX9 era DDS texture loaders.*
 
+**-tga20**: Forces TGA file output to include the TGA 2.0 extension area which includes gamma, alpha mode, a time stamp.
+
 **-wicq _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, and ``jxr``.
 
 **-wiclossless**: Enable lossless encoding when encoding WIC images. Applies to ``jpg``, ``tiff``, and ``jxr``.
@@ -137,13 +140,13 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-nogpu**: When compressing BC6H / BC7 content, texconv will use DirectCompute on the GPU if available. Use of this flag forces texconv to always use the software codec instead.
 
-**-aw _number_**: Provides an alpha weighting to use with the error metric for the BC7 GPU compressor. Defaults to 1.0.
-
 **-bc _flags_**: Sets options for BC compression. The flags is a combination of one or more of the following:
  * **u**: to use uniform weighting rather than perceptual (BC1-BC3)
  * **d**: use dithering (BC1-BC3)
  * **q**: Uses minimal compression (BC7: uses just mode 6)
  * **x**: Uses maximum compression (BC7: enables mode 0 & 2 usage)
+
+**-aw _number_**: Provides an alpha weighting to use with the error metric for the BC7 GPU compressor. Defaults to 1.0.
 
 **-c _color_**: Provides a colorkey/[chromakey](https://en.wikipedia.org/wiki/Chroma_key) value which is used to replace a specific RGB color in hexadecimal (within a tolerance) with alpha 0.0. Any existing color channel is overwritten. For example, ``-c 0000FF`` for a blue colorkey, ``-c 00FF00`` for a green colorkey, ``-c 0CFF5D`` for the typical 'green-screen' in a video.
 
@@ -163,6 +166,10 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-x2bias**: Enables special ``*2 -1`` conversion cases for converting unorm <-> float, and positive-only-floats <-> float/snorm. These are typically used with normal maps.
 
 **-inverty**: Inverts the value of the green channel. This is typically used for normal maps to deal with OpenGL vs. Direct3D conventions for 'push in' vs. 'push out'.
+
+**-reconstructz**: Rebuilds the Z (blue) channel assuming X/Y are normals (primarily for converting from the BC5 format)
+
+**-swizzle _rgbamask_**: Swizzles image channels using an [HLSL-style](https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx9-graphics-reference-asm-ps-registers-modifiers-source-register-swizzling) mask (``rgba``, ``rrra``, ``r``, ``a``, ``xy``, etc.)
 
 > Run without any command-line options for a full list of options.
 
