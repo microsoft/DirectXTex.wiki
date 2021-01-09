@@ -122,7 +122,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-dx9**: Forces DDS file output to always use legacy DX9 headers. This will fail for ``BC6``, ``BC7``, ``UINT``, and ``SINT`` formats. ``SRGB`` formats will be written using non-SRGB formats. It will also fail for texture 2D arrays and cubemap arrays. *This is primarily of use with DX9 era DDS texture loaders.*
 
-**-tga20**: Forces TGA file output to include the TGA 2.0 extension area which includes gamma, alpha mode, a time stamp.
+**-tga20**: Forces TGA file output to include the TGA 2.0 extension area which includes gamma, alpha mode, and a time stamp.
 
 **-wicq _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, and ``jxr``.
 
