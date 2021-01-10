@@ -14,16 +14,29 @@
 
 #include <DirectXPackedVector.h>
 
-#include <assert.h>
+#include <cassert>
 #include <exception>
 #include <memory>
+#include <string>
 
 //
 // Requires the OpenEXR library <http://www.openexr.com/> and ZLIB <http://www.zlib.net>
 //
 
 #ifdef __clang__
+#pragma clang diagnostic ignored "-Wswitch-enum"
+
+#pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
+#pragma clang diagnostic ignored "-Wdeprecated-dynamic-exception-spec"
+#pragma clang diagnostic ignored "-Wfloat-equal"
+#pragma clang diagnostic ignored "-Wimplicit-int-conversion"
+#pragma clang diagnostic ignored "-Wlanguage-extension-token"
+#pragma clang diagnostic ignored "-Wold-style-cast"
+#pragma clang diagnostic ignored "-Wreserved-id-macro"
+#pragma clang diagnostic ignored "-Wshadow-field-in-constructor"
+#pragma clang diagnostic ignored "-Wsign-conversion"
+#pragma clang diagnostic ignored "-Wzero-as-null-pointer-constant"
 #endif
 
 #pragma warning(push)
@@ -32,12 +45,17 @@
 #include <ImfIO.h>
 #pragma warning(pop)
 
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+
 static_assert(sizeof(Imf::Rgba) == 8, "Mismatch size");
 
 using namespace DirectX;
 using PackedVector::XMHALF4;
 
-// Comment out this first anonymous namespace if you add the include of DirectXTexP.h above
+// Comment out this anonymous namespace if you add the include of DirectXTexP.h above
+#ifdef WIN32
 namespace
 {
     struct handle_closer { void operator()(HANDLE h) { assert(h != INVALID_HANDLE_VALUE); if (h) CloseHandle(h); } };
@@ -70,7 +88,9 @@ namespace
         HANDLE m_handle;
     };
 }
+#endif
 
+#ifdef WIN32
 namespace
 {
     class com_exception : public std::exception
@@ -78,10 +98,10 @@ namespace
     public:
         com_exception(HRESULT hr) : result(hr) {}
 
-        const char* what() const override
+        const char* what() const noexcept override
         {
             static char s_str[64] = {};
-            sprintf_s(s_str, "Failure with HRESULT of %08X", result);
+            sprintf_s(s_str, "Failure with HRESULT of %08X", static_cast<unsigned int>(result));
             return s_str;
         }
 
@@ -141,13 +161,13 @@ namespace
             {
                 throw com_exception(HRESULT_FROM_WIN32(GetLastError()));
             }
-            return result.QuadPart;
+            return static_cast<Imf::Int64>(result.QuadPart);
         }
 
         void seekg(Imf::Int64 pos) override
         {
             LARGE_INTEGER dist;
-            dist.QuadPart = pos;
+            dist.QuadPart = static_cast<LONGLONG>(pos);
             if (!SetFilePointerEx(m_hFile, dist, nullptr, FILE_BEGIN))
             {
                 throw com_exception(HRESULT_FROM_WIN32(GetLastError()));
@@ -190,13 +210,13 @@ namespace
             {
                 throw com_exception(HRESULT_FROM_WIN32(GetLastError()));
             }
-            return result.QuadPart;
+            return static_cast<Imf::Int64>(result.QuadPart);
         }
 
         void seekp(Imf::Int64 pos) override
         {
             LARGE_INTEGER dist;
-            dist.QuadPart = pos;
+            dist.QuadPart = static_cast<LONGLONG>(pos);
             if (!SetFilePointerEx(m_hFile, dist, nullptr, FILE_BEGIN))
             {
                 throw com_exception(HRESULT_FROM_WIN32(GetLastError()));
@@ -207,6 +227,7 @@ namespace
         HANDLE m_hFile;
     };
 }
+#endif // WIN32
 
 
 //=====================================================================================
@@ -222,7 +243,8 @@ HRESULT DirectX::GetMetadataFromEXRFile(const wchar_t* szFile, TexMetadata& meta
     if (!szFile)
         return E_INVALIDARG;
 
-    char fileName[MAX_PATH];
+#ifdef WIN32
+    char fileName[MAX_PATH] = {};
     const int result = WideCharToMultiByte(CP_UTF8, 0, szFile, -1, fileName, MAX_PATH, nullptr, nullptr);
     if (result <= 0)
     {
@@ -241,12 +263,20 @@ HRESULT DirectX::GetMetadataFromEXRFile(const wchar_t* szFile, TexMetadata& meta
     }
 
     InputStream stream(hFile.get(), fileName);
+#else
+    std::wstring wFileName(szFile);
+    std::string fileName(wFileName.cbegin(), wFileName.cend());
+#endif
 
     HRESULT hr = S_OK;
 
     try
     {
+#ifdef WIN32
         Imf::RgbaInputFile file(stream);
+#else
+        Imf::RgbaInputFile file(fileName.c_str());
+#endif
 
         const auto dw = file.dataWindow();
 
@@ -262,6 +292,7 @@ HRESULT DirectX::GetMetadataFromEXRFile(const wchar_t* szFile, TexMetadata& meta
         metadata.format = DXGI_FORMAT_R16G16B16A16_FLOAT;
         metadata.dimension = TEX_DIMENSION_TEXTURE2D;
     }
+#ifdef WIN32
     catch (const com_exception& exc)
     {
 #ifdef _DEBUG
@@ -269,7 +300,8 @@ HRESULT DirectX::GetMetadataFromEXRFile(const wchar_t* szFile, TexMetadata& meta
 #endif
         hr = exc.hr();
     }
-#ifdef _DEBUG
+#endif
+#if defined(WIN32) && defined(_DEBUG)
     catch (const std::exception& exc)
     {
         OutputDebugStringA(exc.what());
@@ -306,6 +338,7 @@ HRESULT DirectX::LoadFromEXRFile(const wchar_t* szFile, TexMetadata* metadata, S
         memset(metadata, 0, sizeof(TexMetadata));
     }
 
+#ifdef WIN32
     char fileName[MAX_PATH];
     const int result = WideCharToMultiByte(CP_UTF8, 0, szFile, -1, fileName, MAX_PATH, nullptr, nullptr);
     if (result <= 0)
@@ -325,12 +358,20 @@ HRESULT DirectX::LoadFromEXRFile(const wchar_t* szFile, TexMetadata* metadata, S
     }
 
     InputStream stream(hFile.get(), fileName);
+#else
+    std::wstring wFileName(szFile);
+    std::string fileName(wFileName.cbegin(), wFileName.cend());
+#endif
 
     HRESULT hr = S_OK;
 
     try
     {
+#ifdef WIN32
         Imf::RgbaInputFile file(stream);
+#else
+        Imf::RgbaInputFile file(fileName.c_str());
+#endif
 
         auto dw = file.dataWindow();
 
@@ -349,13 +390,15 @@ HRESULT DirectX::LoadFromEXRFile(const wchar_t* szFile, TexMetadata* metadata, S
             metadata->dimension = TEX_DIMENSION_TEXTURE2D;
         }
 
-        hr = image.Initialize2D(DXGI_FORMAT_R16G16B16A16_FLOAT, width, height, 1, 1);
+        hr = image.Initialize2D(DXGI_FORMAT_R16G16B16A16_FLOAT,
+            static_cast<size_t>(width), static_cast<size_t>(height), 1u, 1u);
         if (FAILED(hr))
             return hr;
 
-        file.setFrameBuffer(reinterpret_cast<Imf::Rgba*>(image.GetPixels()) - dw.min.x - dw.min.y * width, 1, width);
+        file.setFrameBuffer(reinterpret_cast<Imf::Rgba*>(image.GetPixels()) - dw.min.x - dw.min.y * width, 1, static_cast<size_t>(width));
         file.readPixels(dw.min.y, dw.max.y);
     }
+#ifdef WIN32
     catch (const com_exception& exc)
     {
 #ifdef _DEBUG
@@ -363,7 +406,8 @@ HRESULT DirectX::LoadFromEXRFile(const wchar_t* szFile, TexMetadata* metadata, S
 #endif
         hr = exc.hr();
     }
-#ifdef _DEBUG
+#endif
+#if defined(WIN32) && defined(_DEBUG)
     catch (const std::exception& exc)
     {
         OutputDebugStringA(exc.what());
@@ -419,6 +463,7 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
         return HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED);
     }
 
+#ifdef WIN32
     char fileName[MAX_PATH];
     const int result = WideCharToMultiByte(CP_UTF8, 0, szFile, -1, fileName, MAX_PATH, nullptr, nullptr);
     if (result <= 0)
@@ -439,6 +484,10 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
     auto_delete_file delonfail(hFile.get());
 
     OutputStream stream(hFile.get(), fileName);
+#else
+    std::wstring wFileName(szFile);
+    std::string fileName(wFileName.cbegin(), wFileName.cend());
+#endif
 
     HRESULT hr = S_OK;
 
@@ -447,7 +496,11 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
         const int width = static_cast<int>(image.width);
         const int height = static_cast<int>(image.height);
 
+#ifdef WIN32
         Imf::RgbaOutputFile file(stream, Imf::Header(width, height), Imf::WRITE_RGBA);
+#else
+        Imf::RgbaOutputFile file(fileName.c_str(), Imf::Header(width, height), Imf::WRITE_RGBA);
+#endif
 
         if (image.format == DXGI_FORMAT_R16G16B16A16_FLOAT)
         {
@@ -456,11 +509,18 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
         }
         else
         {
-            std::unique_ptr<XMHALF4> temp(new (std::nothrow) XMHALF4[width * height]);
+            uint64_t bytes = image.width * image.height;
+
+            if (bytes > UINT32_MAX)
+            {
+                return /* HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW) */ static_cast<HRESULT>(0x80070216L);
+            }
+                       
+            std::unique_ptr<XMHALF4> temp(new (std::nothrow) XMHALF4[static_cast<size_t>(bytes)]);
             if (!temp)
                 return E_OUTOFMEMORY;
 
-            file.setFrameBuffer(reinterpret_cast<const Imf::Rgba*>(temp.get()), 1, width);
+            file.setFrameBuffer(reinterpret_cast<const Imf::Rgba*>(temp.get()), 1, image.width);
 
             auto sPtr = image.pixels;
             auto dPtr = temp.get();
@@ -505,6 +565,7 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
             }
         }
     }
+#ifdef WIN32
     catch (const com_exception& exc)
     {
 #ifdef _DEBUG
@@ -512,7 +573,8 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
 #endif
         hr = exc.hr();
     }
-#ifdef _DEBUG
+#endif
+#if defined(WIN32) && defined(_DEBUG)
     catch (const std::exception& exc)
     {
         OutputDebugStringA(exc.what());
@@ -532,7 +594,9 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
     if (FAILED(hr))
         return hr;
 
+#ifdef WIN32
     delonfail.clear();
+#endif
 
     return S_OK;
 }
