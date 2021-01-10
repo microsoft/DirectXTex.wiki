@@ -446,7 +446,7 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
         return E_POINTER;
 
     if (image.width > INT32_MAX || image.height > INT32_MAX)
-        return HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED);
+        return /* HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED) */ static_cast<HRESULT>(0x80070032L);
 
     switch (image.format)
     {
@@ -460,7 +460,7 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
         break;
 
     default:
-        return HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED);
+        return /* HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED) */ static_cast<HRESULT>(0x80070032L);
     }
 
 #ifdef WIN32
