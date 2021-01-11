@@ -6,6 +6,7 @@
 * Windows 7 Service Pack 1
 * Xbox One
 * Xbox Series S/X
+* Windows Subsystem for Linux
 
 # For Development
 * Visual Studio 2019
