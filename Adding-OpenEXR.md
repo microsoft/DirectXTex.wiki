@@ -27,6 +27,14 @@ The OpenEXR package [x86](https://www.nuget.org/packages/openexr-msvc-x86/) or [
 
 > Slightly older VS 2015 packages are also available: OpenEXR [x86](https://www.nuget.org/packages/openexr-msvc14-x86/) /  [x64](https://www.nuget.org/packages/openexr-msvc14-x64/); Zlib [x86](https://www.nuget.org/packages/zlib-msvc14-x86/) / [x64](https://www.nuget.org/packages/zlib-msvc14-x64/).
 
+## Using vcpkg
+
+OpenEXR support is supported as an opt-in feature for the [vcpkg](https://github.com/microsoft/vcpkg) C++ package manager **directxtex** port.
+
+```
+vcpkg install directxtex[openexr]
+```
+
 ## License
 
 Note that OpenEXR is subject to its own [license](https://github.com/openexr/openexr/blob/develop/OpenEXR/LICENSE) as is [zlib](http://zlib.net/zlib_license.html).
