@@ -251,22 +251,34 @@ You should use the NuGet interface to check for updates if you have an older ver
 _DirectXTex_ is also available through the [vcpkg](https://github.com/microsoft/vcpkg) C++ Library Manager.
 
 ```
-.\vcpkg\vcpkg install directxtex
+vcpkg install directxtex
 ```
 
 For the 64-bit version of the library, use:
 
 ```
-.\vcpkg\vcpkg install directxtex:x64-windows
+vcpkg install directxtex:x64-windows
 ```
 
 For the Universal Windows Platform (UWP) versions, use:
 
 ```
-.\vcpkg\vcpkg install directxtex:x64-uwp
+vcpkg install directxtex:x64-uwp
 ```
 
-> ``arm``, ``arm64``, ``x86``, ``x64``, ``windows``, and ``uwp`` triplets are supported.
+> ``arm``, ``arm64``, ``x86``, ``x64``, ``windows``, ``windows-static``, and ``uwp`` triplets are supported.
+
+For [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10), use:
+
+```
+./vcpkg install directxtex:x64-linux
+```
+
+```
+./vcpkg install directxtex:arm64-linux
+```
+
+> Non-Win32 support requires a C++17 conformant compiler & library. GNUC 9 or later is supported.
 
 ## CMake
 
