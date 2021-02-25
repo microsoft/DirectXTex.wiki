@@ -1,0 +1,13 @@
+The **Blob** class is a simple container for binary data, typically used as the result for "save to memory" functions.
+
+# Methods
+
+* **Initialize**: Creates a blob that contains ``size`` bytes of data.
+
+* **Release**: Releases the memory owned by the blob.
+
+* **GetBufferPointer**: Returns a ``void*`` pointer to the blob's data memory.
+
+* **GetBufferSize**: Returns the size of the blob's data memory in bytes.
+
+* **Trim**: Used to reduce the reported size via ``GetBufferSize``. Only succeeds if the new size is less-than-or-equal-to the blob's data memory size.
