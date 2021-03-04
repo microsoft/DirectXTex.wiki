@@ -48,6 +48,8 @@ Gamefest 2010 - [Block Compression Smorgasbord](http://download.microsoft.com/do
 
 [Gamasutra: Texture Compression Techniques and Tips](https://www.gamasutra.com/view/feature/130906/texture_compression_techniques_and_.php)
 
+[Simon Brown Blog: DXT Compression Techniques](http://sjbrown.co.uk/2006/01/19/dxt-compression-techniques/)
+
 High-Quality, Fast DX11 Texture Compression with ISPC [slides](https://www.slideshare.net/GaelHofemeier/high-quality-fastdx11texturecompression)
 
 [Blog: Proper pbit computation in the BC7 texture format](https://richg42.blogspot.com/2018/04/proper-pbit-computation-in-bc7-texture.html)
