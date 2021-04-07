@@ -11,3 +11,5 @@ The **Blob** class is a simple container for binary data, typically used as the 
 * **GetBufferSize**: Returns the size of the blob's data memory in bytes.
 
 * **Trim**: Used to reduce the reported size via ``GetBufferSize``. Only succeeds if the new size is less-than-or-equal-to the blob's data memory size.
+
+* **Resize**: Used to resize the buffer. Any existing data is copied to the new buffer.
