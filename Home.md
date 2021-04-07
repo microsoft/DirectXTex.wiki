@@ -61,3 +61,5 @@ _Note that the NVIDIA tools haven't been updated in some time, and are currently
 # Credits
 
 The DirectXTex library is the work of Chuck Walbourn, with contributions from Matt Lee, Xin Huang, Craig Peeper, and the numerous other Microsoft engineers who developed the D3DX utility library over the years.
+
+Thanks to Paul Penson for his help with the implementation of ``MemoryStreamOnBlob``.
