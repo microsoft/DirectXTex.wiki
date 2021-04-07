@@ -158,7 +158,9 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
   * _HDR10to709_: Converts an HDR10 signal back to Rec.709 color primaries with linear values.
   * _P3to2020_: Converts from DCI-P3 color primaries to Rec.2020 color primaries.
   * _P3toHDR10_: Converts from DCI-P3 color primaries to Rec.2020, normalizing nits, and applying the ST.2084 curve to create an HDR10 signal.
-
+  * _709toDisplayP3_: Converts from Rec.709 color primaries to Display-P3 (D65 white point)
+  * _DisplayP3to709_: Converts from Display-P3 (D65 white point) to Rec.709 color primaries.
+ 
 **-nits _number_**: Provides a paper-white nits value for the HDR10 conversions above (defaults to 200.0) with an upper limit of 10000.
 
 **-tonemap**: Applies [tonemap operator](http://www.cs.utah.edu/~reinhard/cdrom/) based on maximum luminosity to ensure HDR image data is adjusted to an LDR range.
