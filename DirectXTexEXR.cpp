@@ -3,7 +3,7 @@
 //
 // DirectXTex Auxillary functions for using the OpenEXR library
 //
-// Copyright (c) Microsoft Corporation. All rights reserved.
+// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 //--------------------------------------------------------------------------------------
 
@@ -17,6 +17,7 @@
 #include <cassert>
 #include <exception>
 #include <memory>
+#include <stdexcept>
 #include <string>
 
 //
@@ -54,7 +55,7 @@ static_assert(sizeof(Imf::Rgba) == 8, "Mismatch size");
 using namespace DirectX;
 using PackedVector::XMHALF4;
 
-// Comment out this anonymous namespace if you add the include of DirectXTexP.h above
+// Comment out this first anonymous namespace if you add the include of DirectXTexP.h above
 #ifdef WIN32
 namespace
 {
@@ -132,8 +133,8 @@ namespace
             }
         }
 
-        InputStream(const InputStream &) = delete;
-        InputStream& operator = (const InputStream &) = delete;
+        InputStream(const InputStream&) = delete;
+        InputStream& operator = (const InputStream&) = delete;
 
         bool read(char c[], int n) override
         {
@@ -190,8 +191,8 @@ namespace
         OutputStream(HANDLE hFile, const char fileName[]) :
             OStream(fileName), m_hFile(hFile) {}
 
-        OutputStream(const OutputStream &) = delete;
-        OutputStream& operator = (const OutputStream &) = delete;
+        OutputStream(const OutputStream&) = delete;
+        OutputStream& operator = (const OutputStream&) = delete;
 
         void write(const char c[], int n) override
         {
@@ -339,7 +340,7 @@ HRESULT DirectX::LoadFromEXRFile(const wchar_t* szFile, TexMetadata* metadata, S
     }
 
 #ifdef WIN32
-    char fileName[MAX_PATH];
+    char fileName[MAX_PATH] = {};
     const int result = WideCharToMultiByte(CP_UTF8, 0, szFile, -1, fileName, MAX_PATH, nullptr, nullptr);
     if (result <= 0)
     {
@@ -464,7 +465,7 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
     }
 
 #ifdef WIN32
-    char fileName[MAX_PATH];
+    char fileName[MAX_PATH] = {};
     const int result = WideCharToMultiByte(CP_UTF8, 0, szFile, -1, fileName, MAX_PATH, nullptr, nullptr);
     if (result <= 0)
     {
@@ -474,7 +475,7 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
 #if (_WIN32_WINNT >= _WIN32_WINNT_WIN8)
     ScopedHandle hFile(safe_handle(CreateFile2(szFile, GENERIC_WRITE, 0, CREATE_ALWAYS, nullptr)));
 #else
-    ScopedHandle hFile(safe_handle(CreateFileW(szFile, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, 0, nullptr)));
+    ScopedHandle hFile(safe_handle(CreateFileW(szFile, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr)));
 #endif
     if (!hFile)
     {
@@ -515,7 +516,7 @@ HRESULT DirectX::SaveToEXRFile(const Image& image, const wchar_t* szFile)
             {
                 return /* HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW) */ static_cast<HRESULT>(0x80070216L);
             }
-                       
+
             std::unique_ptr<XMHALF4> temp(new (std::nothrow) XMHALF4[static_cast<size_t>(bytes)]);
             if (!temp)
                 return E_OUTOFMEMORY;
