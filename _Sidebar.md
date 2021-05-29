@@ -5,7 +5,7 @@
 * Windows 8.1
 * Windows 7 Service Pack 1
 * Xbox One
-* Xbox Series S/X
+* Xbox Series X|S
 * Windows Subsystem for Linux
 
 # For Development
