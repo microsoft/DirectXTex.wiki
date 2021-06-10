@@ -10,7 +10,7 @@ DirectXTex sample is a command-line utility analyzing the content of images.
 ```
 texdiag <command> [-r]
     [-if filter] [-tu | -tf] [-dword] [-badtails] [-xlum]
-    [-f format] [-o filename] [-l] [-y]
+    [-f format] [-o filename] [-l] [-y] [-c diffcolor] [-t <float>]
     [-targetx <num>] [-targety <num>]
     [-nologo] [-flist <filename>]
     [-ft <filetype>]
@@ -56,6 +56,10 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 **-l**: Forces the output path & filename to all lower-case. *Windows file system is case-insensitive by default, but some programs like git are case-sensitive*.
 
 **-y**: overwrite existing output file (if any) for ``diff`` command.
+
+**-c _color_**: Provide a 'highlight color' to use for the ``diff`` command. By default, no highlight is used. For example, use ``-c 00FF00`` for a green  highlight where the absolute difference exceeds a threshold.
+
+**-t _float_**: Provides the threshold value in 0..1 for the ``diff`` command to control color highlighting (``-c``). Defaults to 0.25.
 
 **-targetx** _num_, **-targety** _num_: Provides a target pixel location for the ``dumpbc`` command. For ``DDS`` files with mipmap chains it will match the block that maps to the pixel location in subsequently lower mip-levels. By default ``dumpbc`` dumps out all blocks.
 
