@@ -45,7 +45,7 @@ These modules are included in _DirectX Tool Kit_ ([DX11](http://go.microsoft.com
 See [Direct3D 11 Textures and Block Compression](https://walbourn.github.io/direct3d-11-textures-and-block-compression/)
 
 # Xbox
-The **xtexconv** sample also includes some auxiliary platform-specific functionality for Xbox One XDK / Microsoft GDK development, which are visible in the ``xbox`` branch. This includes functions for tiling & de-tiling textures, and a variant ``.DDS`` file reader/writer for storing tiled textures. The *DirectX Tool Kit* includes the XboxDDSTextureLoader [DX11](https://github.com/Microsoft/DirectXTK/wiki/XboxDDSTextureLoader) / [DX12](https://github.com/Microsoft/DirectXTK12/wiki/XboxDDSTextureLoader) for using placement texture creation using this DDS file variant.
+The **xtexconv** sample also includes some auxiliary platform-specific functionality for Xbox One XDK / Microsoft GDKX development, which are visible in the ``xbox`` branch. This includes functions for tiling & de-tiling textures, and a variant ``.DDS`` file reader/writer for storing tiled textures. The *DirectX Tool Kit* includes the XboxDDSTextureLoader [DX11](https://github.com/Microsoft/DirectXTK/wiki/XboxDDSTextureLoader) / [DX12](https://github.com/Microsoft/DirectXTK12/wiki/XboxDDSTextureLoader) for using placement texture creation using this DDS file variant.
 
 # IHV compressors
 The various video independent hardware vendors (IHVs) have their own texture toolsets as well.

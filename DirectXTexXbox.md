@@ -1,8 +1,8 @@
-For Xbox One XDK / Microsoft GDK development, there are a number of Xbox extension functions for rearranging textures for the target hardware offline. This functionality is available with the official samples and hosted in the ``xbox`` branch on GitHub.
+For Xbox One XDK / Microsoft GDKX development, there are a number of Xbox extension functions for rearranging textures for the target hardware offline. This functionality is available with the official samples and hosted in the ``xbox`` branch on GitHub.
 
 > The [xtexconv](https://aka.ms/atgsplxtexconv) sample is a variant of the [[texconv]] command-line tool that uses these extensions.
 
-These extensions are only usable by [Xbox registered developers](https://www.xbox.com/en-US/developers) via the Xbox One XDK / Microsoft GDK.
+These extensions are only usable by [Xbox registered developers](https://www.xbox.com/en-US/developers) via the Xbox One XDK / Microsoft GDKX.
 
 # Header
 
@@ -35,7 +35,7 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
  </tr>
  <tr>
   <td>DirectXTex_GXDK_PC_2019</td>
-  <td>This project is a variant of <i>DirectXTex_Desktop_2019</i> that includes the extensions for PC-hosted content tools for Microsoft GDK development.</td>
+  <td>This project is a variant of <i>DirectXTex_Desktop_2019</i> that includes the extensions for PC-hosted content tools for Microsoft GDKX development.</td>
  </tr>
 </table>
 
@@ -46,7 +46,7 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
  </tr>
  <tr>
   <td>DirectXTex_GXDK_PC_2017</td>
-  <td>This project is a variant of <i>DirectXTex_Desktop_2017</i> that includes the extensions for PC-hosted content tools for Microsoft GDK development.</td>
+  <td>This project is a variant of <i>DirectXTex_Desktop_2017</i> that includes the extensions for PC-hosted content tools for Microsoft GDKX development.</td>
  </tr>
  <tr>
   <td>DirectXTex_XboxOneXDK_2017</td>
