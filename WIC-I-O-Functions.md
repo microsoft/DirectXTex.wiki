@@ -74,7 +74,7 @@ This is a multi-image loading example which can load an array of 2D images.
 ```cpp
 TexMetadata info;
 auto image = std::make_unique<ScratchImage>();
-HRESULT hr = LoadFromDDSFile( L"MULTIFRAME.TIF",
+HRESULT hr = LoadFromWICFile( L"MULTIFRAME.TIF",
                  WIC_FLAGS_ALL_FRAMES, &info, *image );
 if ( FAILED(hr) )
     // error
