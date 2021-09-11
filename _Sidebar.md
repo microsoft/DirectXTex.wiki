@@ -12,7 +12,7 @@
 * Visual Studio 2019
 * Visual Studio 2017
 * clang/LLVM v10, v11, v12
-* GCC 9, 10
+* GCC 9, 10, 11
 
 # Related Projects
 
