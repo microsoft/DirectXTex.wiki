@@ -60,8 +60,13 @@ The various video independent hardware vendors (IHVs) have their own texture too
 * [NVIDIA Texture Tools](https://github.com/castano/nvidia-texture-tools)  
 [NVIDIA Texture Tools for Adobe Photoshop](https://developer.nvidia.com/nvidia-texture-tools-adobe-photoshop)
 
-
 _Note that the NVIDIA tools haven't been updated in some time, and are currently missing support for the DX10 header extension, BC6H, and BC7._
+
+# Support
+
+For questions, consider using [Stack Overflow](https://stackoverflow.com/questions/tagged/directxtk)  with the *directxtk* tag, or the [DirectX Discord Server](https://discord.gg/directx) in the *dx12-developers* or *dx9-dx11-developers* channel.
+
+For bug reports and feature requests, please use GitHub [issues](https://github.com/microsoft/DirectXTK12/issues) in this project.
 
 # Credits
 
