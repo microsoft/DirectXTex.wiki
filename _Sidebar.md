@@ -10,6 +10,7 @@
 * Windows Subsystem for Linux
 
 # For Development
+* Visual Studio 2022
 * Visual Studio 2019
 * Visual Studio 2017
 * clang/LLVM v10, v11, v12
