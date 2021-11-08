@@ -317,7 +317,7 @@ If using *vcpkg C++ Package Manager*, then you add the ``CMAKE_TOOLCHAIN_FILE`` 
 
 The _DirectXTex_ library assumes your binary is linking with the following system libraries:
 
-* ``dxguid.lib``: Provides COM GUID values for ``IID_ID3D11Device``, ``IID_ID3D12Device``, ``IID_ID3D12Resource``, etc.
+* ``dxguid.lib``: Provides COM GUID values for ``IID_ID3D11Device``, ``IID_ID3D12Device``, ``IID_ID3D12Resource``, ``WKPDID_D3DDebugObjectName``, etc.
 * ``windowscodecs.lib`` or ``uuid.lib``: Provides COM GUID values for WIC usage such as ``CLSID_WICImagingFactory``, ``CLSID_WICImagingFactory1``, ``CLSID_WICImagingFactory2``, etc.
 
 # Release Notes
