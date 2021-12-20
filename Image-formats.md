@@ -12,7 +12,7 @@ The ``DDS`` file format is not so much an image format as a "Direct3D resource" 
 
 > Windows 8.x and Windows 10 include a built-in WIC codec which supports ``DDS`` files in DXTn (aka BC1-BC3) format. No other formats are supported.
 
-To aid in debugging, here is a [simple console program](https://github.com/Microsoft/DirectXTex/wiki/ddsdump.cpp) for dumping out the content of a DDS header in a human-readable form. It requires the [dds.h](https://raw.githubusercontent.com/Microsoft/DirectXTex/master/DirectXTex/DDS.h) header in the DirectXTex library to build.
+To aid in debugging, here is a [simple console program](https://github.com/Microsoft/DirectXTex/wiki/ddsdump.cpp) for dumping out the content of a DDS header in a human-readable form. It requires the [dds.h](https://raw.githubusercontent.com/Microsoft/DirectXTex/main/DirectXTex/DDS.h) header in the DirectXTex library to build.
 
 # EXR (OpenEXR)
 The ``EXR`` file format is a high dynamic-range (HDR) image file format developed by Industrial Light & Magic for use in computer imaging applications. This format is implemented by the [OpenEXR](http://openexr.com/) library.
