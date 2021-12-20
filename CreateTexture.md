@@ -128,7 +128,7 @@ Note the data is copied out of the ``image`` into the UPLOAD resource by the tim
 
 Typically you'd add a resource barrier on the command-list for the DEFAULT resource to transition it from the initial ``D3D12_RESOURCE_STATE_COPY_DEST`` state to something like ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE`` for rendering so that when the command-list completes, the texture is ready to use.
 
-> You can obtain the ``d3dx12.h`` header from [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/tree/master/Libraries/D3DX12). It's included in a number of DirectX 12 templates. For Xbox One, the XDK includes a ``d3dx12_x.h`` header.
+> You can obtain the ``d3dx12.h`` header from [GitHub](https://github.com/microsoft/DirectX-Headers/blob/main/include/directx/d3dx12.h). It's included in a number of DirectX 12 templates. For Xbox One, the XDK includes a ``d3dx12_x.h`` header.
 
 # Remark
 
