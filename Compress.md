@@ -95,7 +95,7 @@ This function cannot operate directly on a planar format image. See [[ConvertToS
 
 # Release Notes
 
-The software based encoder for BC6H and BC7 is computationally expensive and can be quite slow. The DirectCompute based encoder which is much faster has been integrated into the DirectXTex library, but the standalone version is also available on [GitHub](https://github.com/walbourn/directx-sdk-samples/tree/master/BC6HBC7EncoderCS).
+The software based encoder for BC6H and BC7 is computationally expensive and can be quite slow. The DirectCompute based encoder which is much faster has been integrated into the DirectXTex library, but the standalone version is also available on [GitHub](https://github.com/walbourn/directx-sdk-samples/tree/main/BC6HBC7EncoderCS).
 
 # Threading
 
