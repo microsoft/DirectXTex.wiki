@@ -56,9 +56,8 @@ High-Quality, Fast DX11 Texture Compression with ISPC [slides](https://www.slide
 
 # 'Fast Block Compression' schemes
 BC1 & BC3 algorithm from "Real-Time DXT Compression" by JMP van Waveren
-[link](http://www.nvidia.com/object/real-time-ycocg-dxt-compression.html) [link](http://software.intel.com/en-us/articles/fast-cpu-dxt-compression)
 
-BC5 algorithm from "Real-Time Normal Map DXT Compression" by JMP van Waveren & Ignacio Castaño [link](http://www.nvidia.com/object/real-time-normal-map-dxt-compression.html)
+BC5 algorithm from "Real-Time Normal Map DXT Compression" by JMP van Waveren & Ignacio Castaño
 
 Fast Block Compress Xbox One sample [link](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/XDKSamples/Graphics/FastBlockCompress)
 
