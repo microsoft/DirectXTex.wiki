@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Compresses an image or set of images to a block-compressed (BC) format.
 
 ## CPU Codec

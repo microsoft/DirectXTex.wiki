@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Returns a WIC GUID for a given file container given a simple enumeration value. This function is optional and you can instead use the WIC container GUID directly instead.
 
 ```cpp

@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Generates mipmaps for a 3D volume texture from a set of images representing the slices.
 
 > This generates mipmaps for 3D dimension textures (a.k.a. volume textures). For 1D and 2D dimension textures, see [[GenerateMipMaps]].

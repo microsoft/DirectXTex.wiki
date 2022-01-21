@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Creates a new image by executing a user-supplied function across an input image.
 
 ```cpp

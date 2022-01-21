@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Computes the mean-squared error for each component based on two input images.
 
 ```cpp

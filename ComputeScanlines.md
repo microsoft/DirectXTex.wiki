@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Returns the number of horizontal scanlines in an image given the DXGI format and pixel height.
 
 ```cpp

@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Returns true if the given texture metadata describes a texture that is supported by the provided Direct3D device.
 
 ```cpp

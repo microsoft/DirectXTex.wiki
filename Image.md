@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 The **Image** class is a structure that defines the system memory image most DirectXTex functions operate on.
 
 ```cpp

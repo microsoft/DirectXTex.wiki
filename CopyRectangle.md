@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Copies a rectangle of pixels from one image to another.
 
 ```cpp

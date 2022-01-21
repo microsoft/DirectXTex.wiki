@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 These functions return properties about known DXGI formats.
 
 ```cpp

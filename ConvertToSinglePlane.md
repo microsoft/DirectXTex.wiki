@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Converts a planar image (such as 4:2:0 or 4:1:1 video format) to a non-planar format (typically 4:2:2 for video formats). Planar formats are not supported by other texture functions, so this routine can be used to convert planar data to a form that other functions will operate on.
 
 ```cpp

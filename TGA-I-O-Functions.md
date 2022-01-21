@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 The [Targa Truvision](http://en.wikipedia.org/wiki/Truevision_TGA) (``.TGA``) format is commonly used as a texture source file format in game development, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
 
 # GetMetadataFromTGAMemory, GetMetadataFromTGAFile

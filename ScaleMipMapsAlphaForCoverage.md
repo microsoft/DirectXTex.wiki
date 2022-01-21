@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Scales mipmap alpha values to preserve alpha coverage based on an alpha test reference value.
 
 > This is intended for use after generating mipimaps with [[GenerateMipMaps]]. It does not support volume mipmaps.
@@ -38,7 +41,7 @@ ScratchImage coverageMipChain;
 hr = coverageMipChain.Initialize(info);
 if (FAILED(hr))
    …
-            
+
 for (size_t item = 0; item < info.arraySize; ++item)
 {
     auto img = mipChain.GetImage(0, item, 0);

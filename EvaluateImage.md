@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Evaluates a user-supplied function across an image.
 
 ```cpp

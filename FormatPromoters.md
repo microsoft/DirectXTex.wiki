@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 These functions are intended to 'promote' a DXGI format with some special property, if there is such a defined type.
 
 ```cpp

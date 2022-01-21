@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 The majority of DirectXTex functions make use of a WIC factory object. This object is normally created on-demand the first time that ``GetWICFactory`` is called.
 
 ```cpp

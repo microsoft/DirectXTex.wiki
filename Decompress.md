@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Decompresses a block-compressed (BC) image or set of BC images.
 
 ```cpp
@@ -29,7 +32,7 @@ _format_: Format to decompress to. If set to ``DXGI_FORMAT_UNKNOWN`` the routine
 | BC4_SNORM | DXGI_FORMAT_R8_SNORM |
 | BC5_UNORM | DXGI_FORMAT_R8G8_UNORM |
 | BC5_SNORM | DXGI_FORMAT_R8G8_SNORM |
-| BC6H | DXGI_FORMAT_R32G32B32A32_FLOAT | 
+| BC6H | DXGI_FORMAT_R32G32B32A32_FLOAT |
 
 # Example
 

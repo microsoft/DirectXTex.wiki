@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Converts a height-map to a normal-map.
 
 ```cpp

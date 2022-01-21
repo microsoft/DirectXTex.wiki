@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 This converts an image to using premultiplied alpha. The format and size are not changed.
 
 Note that the conversion to premultipled alpha is not fully reversible. For example if alpha is 0, then all the color information becomes 0.

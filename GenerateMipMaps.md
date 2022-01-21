@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Generates mipmaps for an image or a set of images.
 
 > This generates mipmaps for 1D and 2D dimension textures. For 3D dimension textures (a.k.a. volume maps), see [[GenerateMipMaps3D]].

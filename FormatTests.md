@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 These functions perform a Boolean test on the given DXGI format.
 
 ```cpp

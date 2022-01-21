@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 The **TexMetadata** structure describes a (potentially complex) image surface.
 
 ```cpp

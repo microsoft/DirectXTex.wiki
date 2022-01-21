@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Resize an image or set of images.
 
 > If given a set of images, the resulting ScratchImage will always have mipLevels of 1 (i.e. any mipmaps from the original are discarded). You can generate mipmaps at the new size using [[GenerateMipMaps]] / [[GenerateMipMaps3D]].

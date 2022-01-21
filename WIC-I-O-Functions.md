@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 These functions use the Windows Imaging Component (WIC) to read or write an image file. There are built-in WIC codecs in Windows for ``.BMP``, ``.PNG``, ``.GIF``, ``.TIFF``, ``.JPEG``, and JPEG-XR / HD Photo images. Some containers (``.GIF`` and ``.TIFF``) can contain multi-frame bitmaps files.
 
 # GetMetadataFromWICMemory, GetMetadataFromWICFile

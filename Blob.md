@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 The **Blob** class is a simple container for binary data, typically used as the result for "save to memory" functions.
 
 # Methods

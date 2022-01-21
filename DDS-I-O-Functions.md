@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 These functions perform file I/O for ``.DDS`` files. These functions support many legacy Direct3D 9 ``.DDS`` files and all Direct3D 10.x/11.x era "DX10" extension ``.DDS`` files
 
 # GetMetadataFromDDSMemory, GetMetadataFromDDSFile

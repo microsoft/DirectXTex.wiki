@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Captures a Direct3D render target and returns an image.
 
 > This function is intended for use with tools or editor programs. For runtime/engine use, we strongly recommend using ScreenGrab [DX11](https://github.com/Microsoft/DirectXTK/wiki/ScreenGrab) / [DX12](https://github.com/Microsoft/DirectXTK12/wiki/ScreenGrab) instead of DirectXTex.

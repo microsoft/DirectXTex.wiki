@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 ```cpp
 enum TEX_FILTER_FLAGS
 ```

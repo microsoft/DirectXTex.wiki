@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 Returns both the row and slice pitch for a given width, height, and DXGI format. It supports a number of flags for overriding the default byte-alignment usually used by ``DDS`` files and Direct3D resources.
 
 ```cpp
