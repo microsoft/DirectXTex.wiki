@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 For Xbox One XDK / Microsoft GDKX development, there are a number of Xbox extension functions for rearranging textures for the target hardware offline. This functionality is available with the official samples and hosted in the ``xbox`` branch on GitHub.
 
 > The [xtexconv](https://aka.ms/atgsplxtexconv) sample is a variant of the [[texconv]] command-line tool that uses these extensions.
