@@ -17,7 +17,7 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/CMake")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/CMake")
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/CMake")
 
-option(BUILD_OPENEXR "Build EXR helper header" ON)
+option(BUILD_OPENEXR "Build EXR helper header" OFF)
 
 if(BUILD_OPENEXR)
     # vcpkg install openexr
