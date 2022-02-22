@@ -19,11 +19,6 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/CMake")
 
 option(BUILD_OPENEXR "Build EXR helper header" OFF)
 
-if(BUILD_OPENEXR)
-    # vcpkg install openexr
-    include(D:/Projects/vcpkg/scripts/buildsystems/vcpkg.cmake)
-endif()
-
 if(MSVC)
     # Use max Warning Level 
     string(REPLACE "/W3 " "/Wall " CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS})
@@ -69,7 +64,7 @@ if ( CMAKE_CXX_COMPILER_ID MATCHES "Clang" )
 
     if(BUILD_OPENEXR)
         set(WarningsLib "-Wpedantic" "-Wextra" "-Wno-c++98-compat" "-Wno-c++98-compat-pedantic")
-        target_compile_options(directxtexexr PRIVATE ${WarningsLib})
+        target_compile_options(directxtexexr PRIVATE ${WarningsLib} "-Wno-suggest-destructor-override" "-Wno-suggest-override")
     endif()
 endif()
 if ( CMAKE_CXX_COMPILER_ID MATCHES "MSVC" )
