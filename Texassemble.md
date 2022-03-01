@@ -144,3 +144,6 @@ Partial cubemaps (where less than 6 faces are specified) are not supported by Di
 Support for [OpenEXR](http://www.openexr.com/) (``EXR``) can be added to the *texassemble* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library.
 
 The texassemble tool supports any additional installed WIC codec. For example, if you install the [HEIF WIC Codec](https://aka.ms/heif), the tool can successfully read ``.HEIF`` or ``.HEIC`` images. This WIC codec does not support writing these files formats, so texassemble cannot output them.
+
+The Google ``.WEBP`` format can also be read by installing the [WEBP WIC Codec](https://www.microsoft.com/en-us/p/webp-image-extensions/9pg2dk419drg).
+
