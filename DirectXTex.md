@@ -87,6 +87,8 @@ These functions use the [Windows Imaging Component](https://docs.microsoft.com/e
 * [[SaveToWICMemory|WIC I/O Functions]] - Creates a WIC-supported file in memory
 * [[SaveToWICFile|WIC I/O Functions]] - Creates a WIC-supported file on disk
 
+> These functions also work with additional installed codecs. For example, you can read HEIF files if you install the [HEIF WIC Codec](https://aka.ms/heif), but this only supports reading so the save functions can't write these files.
+
 ## Texture Functions
 Functions for doing texture processing based on DirectXTex data typically loaded from a WIC or ``TGA`` image file and then written to a ``.DDS`` file.
 
