@@ -307,9 +307,18 @@ find_package(directxtex CONFIG REQUIRED)
 target_link_libraries(foo Microsoft::DirectXTex)
 ```
 
-If using *vcpkg C++ Package Manager*, then you add the ``CMAKE_TOOLCHAIN_FILE`` path to ``vcpkg\scripts\buildsystems\vcpkg.cmake``. If not using *vcpkg*, you need to provide a per-configuration path to the installed location in the ``directxtex_DIR`` variable. Otherwise the ``find_package`` will fail.
+If using ``CMakePresets.json`` set the environment variable ``VCPKG_ROOT`` and add:
 
-![vcpkg toolchain setting](https://github.com/Microsoft/DirectXTex/wiki/images/cmakevcpkg.png)
+```
+"cacheVariables": {
+  CMAKE_TOOLCHAIN_FILE": {
+    value": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+    "type": "FILEPATH"
+  }
+},
+```
+
+If not using **vcpkg**, you have to provide a per-configuration path to the individual installed package in the ``directxtex_DIR`` variable. Otherwise the ``find_package`` will fail.
 
 ## Extensions
 
