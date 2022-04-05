@@ -92,7 +92,9 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-pow2**: Fits each texture to a power-of-2 for width & height, minimizing changes to the aspect ratio. The maximum size for a dimension is based on the ``-fl`` switch (defaults to 16384).
 
-**-nmap**: flags Indicates conversion from a height-map to a normal-map. The flags is a combination of one or more of the following, and must have one of r, g, b, a, or l: r Use the red channel of the input as the height
+**-nmap**: flags Indicates conversion from a height-map to a normal-map. The flags is a combination of one or more of the following, and must have one of r, g, b, a, or l:
+
+ * **r**: Use the red channel of the input as the height
  * **g**: Use the green channel of the input as the height
  * **b**: Use the blue channel of the input as the height
  * **a**: Use the alpha channel of the input as the height
@@ -104,6 +106,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
  * **o**: Compute a rough occlusion term and encode it into the alpha channel of the output.
 
 **-nmapamp _number_**: Indicates an amplitude for the normal map, which defaults to 1.
+
+> Remember that the output format defaults to the input format, so be sure to use ``-f`` if you want a different output format.
 
 **-tu**: DDS files with TYPELESS formats are treated as UNORM    
 **-tf**: DDS files with TYPELESS formats are treated as FLOAT
