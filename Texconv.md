@@ -107,7 +107,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-nmapamp _number_**: Indicates an amplitude for the normal map, which defaults to 1.
 
-> Remember that the output format defaults to the input format, so be sure to use ``-f`` if you want a different output format.
+> Remember that the output format defaults to the input format, so be sure to use ``-f`` if you want a different output format. See [[ComputeNormalMap]] for more information.
 
 **-tu**: DDS files with TYPELESS formats are treated as UNORM    
 **-tf**: DDS files with TYPELESS formats are treated as FLOAT
