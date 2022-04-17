@@ -91,7 +91,7 @@ if ( FAILED(hr) )
 
 * ``DDS_FLAGS_LEGACY_DWORD`` is used for loading some legacy Direct3D 8 era 24bpp ``.DDS`` files that use the non-standard DWORD alignment instead of BYTE. There's no reliable way to determine this from the file, so this requires trial-and-error.
 
-* ``DDS_FLAGS_NO_LEGACY_EXPANSION`` - By default the loader will expand many legacy Direct3D 9 ``.DDS`` files to supported formats. The use of this flag prevents expansions that increase the size of the pixels, and will return a failure instead.
+* ``DDS_FLAGS_NO_LEGACY_EXPANSION`` - By default the loader will expand many legacy Direct3D 9 ``.DDS`` files to supported formats. The use of this flag prevents expansions that increase the size of the pixels, and will return a failure instead if expansion would be required.
 
 * ``DDS_FLAGS_NO_R10B10G10A2_FIXUP`` - By default, the loader uses a work-around for a long-standing issue with the D3DX ``DDS`` file format which reverses the RGB bit-masks for 10:10:10:2 formats. If this flag is used, then the loader instead assumes such data was written 'correctly'. See [this blog post](https://walbourn.github.io/dds-update-and-1010102-problems/) for more information.
 
@@ -117,16 +117,8 @@ By default, DDS format content that maps directly to a DXGI format is returned a
 | D3DFMT | DXGI |
 |--------|------|
 | D3DFMT_A8B8G8R8 | DXGI_FORMAT_R8G8B8A8_UNORM |
-| D3DFMT_A8R8G8B8 | DXGI_FORMAT_B8G8R8A8_UNORM |
-| D3DFMT_X8R8G8B8 | DXGI_FORMAT_B8G8R8X8_UNORM |
 | D3DFMT_A2B10G10R10[*](https://walbourn.github.io/dds-update-and-1010102-problems/) | DXGI_FORMAT_R10G10B10A2_UNORM |
 | D3DFMT_G16R16 | DXGI_FORMAT_R16G16_UNORM |
-| D3DFMT_A1R5G5B5 | DXGI_FORMAT_B5G5R5A1_UNORM |
-| D3DFMT_R5G6B5 | DXGI_FORMAT_B5G6R5_UNORM |
-| D3DFMT_A4R4G4B4 | DXGI_FORMAT_B4G4R4A4_UNORM |
-| D3DFMT_A8L8 | DXGI_FORMAT_R8G8_UNORM |
-| D3DFMT_L16 | DXGI_FORMAT_R16_UNORM |
-| D3DFMT_L8 | DXGI_FORMAT_R8_UNORM |
 | D3DFMT_A8 | DXGI_FORMAT_A8_UNORM |
 | D3DFMT_Q8W8V8U8 | DXGI_FORMAT_R8G8B8A8_SNORM |
 | D3DFMT_V16U16 | DXGI_FORMAT_R16G16_SNORM |
@@ -152,6 +144,23 @@ By default, DDS format content that maps directly to a DXGI format is returned a
 | D3DFMT_G32R32F | DXGI_FORMAT_R32G32_FLOAT |
 | D3DFMT_A32B32G32R32F | DXGI_FORMAT_R32G32B32A32_FLOAT |
 | "DX10" | DDS_HEADER_DXT10.dxgiFormat |
+
+| D3DFMT | DXGI | DDS_FLAGS_FORCE_RGB |
+|--------|------|------|
+| D3DFMT_A8R8G8B8 | DXGI_FORMAT_B8G8R8A8_UNORM | DXGI_FORMAT_R8G8B8A8_UNORM |
+| D3DFMT_X8R8G8B8 | DXGI_FORMAT_B8G8R8X8_UNORM | DXGI_FORMAT_R8G8B8A8_UNORM |
+
+| D3DFMT | DXGI | DDS_FLAGS_EXPAND_LUMINANCE |
+|--------|------|------|
+| D3DFMT_A8L8 | DXGI_FORMAT_R8G8_UNORM | DXGI_FORMAT_R8G8B8A8_UNORM |
+| D3DFMT_L16 | DXGI_FORMAT_R16_UNORM | DXGI_FORMAT_R16G16B16A16_UNORM |
+| D3DFMT_L8 | DXGI_FORMAT_R8_UNORM | DXGI_FORMAT_R8G8B8A8_UNORM |
+
+| D3DFMT | DXGI | DDS_FLAGS_NO_16BPP |
+|--------|------|------|
+| D3DFMT_A1R5G5B5 | DXGI_FORMAT_B5G5R5A1_UNORM | DXGI_FORMAT_R8G8B8A8_UNORM |
+| D3DFMT_R5G6B5 | DXGI_FORMAT_B5G6R5_UNORM | DXGI_FORMAT_R8G8B8A8_UNORM |
+| D3DFMT_A4R4G4B4 | DXGI_FORMAT_B4G4R4A4_UNORM | DXGI_FORMAT_R8G8B8A8_UNORM |
 
 > The 'DX10' header is not supported by D3DX9, older Direct3D 9 era texture tools, or the legacy DirectX SDK ``DXTex.exe`` tool. Therefore, the default behavior for writing is to prefer to use 'legacy' DirectDraw pixel formats when possible.
 
