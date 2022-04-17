@@ -93,7 +93,7 @@ if ( FAILED(hr) )
 
 * ``DDS_FLAGS_NO_LEGACY_EXPANSION`` - By default the loader will expand many legacy Direct3D 9 ``.DDS`` files to supported formats. The use of this flag prevents expansions that increase the size of the pixels, and will return a failure instead.
 
-* ``DDS_FLAGS_NO_R10B10G10A2_FIXUP`` - By default, the loader uses a work-around for a long-standing issue with the D3DX ``DDS`` file format which reverses the RGB bit-masks for 10:10:10:2 formats. If this flag is used, then the loader instead assumes such data was written 'correctly'.
+* ``DDS_FLAGS_NO_R10B10G10A2_FIXUP`` - By default, the loader uses a work-around for a long-standing issue with the D3DX ``DDS`` file format which reverses the RGB bit-masks for 10:10:10:2 formats. If this flag is used, then the loader instead assumes such data was written 'correctly'. See [this blog post](https://walbourn.github.io/dds-update-and-1010102-problems/) for more information.
 
 * ``DDS_FLAGS_FORCE_RGB`` - By default we map many BGR formats directly to DXGI 1.1 formats. Use of this flag forces the use of DXGI 1.0 RGB formats instead for improved Direct3D 10.0/Windows Vista RTM/WDDM 1.0 driver support.
 
