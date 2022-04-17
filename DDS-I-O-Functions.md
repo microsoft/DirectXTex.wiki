@@ -112,9 +112,65 @@ if ( FAILED(hr) )
 * ``DDS_FLAGS_ALLOW_LARGE_FILES`` - When reading ``DDS`` files, the codec will check if the sizes exceed known Direct3D hardware limitations (larger than 16k texture dimension for example) and return a failure if the resource is too large to be supported. For tools scenarios expected to process large images on the CPU (likely using x64 native memory sizes), you can use this flag to skip the additional bounds checks. Even with this enabled, however, the ``DDS`` file format is limited to 4 GB.
 
 # Remarks
-Many older Direct3D 9 formats that do not directly map to DXGI formats are converted at load-time. For example, ``D3DFMT_R8G8B8`` is always converted to ``DXGI_FORMAT_R8G8B8A8_UNORM`` since there is no 24bpp DXGI format.
+By default, DDS format content that maps directly to a DXGI format is returned as such.
 
-The 'DX10' header is not supported by D3DX9, older Direct3D 9 era texture tools, or the legacy DirectX SDK ``DXTex.exe`` tool. Therefore, the default behavior is to prefer to use 'legacy' DirectDraw pixel formats when possible.
+| D3DFMT | DXGI |
+|--------|------|
+| D3DFMT_A8B8G8R8 | DXGI_FORMAT_R8G8B8A8_UNORM |
+| D3DFMT_A8R8G8B8 | DXGI_FORMAT_B8G8R8A8_UNORM |
+| D3DFMT_X8R8G8B8 | DXGI_FORMAT_B8G8R8X8_UNORM |
+| D3DFMT_A2B10G10R10[*](https://walbourn.github.io/dds-update-and-1010102-problems/) | DXGI_FORMAT_R10G10B10A2_UNORM |
+| D3DFMT_G16R16 | DXGI_FORMAT_R16G16_UNORM |
+| D3DFMT_A1R5G5B5 | DXGI_FORMAT_B5G5R5A1_UNORM |
+| D3DFMT_R5G6B5 | DXGI_FORMAT_B5G6R5_UNORM |
+| D3DFMT_A4R4G4B4 | DXGI_FORMAT_B4G4R4A4_UNORM |
+| D3DFMT_A8L8 | DXGI_FORMAT_R8G8_UNORM |
+| D3DFMT_L16 | DXGI_FORMAT_R16_UNORM |
+| D3DFMT_L8 | DXGI_FORMAT_R8_UNORM |
+| D3DFMT_A8 | DXGI_FORMAT_A8_UNORM |
+| D3DFMT_Q8W8V8U8 | DXGI_FORMAT_R8G8B8A8_SNORM |
+| D3DFMT_V16U16 | DXGI_FORMAT_R16G16_SNORM |
+| D3DFMT_V8U8 | DXGI_FORMAT_R8G8_SNORM |
+| "DXT1" | DXGI_FORMAT_BC1_UNORM |
+| "DXT2" | DXGI_FORMAT_BC2_UNORM + TEX_ALPHA_MODE_PREMULTIPLIED |
+| "DXT3" | DXGI_FORMAT_BC2_UNORM |
+| "DXT4" | DXGI_FORMAT_BC3_UNORM + TEX_ALPHA_MODE_PREMULTIPLIED |
+| "DXT5" | DXGI_FORMAT_BC3_UNORM |
+| "ATI1"<br />"BC4U" | DXGI_FORMAT_BC4_UNORM |
+| "BC4S" | DXGI_FORMAT_BC4_SNORM |
+| "ATI2"<br />"BC5U" | DXGI_FORMAT_BC5_UNORM |
+| "BC5S" | DXGI_FORMAT_BC5_SNORM |
+| "RGBG" | DXGI_FORMAT_R8G8_B8G8_UNORM |
+| "GRGB" | DXGI_FORMAT_G8R8_G8B8_UNORM |
+| "YUY2" | DXGI_FORMAT_YUY2 |
+| D3DFMT_A16B16G16R16 | DXGI_FORMAT_R16G16B16A16_UNORM |
+| D3DFMT_Q16W16V16U16 | DXGI_FORMAT_R16G16B16A16_SNORM |
+| D3DFMT_R16F | DXGI_FORMAT_R16_FLOAT |
+| D3DFMT_G16R16F | DXGI_FORMAT_R16G16_FLOAT |
+| D3DFMT_A16B16G16R16F | DXGI_FORMAT_R16G16B16A16_FLOAT |
+| D3DFMT_R32F | DXGI_FORMAT_R32_FLOAT |
+| D3DFMT_G32R32F | DXGI_FORMAT_R32G32_FLOAT |
+| D3DFMT_A32B32G32R32F | DXGI_FORMAT_R32G32B32A32_FLOAT |
+| "DX10" | DDS_HEADER_DXT10.dxgiFormat |
+
+> The 'DX10' header is not supported by D3DX9, older Direct3D 9 era texture tools, or the legacy DirectX SDK ``DXTex.exe`` tool. Therefore, the default behavior for writing is to prefer to use 'legacy' DirectDraw pixel formats when possible.
+
+Many older Direct3D 9 formats that do not directly map to DXGI formats are converted at load-time.
+
+| D3DFMT | Conversion |
+|--------|-------|
+| D3DFMT_R8G8B8 | DXGI_FORMAT_R8G8B8A8_UNORM (&alpha;=1)|
+| D3DFMT_X8B8G8R8 | DXGI_FORMAT_R8G8B8A8_UNORM (&alpha;=1) |
+| D3DFMT_A2R10G10B10[*](https://walbourn.github.io/dds-update-and-1010102-problems/) | DXGI_FORMAT_R10G10B10A2_UNORM |
+| D3DFMT_X1R5G5B5 | DXGI_FORMAT_B5G5R5A1_UNORM |
+| D3DFMT_A8R3G3B2 | DXGI_FORMAT_R8G8B8A8_UNORM |
+| D3DFMT_R3G3B2 | DXGI_FORMAT_R8G8B8A8_UNORM (&alpha;=1) |
+| D3DFMT_P8 | DXGI_FORMAT_R8G8B8A8_UNORM (&alpha;=1) |
+| D3DFMT_A8P8 | DXGI_FORMAT_R8G8B8A8_UNORM |
+| D3DFMT_A4L4 | DXGI_FORMAT_B4G4R4A4_UNORM |
+| D3DFMT_UYVY | DXGI_FORMAT_YUY2 |
+
+> There's no DXGI format equivalent or obvious conversion for ``D3DFMT_CxV8U8``, ``D3DFMT_L6V5U5``, ``D3DFMT_X8L8V8U8``, or ``D3DFMT_A2W10V10U10``.
 
 Note that for Direct3D 11.1 video formats, only ``DXGI_FORMAT_YUY2`` is supported by Direct3D 9. Legacy ``DDS`` files containing FourCC "UYVY" are converted to YUY2 at load-time.
 
