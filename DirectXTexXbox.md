@@ -38,7 +38,7 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
  </tr>
  <tr>
   <td>DirectXTex_GXDK_PC_2022</td>
-  <td>This project is a variant of <i>DirectXTex_Desktop_2019</i> that includes the extensions for PC-hosted content tools for Microsoft GDKX development.</td>
+  <td>This project is a variant of <i>DirectXTex_Desktop_2022</i> that includes the extensions for PC-hosted content tools for Microsoft GDKX development.</td>
  </tr>
 </table>
 
