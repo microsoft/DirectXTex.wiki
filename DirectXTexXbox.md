@@ -33,6 +33,17 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
 
 <table>
  <tr>
+  <td>DirectXTex_GDK_2022</td>
+  <td>For the Gaming.Xbox.*.x64 platforms, this project includes the extension functions.</td>
+ </tr>
+ <tr>
+  <td>DirectXTex_GXDK_PC_2022</td>
+  <td>This project is a variant of <i>DirectXTex_Desktop_2019</i> that includes the extensions for PC-hosted content tools for Microsoft GDKX development.</td>
+ </tr>
+</table>
+
+<table>
+ <tr>
   <td>DirectXTex_GDK_2019</td>
   <td>For the Gaming.Xbox.*.x64 platforms, this project includes the extension functions.</td>
  </tr>
@@ -43,14 +54,6 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
 </table>
 
 <table>
- <tr>
-  <td>DirectXTex_GDK_2017</td>
-  <td>For the Gaming.Xbox.*.x64 platforms, this project includes the extension functions.</td>
- </tr>
- <tr>
-  <td>DirectXTex_GXDK_PC_2017</td>
-  <td>This project is a variant of <i>DirectXTex_Desktop_2017</i> that includes the extensions for PC-hosted content tools for Microsoft GDKX development.</td>
- </tr>
  <tr>
   <td>DirectXTex_XboxOneXDK_2017</td>
   <td>For the Durango platform, this project includes the extension fucntions.</td>
