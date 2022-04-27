@@ -20,8 +20,8 @@ This selects the filtering mode used for resizing and mipmap generation. In most
 
 # Dithering
 This selects the use of dithering for format conversions. By default it uses no dithering.
-* ``TEX_FILTER_DITHER`` 4x4 [ordered dithering](https://en.wikipedia.org/wiki/Ordered_dithering)
-* ``TEX_FILTER_DITHER_DIFFUSION`` Error-diffusion dithering (aka [Floyd–Steinberg dithering](http://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering))
+* ``TEX_FILTER_DITHER`` 4x4 [ordered dithering](https://wikipedia.org/wiki/Ordered_dithering)
+* ``TEX_FILTER_DITHER_DIFFUSION`` Error-diffusion dithering (aka [Floyd–Steinberg dithering](http://wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering))
 
 # Wrap mode
 This controls how edge pixels are filtered. It defaults to CLAMP which is the only one supported by the WIC code paths. These have no impact on POINT or BOX filtering methods.
@@ -41,7 +41,7 @@ This controls color space transformation for conversions.
 * ``TEX_FILTER_SRGB_OUT`` Indicates the output format is the sRGB format. This is implied if using a ``DXGI_FORMAT_*_SRGB`` format
 * ``TEX_FILTER_SRGB`` This is the same as setting both ``TEX_FILTER_SRGB_IN``  and ``TEX_FILTER_SRGB_OUT``
 
-_The [sRGB color space](http://en.wikipedia.org/wiki/SRGB) overall is approximately equivalent to gamma 2.2. It's actually linear below a threshold, and gamma 2.4 beyond that._
+_The [sRGB color space](http://wikipedia.org/wiki/SRGB) overall is approximately equivalent to gamma 2.2. It's actually linear below a threshold, and gamma 2.4 beyond that._
 
 # WIC usage
 When both WIC-based and non-WIC based codepaths are in place, these flags can influence the standard logic choice. These are primarily used for testing and debugging purposes.

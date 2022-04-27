@@ -29,20 +29,20 @@ Gamefest 2010 - [Block Compression Smorgasbord](http://download.microsoft.com/do
 [The DDS File Format Lives](https://walbourn.github.io/the-dds-file-format-lives/)
 
 # Microsoft Docs
-[DDS Programmer's Guide](https://docs.microsoft.com/en-us/windows/desktop/direct3ddds/dx-graphics-dds-pguide)
+[DDS Programmer's Guide](https://docs.microsoft.com/windows/win32/direct3ddds/dx-graphics-dds-pguide)
 
-[Compressed Texture Resources (Direct3D 9)](https://docs.microsoft.com/en-us/windows/desktop/direct3d9/compressed-texture-resources)
+[Compressed Texture Resources (Direct3D 9)](https://docs.microsoft.com/windows/win32/direct3d9/compressed-texture-resources)
 
-[Block Compression (Direct3D 10)](https://docs.microsoft.com/en-us/windows/desktop/direct3d10/d3d10-graphics-programming-guide-resources-block-compression)
+[Block Compression (Direct3D 10)](https://docs.microsoft.com/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression)
 
-[Texture Block Compression in Direct3D 11](https://docs.microsoft.com/en-us/windows/desktop/direct3d11/texture-block-compression-in-direct3d-11)
+[Texture Block Compression in Direct3D 11](https://docs.microsoft.com/windows/win32/direct3d11/texture-block-compression-in-direct3d-11)
 
 # Block compression
 [Understanding BCn Texture Compression Formats](http://www.reedbeta.com/blog/2012/02/12/understanding-bcn-texture-compression-formats/)
 
-[BC1, BC2, and BC3 use the S3 Texture Compression (S3TC) algorithm](http://en.wikipedia.org/wiki/S3_Texture_Compression)
+[BC1, BC2, and BC3 use the S3 Texture Compression (S3TC) algorithm](http://wikipedia.org/wiki/S3_Texture_Compression)
 
-[BC4 is the 3Dc+ algorithm, BC5 is 3Dc algorithm originally developed by ATI](http://en.wikipedia.org/wiki/3Dc)
+[BC4 is the 3Dc+ algorithm, BC5 is 3Dc algorithm originally developed by ATI](http://wikipedia.org/wiki/3Dc)
 
 [BC6H and BC7 use the BPTC algorithm originally developed by NVIDIA](http://developer.download.nvidia.com/opengl/specs/GL_ARB_texture_compression_bptc.txt)
 
@@ -66,7 +66,7 @@ Fast Block Compress Xbox One sample [link](https://github.com/microsoft/Xbox-ATG
 "Real-Time BC6H Compression on GPU" by Narkowicz (GDC2016) [link](https://knarkowicz.files.wordpress.com/2016/03/knarkowicz_realtime_bc6h_gdc_2016.pdf) [source](https://github.com/knarkowicz/GPURealTimeBC6H)
 
 # Gamma correct rendering
-[Gamma correction](http://en.wikipedia.org/wiki/Gamma_correction)
+[Gamma correction](http://wikipedia.org/wiki/Gamma_correction)
 
 [Linear-Space Lighting (i.e. Gamma)](http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/)
 

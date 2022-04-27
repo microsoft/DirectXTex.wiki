@@ -185,7 +185,7 @@ Note that for Direct3D 11.1 video formats, only ``DXGI_FORMAT_YUY2`` is supporte
 
 # Windows Store apps
 
-[File access and permissions (Windows Runtime apps)](https://docs.microsoft.com/en-us/windows/uwp/files/file-access-permissions)
+[File access and permissions (Windows Runtime apps)](https://docs.microsoft.com/windows/uwp/files/file-access-permissions)
 
 ## Load
 If you wish to load a texture from a file that is specified by the user from a WinRT picker, you will need to copy the file locally to a temporary location before you can use LoadFromDDSFile on it. This is because you either won't have file access rights to the user's file location, or the StorageFile is actually not a local file system path (i.e. it's a URL).
@@ -228,4 +228,4 @@ auto folder = Windows::Storage::ApplicationData::Current->TemporaryFolder;
 
 [The DDS File Format Lives](https://walbourn.github.io/the-dds-file-format-lives/)
 
-[DDS Programmer's Guide](https://docs.microsoft.com/en-us/windows/desktop/direct3ddds/dx-graphics-dds-pguide)
+[DDS Programmer's Guide](https://docs.microsoft.com/windows/win32/direct3ddds/dx-graphics-dds-pguide)

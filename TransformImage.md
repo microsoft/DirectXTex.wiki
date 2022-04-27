@@ -26,7 +26,7 @@ HRESULT TransformImage(
 _pixelFunc_: A callback function to invoke for each scanline of the image which outputs the new scanline.
 
 # Example
-This function performs a colorkey or [chromakey](https://en.wikipedia.org/wiki/Chroma_key) transformation setting alpha to 0 (transparent) wherever the color is found and 1 (opaque) otherwise.
+This function performs a colorkey or [chromakey](https://wikipedia.org/wiki/Chroma_key) transformation setting alpha to 0 (transparent) wherever the color is found and 1 (opaque) otherwise.
 
 ```cpp
 ScratchImage result;
