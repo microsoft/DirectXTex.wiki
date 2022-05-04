@@ -151,10 +151,12 @@ namespace
             switch (header->bV5CSType)
             {
             case LCS_CALIBRATED_RGB:        wprintf(L"LCS_CALIBRATED_RGB\n"); break;
+        #ifndef __MINGW32__
             case LCS_sRGB:                  wprintf(L"LCS_sRGB\n"); break;
             case LCS_WINDOWS_COLOR_SPACE:   wprintf(L"LCS_WINDOWS_COLOR_SPACE\n"); break;
             case PROFILE_LINKED:            wprintf(L"PROFILE_LINKED\n"); break;
             case PROFILE_EMBEDDED:          wprintf(L"PROFILE_EMBEDDED\n"); break;
+        #endif
             default:
                 wprintf(L"%lu color space type\n", header->bV5CSType);
                 break;

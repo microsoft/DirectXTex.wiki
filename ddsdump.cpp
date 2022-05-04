@@ -443,7 +443,9 @@ namespace
 
                 SURFACE_FLAGS(DDSCAPS_RESERVED1, L"RESERVED1! ")
                 SURFACE_FLAGS(DDSCAPS_RESERVED2, L"RESERVED2! ")
+            #ifndef __MINGW32__
                 SURFACE_FLAGS(DDSCAPS_RESERVED3, L"RESERVED3! ")
+            #endif
 
                 wprintf(L"\n");
             }
@@ -484,7 +486,9 @@ namespace
                 CUBEMAP_FLAGS(DDSCAPS2_RESERVED1, L"RESERVED1! ")
                 CUBEMAP_FLAGS(DDSCAPS2_RESERVED2, L"RESERVED2! ")
                 CUBEMAP_FLAGS(DDSCAPS2_RESERVED3, L"RESERVED3! ")
+            #ifndef __MINGW32__
                 CUBEMAP_FLAGS(DDSCAPS2_RESERVED4, L"RESERVED4! ")
+            #endif
 
                 wprintf(L"\n");
             }
