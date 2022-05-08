@@ -36,6 +36,10 @@ bool IsSRGB(DXGI_FORMAT fmt);
 ```
 
 ```cpp
+bool IsBGR(DXGI_FORMAT fmt);
+```
+
+```cpp
 bool IsTypeless(DXGI_FORMAT fmt, bool partialTypeless = true);
 ```
 
