@@ -140,6 +140,7 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 * [[IsPalettized|FormatTests]] - Returns true if the DXGI format is a paletted format (only legacy Direct3D 11.1 video formats are paletted).
 * [[IsDepthStencil|FormatTests]] - Returns true if the DXGI format is for use with depth/stencil resources.
 * [[IsSRGB|FormatTests]] - Returns true if the DXGI format is an sRGB format.
+* [[IsBGR|FormatTests]] - Returns true if the DXGI format is a BGR (as opposed to RGB) format.
 * [[IsTypeless|FormatTests]] - Returns true if the DXGI format is a 'typeless' format. If partialTypeless is 'true' (the default) then formats with both typeless and typed content return true. If partialTypeless is 'false', then the mixed DXGI types (such as ``DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS``) will return false instead.
 
 ### DXGI format properties
