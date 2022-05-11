@@ -327,6 +327,7 @@ The _DirectXTex_ library assumes your binary is linking with the following syste
 
 * ``dxguid.lib``: Provides COM GUID values for ``IID_ID3D11Device``, ``IID_ID3D12Device``, ``IID_ID3D12Resource``, ``WKPDID_D3DDebugObjectName``, etc.
 * ``windowscodecs.lib`` or ``uuid.lib``: Provides COM GUID values for WIC usage such as ``CLSID_WICImagingFactory``, ``CLSID_WICImagingFactory1``, ``CLSID_WICImagingFactory2``, etc.
+* For Win32 desktop applications, ``ole32.lib``: Provides ``CoCreateInstance``. For other platforms, this export is in the umbrella library (``WindowsApps.lib``, ``onecore.lib``, etc.).
 
 # Release Notes
 * The alpha mode specification for ``DDS`` files was updated between the March 2013 and April 2013 releases. Any ``DDS`` files created using the ``DDS_FLAGS_FORCE_DX10_EXT_MISC2`` flag or the [[texconv]] ``-dx10`` switch using the March 2013 release should be refreshed.
