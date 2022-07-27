@@ -8,6 +8,10 @@ DXGI_FORMAT MakeSRGB(DXGI_FORMAT fmt);
 ```
 
 ```cpp
+DXGI_FORMAT MakeLinear(DXGI_FORMAT fmt);
+```
+
+```cpp
 DXGI_FORMAT MakeTypeless(DXGI_FORMAT fmt);
 ```
 
