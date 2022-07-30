@@ -70,6 +70,8 @@ if ( SUCCEEDED(hr) )
 
 # Remark
 
+The  ``CREATETEX_SRGB`` flag provides an option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format. This will force the resource format be one of the of ``DXGI_FORMAT_*_SRGB`` formats if it exist. Note that no pixel data conversion takes place. The ``CREATETEX_IGNORE_SRGB`` flag does the opposite; it will force the resource format to not have the ``_*_SRGB`` version.
+
 This function does not provide support for auto-gen mipmaps (the runtime/engine loaders can support this) because the assumption is if you need mipmaps with DirectTex you will call [[GenerateMipMaps]] or [[GenerateMipMaps3D]]
 
 > See DirectX Tool Kit for DirectX 12's [DirectXHelpers](https://github.com/Microsoft/DirectXTK12/wiki/DirectXHelpers) header for a ``CreateShaderResourceView`` descriptor helper
