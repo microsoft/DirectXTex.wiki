@@ -17,7 +17,7 @@ HRESULT CreateTextureEx(
     const Image* srcImages, _In_ size_t nimages, const TexMetadata& metadata,
     D3D11_USAGE usage, unsigned int bindFlags,
     unsigned int cpuAccessFlags, unsigned int miscFlags,
-    bool forceSRGB,
+    CREATETEX_FLAGS flags,
     ID3D11Resource** ppResource );
 ```
 
@@ -30,7 +30,7 @@ HRESULT CreateTexture(
 
 HRESULT CreateTextureEx(
     ID3D12Device* pDevice, const TexMetadata& metadata,
-    D3D12_RESOURCE_FLAGS resFlags, bool forceSRGB,
+    D3D12_RESOURCE_FLAGS resFlags, CREATETEX_FLAGS flags,
     ID3D12Resource** ppResource );
 
 HRESULT PrepareUpload(
@@ -49,7 +49,7 @@ HRESULT PrepareUpload(
 
 * _miscFlags_: The non-Ex version of this function assumes this is 0.
 
-* _forceSRGB_: This is for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format.
+* _loadFlags_: Values here are ``CREATETEX_DEFAULT``, ``CREATETEX_FORCE_SRGB``, and ``CREATETEX_IGNORE_SRGB``.
 
 # Example
 
