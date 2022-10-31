@@ -38,7 +38,7 @@ The file-name parameter indicates the file(s) to use to create the assembled ima
 
 **h-strip**, **v-strip**: Creates a horizontal/vertical strip image from an input cubemap ``dds`` file
 
-![Cubemap image layouts](https://docs.unity3d.com/ja/current/uploads/Textures/CubeLayout6Faces.png)
+![Cubemap image layouts](https://docs.unity3d.com/uploads/Textures/CubeLayout6Faces1.png)
 
 **array-strip**: Creates a horizontal strip image from an input 1D/2D array ``dds`` file.
 
