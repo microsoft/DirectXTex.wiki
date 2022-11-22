@@ -12,9 +12,9 @@
 # For Development
 * Visual Studio 2022
 * Visual Studio 2019
-* clang/LLVM v11, v12, v13
+* clang/LLVM v12 - v15
 * GCC 9, 10, 11
-* MinGW 11
+* MinGW 12.2
 
 # Related Projects
 
