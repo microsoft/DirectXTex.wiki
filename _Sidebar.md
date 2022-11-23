@@ -15,6 +15,7 @@
 * clang/LLVM v12 - v15
 * GCC 9, 10, 11
 * MinGW 12.2
+* CMake 3.20
 
 # Related Projects
 
