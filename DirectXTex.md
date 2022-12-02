@@ -293,7 +293,7 @@ For [Windows Subsystem for Linux](https://docs.microsoft.com/windows/wsl/install
 ./vcpkg install directxtex:arm64-linux
 ```
 
-> Non-Win32 support requires a C++17 conformant compiler & library. GNUC 9 or later is supported.
+> Non-Win32 support requires a C++17 conformant compiler & library. GNUC 9 will work; GNUC 11.3 or later is recommended.
 
 ## CMake
 
