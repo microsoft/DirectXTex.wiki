@@ -13,7 +13,7 @@
 * Visual Studio 2022
 * Visual Studio 2019
 * clang/LLVM v12 - v15
-* GCC 11.3
+* GCC 9.4, 11.3
 * MinGW 12.2
 * CMake 3.20
 
