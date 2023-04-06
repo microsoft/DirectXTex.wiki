@@ -270,7 +270,7 @@ vcpkg install directxtex:x64-uwp
 
 The **vcpkg** port supports five optional features. The default is to build with *DirectX 11* support, but without *DirectX 12* support except for UWP which always includes it.
 
-* ``dx11``: Adds DirectX 11 API support functions for Windows desktop.
+* ``dx11``: Adds DirectX 11 API support functions for Windows desktop or UWP.
 * ``dx12``: Adds DirectX 12 API support functions for Windows 10/Windows 11
 * ``tools``: Installs texture command-line tools
 * ``spectre``: Builds the library with Spectre-mitigation enabled
