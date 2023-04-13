@@ -32,7 +32,7 @@ The OpenEXR package [x86](https://www.nuget.org/packages/openexr-msvc-x86/) or [
 OpenEXR support is supported as an opt-in feature for the [vcpkg](https://github.com/microsoft/vcpkg) C++ package manager **directxtex** port.
 
 ```
-vcpkg install directxtex[openexr]
+vcpkg install directxtex[openexr,tools]
 ```
 
 ## License
