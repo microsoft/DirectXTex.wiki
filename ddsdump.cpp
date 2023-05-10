@@ -361,6 +361,7 @@ namespace
         case 132: wprintf(L"DXGI_FORMAT_V408"); break;
         case 189: wprintf(L"DXGI_FORMAT_R10G10B10_SNORM_A2_UNORM [Xbox]"); break;
         case 190: wprintf(L"DXGI_FORMAT_R4G4_UNORM [Xbox]"); break;
+        case 191: wprintf(L"DXGI_FORMAT_A4B4G4R4_UNORM [D3D11on12]"); break;
 
         default:
             wprintf(L"UNKNOWN");
