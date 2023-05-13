@@ -55,6 +55,7 @@ For Convert operations, these flags control special-case logic in the non-WIC pa
 * ``TEX_FILTER_RGB_COPY_RED`` When converting from RGB to R formats, this indicates that the RED channel could be copied. For RGB to RG conversions, it can be combined with GREEN or BLUE to control which channels end up in the output.
 * ``TEX_FILTER_RGB_COPY_GREEN`` When converting from RGB to R formats, this indicates that the GREEN channel could be copied. For RGB to RG conversions, it can be combined with RED or BLUE to control which channels end up in the output.
 * ``TEX_FILTER_RGB_COPY_BLUE`` When converting from RGB to R formats, this indicates that the BLUE channel could be copied. For RGB to RG conversions, it can be combined with RED or GREEN to control which channels end up in the output.
+* ``TEX_FILTER_RGB_COPY_ALPHA`` When converting from RGB(A) to R formats, this indicates that the ALPHA channel could be copied. For RGB(A) to RG conversions, it can be combined with RED or GREEN or BLUE to control which channels end up in the output.
 
 # Special conversion cases
 For Convert operations, these flags enable special-case logic in the non-WIC paths.
