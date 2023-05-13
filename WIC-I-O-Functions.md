@@ -3,6 +3,8 @@
 
 These functions use the Windows Imaging Component (WIC) to read or write an image file. There are built-in WIC codecs in Windows for ``.BMP``, ``.PNG``, ``.GIF``, ``.TIFF``, ``.JPEG``, and JPEG-XR / HD Photo images. Some containers (``.GIF`` and ``.TIFF``) can contain multi-frame bitmaps files.
 
+> WIC is not supported on Linux or Windows Subsystem for Linux, so these functions are not supported for non-Win32 platforms. WIC2 is supported on Xbox One and Xbox Series X\|S.
+
 # GetMetadataFromWICMemory, GetMetadataFromWICFile
 Returns the _TexMetadata_ metadata from a WIC-supported bitmap file.
 
