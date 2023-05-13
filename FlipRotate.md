@@ -11,6 +11,8 @@ HRESULT FlipRotate( const Image* srcImages, size_t nimages,
     TEX_FR_FLAGS flags, ScratchImage& result );
 ```
 
+> WIC is not supported on Linux or Windows Subsystem for Linux, so these functions are not supported for non-Win32 platforms. WIC2 is supported on Xbox One and Xbox Series X\|S.
+
 # Parameters
 
 _flags_: Combination of options to apply
