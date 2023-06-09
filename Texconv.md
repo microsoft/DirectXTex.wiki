@@ -22,7 +22,8 @@ texconv [-r | -r:keep | -r:flatten] [-flist <filename>]
     [-fl feature-level] [-pow2]
     [-nmap flags] [-nmapamp number]
     [-tu | -tf] [-dword] [-badtails] [-fixbc4x4] [-xlum]
-    [-dx10 | -dx9] [-tga20]
+    [-dx10 | -dx9]
+    [-tga20] [-tgazeroalpha]
     [-wicq number] [-wiclossless] [-wicmulti]
     [-nologo] [-timing]
     [-singleproc] [-gpu number | -nogpu] [-bc flags] [-aw number]
@@ -127,6 +128,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-dx9**: Forces DDS file output to always use legacy DX9 headers. This will fail for ``BC6``, ``BC7``, ``UINT``, and ``SINT`` formats. ``SRGB`` formats will be written using non-SRGB formats. It will also fail for texture 2D arrays and cubemap arrays. *This is primarily of use with DX9 era DDS texture loaders.*
 
 **-tga20**: Forces TGA file output to include the TGA 2.0 extension area which includes gamma, alpha mode, and a time stamp.
+
+**-tgazeroalpha**: By default a TGA file with an alpha channel of all zeros is treated as 'opaque' which results in all ones for the alpha channel if present. With this switch, all zero alpha channels will be returned in their original form instead.
 
 **-wicq _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, and ``jxr``.
 
