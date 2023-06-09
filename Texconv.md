@@ -13,8 +13,6 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
 texconv [options] [-flist <filename>] <file-name(s)>
 ```
 
-Run without any command-line options for a full list of options.
-
 The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, ``ppm``, ``pfm``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
 
 > The command-line parsing uses Windows-style `-` or `/` for options. It also has some POSIX-like behavior: it supports ``--version`` and ``--help`` command-line options, and the use of ``--`` disables further options parsing to support filenames that begin with `-` or `/` characters.
