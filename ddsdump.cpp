@@ -208,8 +208,12 @@ namespace
         auto hdr = reinterpret_cast<const DDS_HEADER*>(ddsData.get() + sizeof(uint32_t));
 
         // Verify header to validate DDS file
-        if (hdr->size != sizeof(DDS_HEADER)
-            || hdr->ddspf.size != sizeof(DDS_PIXELFORMAT))
+        if (hdr->size != sizeof(DDS_HEADER))
+        {
+            return E_FAIL;
+        }
+
+        if (hdr->ddspf.size != 0 && hdr->ddspf.size != sizeof(DDS_PIXELFORMAT))
         {
             return E_FAIL;
         }
@@ -559,7 +563,8 @@ namespace
 
             wprintf(L"\n");
 
-            if (header->ddspf.flags & DDPF_FOURCC)
+            if ((header->ddspf.flags & DDPF_FOURCC)
+                || (header->ddspf.flags == 0 && header->ddspf.fourCC != 0))
             {
                 wprintf(L"FourCC = %u '%c%c%c%c'\n", header->ddspf.fourCC,
                     static_cast<char>(header->ddspf.fourCC & 0xff),
