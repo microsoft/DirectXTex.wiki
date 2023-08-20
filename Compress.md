@@ -133,6 +133,22 @@ hr = Compress( srcImage.GetImages(), srcImage.GetImageCount(),
     bcImage );
 if ( FAILED(hr) )
     ...
+
+CompressOptions opts = {};
+opts.flags = TEX_COMPRESS_DEFAULT;
+opts.threshold = TEX_THRESHOLD_DEFAULT;
+opts.alphaWeight = TEX_ALPHA_WEIGHT_DEFAULT;
+
+hr = CompressEx( srcImage.GetImages(), srcImage.GetImageCount(),
+    srcImage.GetMetadata(), DXGI_FORMAT_BC3_UNORM, opts,
+    bcImage,
+    [&](size_t current, size_t count) -> bool
+    {
+        // Display status as current of count
+        return true;
+    });
+if ( FAILED(hr) )
+    ...
 ```
 
 # Remarks
