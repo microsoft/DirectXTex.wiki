@@ -66,7 +66,7 @@ For the load functions, the _metadata_ parameter can be nullptr as this informat
 
 The _flags_ parameter is one of the ``DDS_FLAGS`` below. By default use ``DDS_FLAGS_NONE``.
 
-The Ex versions of the metadata and load functions return the original DDS pixel format via the ``ddPixelFormat`` parameter. This will always be the "DX10" extended version for non-legacy DDS files which can be evaluated using the **DDSMetaData::IsDX10** helper method.
+The Ex versions of the metadata and load functions return the original DDS pixel format via the optional ``ddPixelFormat`` parameter. This will always be the "DX10" extended version for non-legacy DDS files which can be evaluated using the **DDSMetaData::IsDX10** helper method.
 
 > Use caution when examining the values of the ``DDSMetaData`` structure as they come directly from the file. The _ddPixelFormat.size_ parameter can be either a 0 or 32 depending on the original writer of the file header.
 
