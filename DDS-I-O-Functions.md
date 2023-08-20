@@ -70,7 +70,7 @@ The Ex versions of the metadata and load functions return the original DDS pixel
 
 > Use caution when examining the values of the ``DDSMetaData`` structure as they come directly from the file. The _ddPixelFormat.size_ parameter can be either a 0 or 32 depending on the original writer of the file header.
 
-> Keep in mind that the original pixel format is subject to numerous conversions and options so the ``DXGI_PIXEL_FORMAT`` returned should always be used to interpret the returned image instead of the original ``DDPIXELFORMAT`` structure information.
+> Keep in mind that the original pixel format is subject to numerous conversions and options so the ``DXGI_FORMAT`` value returned should always be used to interpret the returned image instead of the original ``DDPIXELFORMAT`` structure information.
 
 # Examples
 This is a simple loading example. A ``DDS`` file can potentially include any kind of Direct3D resource in any DXGI format, so the _TexMetadata_ info is needed to understand the full content of the file.
