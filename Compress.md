@@ -42,7 +42,7 @@ _compress_: Compress control flags
 
 _threshold_: Threshold reference value when compressing an alpha channel for BC1 formats which support 1-bit transparency. (0 to 1 range). Typically use is to pass ``TEX_THRESHOLD_DEFAULT`` (0.5).
 
-_alphaWeight_: Used to weight the error metric's alpha computation for the BC7 GPU compressor. Use 1.0 for default, or a larger number to improve alpha accuracy potentially at the expense of the color channels.
+_alphaWeight_: Used to weight the error metric's alpha computation for the BC7 GPU compressor. Use ``TEX_ALPHA_WEIGHT_DEFAULT`` (1.0) for default, or a larger number to improve alpha accuracy potentially at the expense of the color channels.
 
 # Related flags
 ``TEX_COMPRESS_DEFAULT`` Default flags.
