@@ -5,27 +5,72 @@ Compresses an image or set of images to a block-compressed (BC) format.
 
 ## CPU Codec
 ```cpp
-HRESULT Compress( const Image& srcImage, DXGI_FORMAT format,
+HRESULT Compress(
+    const Image& srcImage,
+    DXGI_FORMAT format,
     TEX_COMPRESS_FLAGS compress, float threshold,
     ScratchImage& cImage );
 
-HRESULT Compress( const Image* srcImages, size_t nimages,
+HRESULT Compress(
+    const Image* srcImages, size_t nimages,
     const TexMetadata& metadata,
-    DXGI_FORMAT format, TEX_COMPRESS_FLAGS compress, float threshold,
+    DXGI_FORMAT format,
+    TEX_COMPRESS_FLAGS compress, float threshold,
     ScratchImage& cImages );
+```
+
+```cpp
+HRESULT CompressEx(
+    const Image& srcImage,
+    DXGI_FORMAT format,
+    const CompressOptions& options,
+    ScratchImage& cImage,
+    std::function<bool (size_t, size_t)> statusCallBack = nullptr);
+
+HRESULT CompressEx(
+    const Image* srcImages, size_t nimages,
+    const TexMetadata& metadata,
+    DXGI_FORMAT format,
+    const CompressOptions& options,
+    ScratchImage& cImages,
+    std::function<bool (size_t, size_t)> statusCallBack = nullptr);
 ```
 
 ## GPU Codec (BC6H/BC7)
 ```cpp
-HRESULT Compress( ID3D11Device* pDevice, const Image& srcImage,
-    DXGI_FORMAT format, TEX_COMPRESS_FLAGS compress, float alphaWeight,
+HRESULT Compress(
+    ID3D11Device* pDevice,
+    const Image& srcImage,
+    DXGI_FORMAT format,
+    TEX_COMPRESS_FLAGS compress, float alphaWeight,
     ScratchImage& image );
 
-HRESULT Compress( ID3D11Device* pDevice,
+HRESULT Compress(
+    ID3D11Device* pDevice,
     const Image* srcImages, size_t nimages,
     const TexMetadata& metadata,
-    DXGI_FORMAT format, TEX_COMPRESS_FLAGS compress, float alphaWeight,
+    DXGI_FORMAT format,
+    TEX_COMPRESS_FLAGS compress, float alphaWeight,
     ScratchImage& cImages );
+```
+
+```cpp
+HRESULT CompressEx(
+    ID3D11Device* pDevice,
+    const Image& srcImage,
+    DXGI_FORMAT format,
+    const CompressOptions& options,
+    ScratchImage& image, 
+    std::function<bool (size_t, size_t)> statusCallBack = nullptr);
+
+HRESULT CompressEx(
+    ID3D11Device* pDevice,
+    const Image* srcImages, size_t nimages,
+    const TexMetadata& metadata,
+    DXGI_FORMAT format,
+    const CompressOptions& options,
+    ScratchImage& cImages,
+    std::function<bool (size_t, size_t)> statusCallBack = nullptr);
 ```
 
 > GPU compression is not yet supported for DirectX 12 devices.
@@ -36,13 +81,17 @@ _device_: The DirectCompute based versions of Compress require a Direct3D 11 dev
 
 _format_: Format to compress to. Must be a BC compressed format (i.e. ``DXGI_FORMAT_BC1_UNORM``, ``DXGI_FORMAT_BC1_UNORM_SRGB`` - ``DXGI_FORMAT_BC7_UNORM``, ``DXGI_FORMAT_BC7_UNORM_SRGB``)
 
-Note that the DirectCompute based versions of Compress only support ``DXGI_FORMAT_BC6H_UF16``, ``DXGI_FORMAT_BC6H_SF16``, ``DXGI_FORMAT_BC7_UNORM``, and ``DXGI_FORMAT_BC7_UNORM_SRGB``
+> Note that the DirectCompute based versions of Compress only support ``DXGI_FORMAT_BC6H_UF16``, ``DXGI_FORMAT_BC6H_SF16``, ``DXGI_FORMAT_BC7_UNORM``, and ``DXGI_FORMAT_BC7_UNORM_SRGB``
 
 _compress_: Compress control flags
 
 _threshold_: Threshold reference value when compressing an alpha channel for BC1 formats which support 1-bit transparency. (0 to 1 range). Typically use is to pass ``TEX_THRESHOLD_DEFAULT`` (0.5).
 
 _alphaWeight_: Used to weight the error metric's alpha computation for the BC7 GPU compressor. Use ``TEX_ALPHA_WEIGHT_DEFAULT`` (1.0) for default, or a larger number to improve alpha accuracy potentially at the expense of the color channels.
+
+_options_: The Ex versions take the parameters _compress_, _threshold_, _alphaWeight_, etc. using the ``CompressOptions`` structure.
+
+_statusCallBack_: This is an optional status callback invoked during processing. If the status callback returns **false**, then the function is exited with an ``E_ABORT``.
 
 # Related flags
 ``TEX_COMPRESS_DEFAULT`` Default flags.
