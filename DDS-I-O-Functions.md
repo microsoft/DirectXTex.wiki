@@ -14,6 +14,15 @@ HRESULT GetMetadataFromDDSFile( const wchar_t* szFile,
     DDS_FLAGS flags, TexMetadata& metadata );
 ```
 
+```cpp
+HRESULT GetMetadataFromDDSMemoryEx( const void* pSource, size_t size,
+    DDS_FLAGS flags, TexMetadata& metadata,
+    DDSMetaData* ddPixelFormat );
+HRESULT GetMetadataFromDDSFileEx( const wchar_t* szFile,
+    DDS_FLAGS flags, TexMetadata& metadata,
+    DDSMetaData* ddPixelFormat );
+```
+
 # LoadFromDDSMemory, LoadFromDDSFile
 Loads a ``.DDS`` file (including performing any necessary legacy conversions).
 
@@ -23,6 +32,16 @@ HRESULT LoadFromDDSMemory( const void* pSource, size_t size,
 
 HRESULT LoadFromDDSFile( _In_z_ const wchar_t* szFile,
     DDS_FLAGS flags, TexMetadata* metadata, ScratchImage& image );
+```
+
+```cpp
+HRESULT LoadFromDDSMemoryEx( const void* pSource, size_t size,
+    DDS_FLAGS flags, TexMetadata* metadata,
+    DDSMetaData* ddPixelFormat, ScratchImage& image );
+
+HRESULT LoadFromDDSFileEx( const wchar_t* szFile,
+    DDS_FLAGS flags, TexMetadata* metadata,
+    DDSMetaData* ddPixelFormat, ScratchImage& image );
 ```
 
 # SaveToDDSMemory, SaveToDDSFile
@@ -44,6 +63,14 @@ HRESULT SaveToDDSFile( const Image* images, size_t nimages,
 
 # Parameters
 For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
+
+The _flags_ parameter is one of the ``DDS_FLAGS`` below. By default use ``DDS_FLAGS_NONE``.
+
+The Ex versions of the metadata and load functions return the original DDS pixel format via the ``ddPixelFormat`` parameter. This will always be the "DX10" extended version for non-legacy DDS files which can be evaluated using the **DDSMetaData::IsDX10** helper method.
+
+> Use caution when examining the values of the ``DDSMetaData`` structure as they come directly from the file. The _ddPixelFormat.size_ parameter can be either a 0 or 32 depending on the original writer of the file header.
+
+> Keep in mind that the original pixel format is subject to numerous conversions and options so the ``DXGI_PIXEL_FORMAT`` returned should always be used to interpret the returned image instead of the original ``DDPIXELFORMAT`` structure information.
 
 # Examples
 This is a simple loading example. A ``DDS`` file can potentially include any kind of Direct3D resource in any DXGI format, so the _TexMetadata_ info is needed to understand the full content of the file.
