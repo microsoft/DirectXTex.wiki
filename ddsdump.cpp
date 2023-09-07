@@ -213,7 +213,9 @@ namespace
             return E_FAIL;
         }
 
-        if (hdr->ddspf.size != 0 && hdr->ddspf.size != sizeof(DDS_PIXELFORMAT))
+        if (hdr->ddspf.size != 0 /* Known variant */
+            && hdr->ddspf.size != 24 /* Known variant */
+            && hdr->ddspf.size != sizeof(DDS_PIXELFORMAT))
         {
             return E_FAIL;
         }
@@ -225,6 +227,11 @@ namespace
             // Check for DX10 extension
             if (MAKEFOURCC('D', 'X', '1', '0') == hdr->ddspf.fourCC)
             {
+                if (hdr->ddspf.size != sizeof(DDS_PIXELFORMAT))
+                {
+                    return E_FAIL;
+                }
+
                 // Must be long enough for both headers and magic value
                 if (fileInfo.EndOfFile.LowPart < (sizeof(DDS_HEADER) + sizeof(uint32_t) + sizeof(DDS_HEADER_DXT10)))
                 {
