@@ -208,7 +208,8 @@ namespace
         auto hdr = reinterpret_cast<const DDS_HEADER*>(ddsData.get() + sizeof(uint32_t));
 
         // Verify header to validate DDS file
-        if (hdr->size != sizeof(DDS_HEADER))
+        if (hdr->size != 24 /* Known variant */
+            && hdr->size != sizeof(DDS_HEADER))
         {
             return E_FAIL;
         }
@@ -397,7 +398,7 @@ namespace
 
     void OutputHeader(const DDS_HEADER* header, const wchar_t* fname)
     {
-        wprintf(L"DDS %ls\nFlags %08x: ", fname, header->flags);
+        wprintf(L"DDS %ls\n(size: %u) Flags %08x: ", fname, header->size, header->flags);
 
         HEADER_FLAGS(DDSD_CAPS, L"CAPS ")
         HEADER_FLAGS(DDSD_HEIGHT, L"HEIGHT ")
@@ -545,7 +546,7 @@ namespace
 
         // Some DDS files are missing the DDSD_PIXELFORMAT flag, so always dump these
         {
-            wprintf(L"PIXELFORMAT: %08x: ", header->ddspf.flags);
+            wprintf(L"PIXELFORMAT (size %u): %08x: ", header->ddspf.size, header->ddspf.flags);
 
             PF_FLAGS(DDPF_ALPHAPIXELS, L"ALPHAPIXELS ")
             PF_FLAGS(DDPF_ALPHA, L"ALPHA ")
