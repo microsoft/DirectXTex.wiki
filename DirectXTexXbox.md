@@ -7,6 +7,8 @@ For _Microsoft GDK with Xbox Extensions_ and the legacy _Xbox One XDK_, there ar
 
 These extensions are only usable by [Xbox registered developers](https://www.xbox.com/en-US/developers) via the NDA SDKs since it uses a private library.
 
+> Legacy Xbox One XDX support has been retired.
+
 # Header
 
 ```cpp
@@ -50,17 +52,6 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
  <tr>
   <td>DirectXTex_GXDK_PC_2019</td>
   <td>This project is a variant of <i>DirectXTex_Desktop_2019</i> that includes the extensions for PC-hosted content tools for Microsoft GDKX development.</td>
- </tr>
-</table>
-
-<table>
- <tr>
-  <td>DirectXTex_XboxOneXDK_2017</td>
-  <td>For the Durango platform, this project includes the extension fucntions.</td>
- </tr>
- <tr>
-  <td>DirectXTex_XboxOneXDK_PC_2017</td>
-  <td>This project is a variant of <i>DirectXTex_Desktop_2017</i> that includes the extensions for PC-hosted content tools for Xbox One XDK development.</td>
  </tr>
 </table>
 
