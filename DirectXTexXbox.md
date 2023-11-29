@@ -7,7 +7,7 @@ For _Microsoft GDK with Xbox Extensions_ and the legacy _Xbox One XDK_, there ar
 
 These extensions are only usable by [Xbox registered developers](https://www.xbox.com/en-US/developers) via the NDA SDKs since it uses a private library.
 
-> Legacy Xbox One XDX support has been retired.
+> Legacy Xbox One XDK support has been retired.
 
 # Header
 
