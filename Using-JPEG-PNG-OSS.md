@@ -59,7 +59,7 @@ HRESULT SaveToPNGFile(const Image& image, const wchar_t* szFile);
 # References
 
 * JPEG: https://www.ijg.org
-* PNG: http://www.libpng.org/pub/png/libpng.html
+* PNG: http://www.libpng.org/pub/png/
 
 # Credit
 
