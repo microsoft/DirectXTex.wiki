@@ -56,6 +56,11 @@ HRESULT LoadFromPNGFile(const wchar_t* szFile, TexMetadata* metadata, ScratchIma
 HRESULT SaveToPNGFile(const Image& image, const wchar_t* szFile);
 ```
 
+# References
+
+* JPEG: https://www.ijg.org
+* PNG: http://www.libpng.org/pub/png/libpng.html
+
 # Credit
 
 Thanks to Park DongHa for their contribution of these functions to the library.
