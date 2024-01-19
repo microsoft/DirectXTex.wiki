@@ -29,3 +29,34 @@ HRESULT LoadFromJPEGFile(const wchar_t* szFile, TexMetadata* metadata, ScratchIm
 ```
 HRESULT SaveToJPEGFile(const Image& image, const wchar_t* szFile);
 ```
+
+# libpng
+
+The files `Auxiliary/DirectXTexPNG.h` and `DirectXTexPNG.cpp` implement the following wrapper functions for [libpng](https://github.com/glennrp/libpng).
+
+## Using vcpkg
+
+**UNDER DEVELOPMENT**
+
+## License
+
+The **libpng** library is licensed under a custom license known as the *PNG Reference Library License*.
+
+## Functions
+
+```
+HRESULT GetMetadataFromPNGFile(const wchar_t* szFile, TexMetadata& metadata);
+```
+
+```
+HRESULT LoadFromPNGFile(const wchar_t* szFile, TexMetadata* metadata, ScratchImage& image);
+```
+
+```
+HRESULT SaveToPNGFile(const Image& image, const wchar_t* szFile);
+```
+
+# Credit
+
+Thanks to Park DongHa for their contribution of these functions to the library.
+
