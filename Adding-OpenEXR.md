@@ -7,13 +7,7 @@ The OpenEXR library can be obtained from [GitHub](https://github.com/openexr/ope
 > To build the library with Visual C++ 2015 for x64, the [zlib.cmd](https://raw.githubusercontent.com/vfxpro99/usd-build-club/master/prerequisites-vc140-x64/zlib.cmd) script followed by the [openexr.cmd](
 https://raw.githubusercontent.com/vfxpro99/usd-build-club/master/prerequisites-vc140-x64/openexr.cmd) script can be used. Be sure to have installed the _Git for Windows_ tools (optional feature of Visual Studio) before running as well.
 
-The DirectXTex auxiliary module for loading ``EXR`` files is in the [DirectXTexEXR.h](https://raw.githubusercontent.com/wiki/Microsoft/DirectXTex/DirectXTexEXR.h) and [DirectXTexEXR.cpp](https://raw.githubusercontent.com/wiki/Microsoft/DirectXTex/DirectXTexEXR.cpp) source files. Save these files to your project directory and add them to the project.
-
-> Note if you want to add OpenEXR support directly to your local build of the DirectXTex library, you should edit ``DirectXTexEXR.cpp`` and add ``#include "DirectXTexP.h"`` to the top of the file. This is required for proper Precompiled Header behavior. You should also comment out the first anonymous namespace as it defines helpers already defined in the ``DirectXTexP.h`` header such as ``safe_handle``, ``ScopedHandle``, ``auto_delete_file``, etc.
-
-For the ``DirectXTexEXR.cpp`` file, update the project property _Additional Include Directories_ to include the OpenEXR library headers.
-
-> If using the recommended scripts above, add ``.\local\include\OpenEXR``
+The DirectXTex auxiliary module for loading ``EXR`` files is in the [DirectXTexEXR.h](https://github.com/microsoft/DirectXTex/blob/main/Auxiliary/DirectXTexEXR.h) and [DirectXTexEXR.cpp](https://github.com/microsoft/DirectXTex/blob/main/Auxiliary/DirectXTexEXR.cpp) source files. They are included in the `Auxiliary` folder of the library distribution.
 
 For the executables that build with this support, you need to update the project property _Additional Library Directories_ to include the OpenEXR libraries.
 
