@@ -1,3 +1,6 @@
+|[[DirectXTex]]|
+|---|
+
 The [OpenEXR](https://wikipedia.org/wiki/OpenEXR) format is a high dynamic-range (HDR) image file format developed by Industrial Light & Magic for use in computer imaging applications. It is commonly used as a source format for HDR textures.
 
 # Building the OpenEXR auxiliary library
