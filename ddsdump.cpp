@@ -10,11 +10,12 @@
 #include <Windows.h>
 #include <ddraw.h>
 
-#include <stdio.h>
 #include <dxgiformat.h>
 #include <d3d11.h>
 
 #include <cstdint>
+#include <cstdio>
+#include <iterator>
 
 #include "DDS.h"
 
