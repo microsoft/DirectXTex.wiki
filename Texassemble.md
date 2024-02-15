@@ -42,6 +42,8 @@ The file-name parameter indicates the file(s) to use to create the assembled ima
 
 **gif**: Converts an animated ``gif`` into a texture array with properly composed frames.
 
+**from-mips**: create a 2D mipmapped texture with custom mip images.
+
 
 # Optional Switches Description
 
