@@ -37,6 +37,8 @@ A non-standard pitch can computed by the use of the _flags_ parameter:
 
 * ``CP_FLAGS_8BPP`` used for computing pitch of 8bpp DDS files
 
+* ``CP_FLAGS_LIMIT_4GB`` used to limit maximum pixel block allocation to 4 GB.
+
 _These flags only effect standard color formats. They have no effect on BC, packed, or planar format._
 
 # Return values
