@@ -154,12 +154,10 @@ namespace
             switch (header->bV5CSType)
             {
             case LCS_CALIBRATED_RGB:        wprintf(L"LCS_CALIBRATED_RGB\n"); break;
-        #ifndef __MINGW32__
-            case LCS_sRGB:                  wprintf(L"LCS_sRGB\n"); break;
-            case LCS_WINDOWS_COLOR_SPACE:   wprintf(L"LCS_WINDOWS_COLOR_SPACE\n"); break;
-            case PROFILE_LINKED:            wprintf(L"PROFILE_LINKED\n"); break;
-            case PROFILE_EMBEDDED:          wprintf(L"PROFILE_EMBEDDED\n"); break;
-        #endif
+            case 0x73524742 /* 'sRGB' */:   wprintf(L"LCS_sRGB\n"); break;
+            case 0x57696E20 /* 'Win ' */:   wprintf(L"LCS_WINDOWS_COLOR_SPACE\n"); break;
+            case 0x4C494E4B /* 'LINK' */:   wprintf(L"PROFILE_LINKED\n"); break;
+            case 0x4D424544 /* 'MBED' */:   wprintf(L"PROFILE_EMBEDDED\n"); break;
             default:
                 wprintf(L"%lu color space type\n", header->bV5CSType);
                 break;
@@ -259,9 +257,8 @@ namespace
     }
 }
 
-int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
+int wmain(int argc, wchar_t* argv[])
 {
-    UNREFERENCED_PARAMETER(envp);
     if (argc < 2 || argc > 2)
     {
         printf("Usage: bmpdump <filename.bmp>\n");

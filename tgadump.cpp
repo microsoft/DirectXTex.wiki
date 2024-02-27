@@ -317,9 +317,8 @@ namespace
     }
 }
 
-int __cdecl wmain(int argc, wchar_t* argv[], wchar_t* envp[])
+int __cdecl wmain(int argc, wchar_t* argv[])
 {
-    UNREFERENCED_PARAMETER(envp);
     if (argc != 2)
     {
         wprintf(L"Usage: %ls [filename]\n", argv[0]);

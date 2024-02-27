@@ -155,9 +155,8 @@ namespace
     }
 }
 
-int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
+int wmain(int argc, wchar_t* argv[])
 {
-    UNREFERENCED_PARAMETER(envp);
     if (argc < 2 || argc > 2)
     {
         printf("Usage: hdrdump <filename.hdr>\n");
