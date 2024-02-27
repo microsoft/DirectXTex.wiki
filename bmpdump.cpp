@@ -28,6 +28,9 @@ namespace
     //--------------------------------------------------------------------------------------
     static_assert(sizeof(BITMAPFILEHEADER) == 14, "Mis-match size");
     static_assert(sizeof(BITMAPCOREHEADER) == 12, "Mis-match size");
+    static_assert(sizeof(BITMAPINFOHEADER) == 40, "Mis-match size");
+    static_assert(sizeof(BITMAPV4HEADER) == 108, "Mis-match size");
+    static_assert(sizeof(BITMAPV5HEADER) == 124, "Mis-match size");
 
     //--------------------------------------------------------------------------------------
     HRESULT LoadTextureDataFromFile(_In_z_ const wchar_t* fileName,
