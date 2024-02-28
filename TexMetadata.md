@@ -35,6 +35,8 @@ struct TexMetadata
 
 * **ComputeIndex**: Returns the image index given the parameters for _miplevel_ (0-based), array _item_ (0-based), and volume _slice_ (0-based). Returns size_t(-1) to indicate an out-of-range error.
 
+* **CalculateSubresource**: Returns the proper Direct3D subresource from array index, mip level, and/or plane index.
+
 * **IsCubemap**: Returns true if the image is defined as cubemap or cubemap array as indicated by _miscFlags_.
 
 * **IsPMAlpha**: Returns true if the image data is premultipled alpha content (rather than straight alpha) as indicated by _miscFlags2_.
