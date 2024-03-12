@@ -295,13 +295,13 @@ To add the JPEG/PNG auxiliary functions for Linux:
 
 > Non-Win32 support requires a C++17 conformant compiler & library. GNUC 9 will work; GNUC 11.3 or later is recommended.
 
-For Xbox Series X|S with the *Microsoft GDKX* installed:
+For Xbox Series X|S with the *Microsoft GDK with Xbox Extensions* installed:
 
 ```
 vcpkg install directxtex:x64-xbox-scarlett
 ```
 
-For Xbox One with the *Microsoft GDKX* installed:
+For Xbox One with the *Microsoft GDK with Xbox Extensions* installed:
 
 ```
 vcpkg install directxtex:x64-xbox-xboxone
