@@ -275,6 +275,7 @@ The **vcpkg** port supports five optional features. The default is to build with
 * ``tools``: Installs texture command-line tools
 * ``spectre``: Builds the library with Spectre-mitigation enabled
 * ``openexr``: Adds OpenEXR support
+* ``xbox``: Adds support for Xbox off-line content processing; requires the *Microsoft GDKX*
 
 For [Windows Subsystem for Linux](https://docs.microsoft.com/windows/wsl/install-win10), use:
 
@@ -286,7 +287,25 @@ For [Windows Subsystem for Linux](https://docs.microsoft.com/windows/wsl/install
 ./vcpkg install directxtex:arm64-linux
 ```
 
+To add the JPEG/PNG auxiliary functions for Linux:
+
+```
+./vcpkg install directxtex[jpeg,png]:x64-linux
+```
+
 > Non-Win32 support requires a C++17 conformant compiler & library. GNUC 9 will work; GNUC 11.3 or later is recommended.
+
+For Xbox Series X|S with the *Microsoft GDKX* installed:
+
+```
+vcpkg install directxtex:x64-xbox-scarlett
+```
+
+For Xbox One with the *Microsoft GDKX* installed:
+
+```
+vcpkg install directxtex:x64-xbox-xboxone
+```
 
 ## CMake
 
