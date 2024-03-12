@@ -13,7 +13,19 @@ The files `Auxiliary/DirectXTexJPEG.h` and `DirectXTexJPEG.cpp` implement the fo
 
 ## Using vcpkg
 
-**UNDER DEVELOPMENT**
+With the vcpkg C++ Package Manager, you can opt in to the ``jpeg`` and/or ``png`` features to include this functionality for Linux:
+
+```
+vcpkg install directxtex[jpeg]
+```
+
+```
+vcpkg install directxtex[png]
+```
+
+```
+vcpkg install directxtex[jpeg,png]
+```
 
 ## License
 
