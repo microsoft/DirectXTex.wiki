@@ -202,10 +202,6 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
   <td>Windows desktop applications for Windows 10/Windows 11 building with VS 2019 Community, Professional or higher with the latest installed Windows SDK. <I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
-  <td>DirectXTex_Windows10_2019</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2019 with the latest installed Windows SDK. <I>This includes DirectX 12 support.</I</td>
- </tr>
- <tr>
   <td>DirectXTex_GDK_2019</td>
   <td>Windows 10, Windows 11, and Xbox games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
