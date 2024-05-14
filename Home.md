@@ -1,5 +1,7 @@
 http://go.microsoft.com/fwlink/?LinkId=248926
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/8936/badge)](https://www.bestpractices.dev/projects/8936)
+
 [![GitHub All Releases](https://img.shields.io/github/downloads/Microsoft/DirectXTex/total?style=for-the-badge) ![GitHub Release Date](https://img.shields.io/github/release-date/Microsoft/DirectXTex?style=for-the-badge)](https://github.com/microsoft/DirectXTex/releases/latest)
 
 [![Nuget UWP](https://img.shields.io/nuget/dt/directxtex_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtex_uwp/) [![Nuget Win32](https://img.shields.io/nuget/dt/directxtex_desktop_2019?label=NuGet%20%28Win32%29&style=for-the-badge)](https://www.nuget.org/packages/directxtex_desktop_2019/) [![Nuget Win10](https://img.shields.io/nuget/dt/directxtex_desktop_win10?label=NuGet%20%28Win10%29&style=for-the-badge)](https://www.nuget.org/packages/directxtex_desktop_win10/) [![Nuget VS 2017](https://img.shields.io/nuget/dt/directxtex_desktop_2017?label=NuGet%20%28VS%202017%29&style=for-the-badge)](https://www.nuget.org/packages/directxtex_desktop_2017/)
