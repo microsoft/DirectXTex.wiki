@@ -132,6 +132,8 @@ if ( FAILED(hr) )
 
 * ``DDS_FLAGS_PERMISSIVE`` is used for loading some variants of DDS files that have unusual values in the header. For example, the *Unreal Tournament 2004* game has a writer that uses a value of '0' instead of '32' as the size of the ``DDPIXELFORMAT`` structure. Some files even use '24'. In both cases, the full header data size is correct. In other cases, the mipcount in the header is set to a value that is too large for the actual size of the top-level image. This flag allows these variant legacy DX9 DDS files to be loaded instead of rejected as malformed.
 
+* ``DDS_FLAGS_IGNORE_MIPS`` is used to load only the first mip-level from a DDS file even if it specifies a mipchain. This is useful for loading some otherwise invalid files that are missing data.
+
 * ``DDS_FLAGS_FORCE_DX10_EXT`` - When saving DDS files, the writer tries to use legacy Direct3D 9 ``.DDS`` file formats if possible rather than the 'DX10' header extension for better compatibility with older tools. Using this flag, the writer will always generate 'DX10' extension header files which are much faster to parse at load-time. These files are compatible with the legacy D3DX10 or D3DX11 library.
 
 * ``DDS_FLAGS_FORCE_DX10_EXT_MISC2`` - When saving ``DDS`` files, always use the 'DX10' header extension and write _miscFlags2_ data as needed, if even if the resulting file is not compatible with the legacy D3DX10 or D3DX11 libraries.

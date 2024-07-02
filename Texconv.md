@@ -25,7 +25,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
 
-**-px _string_**: Text string to attach to the front of the resulting texture's name.  
+**-px _string_**: Text string to attach to the front of the resulting texture's name.
 **-sx _string_**: Text string to attach to the end of the resulting texture's name.
 
 **-o _directory_**: Output directory.
@@ -53,7 +53,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 ## Resizing and mipmap options
 
-**-w _number_**: Width of the output texture in pixels.    
+**-w _number_**: Width of the output texture in pixels.
 **-h _number_**: Height of the output texture in pixels. If no size is given, the size is taken from the first input image.
 
 **-m _number_**: Number of mipmap levels to generate in the output texture. This setting only applies to DDS output, which defaults to 0 which is generate all mipmaps. Use ``-m 1`` to remove mipmaps.
@@ -84,7 +84,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
   * _P3toHDR10_: Converts from DCI-P3 color primaries to Rec.2020, normalizing nits, and applying the ST.2084 curve to create an HDR10 signal.
   * _709toDisplayP3_: Converts from Rec.709 color primaries to Display-P3 (D65 white point)
   * _DisplayP3to709_: Converts from Display-P3 (D65 white point) to Rec.709 color primaries.
- 
+
 **-nits _number_**: Provides a paper-white nits value for the HDR10 conversions above (defaults to 200.0) with an upper limit of 10000.
 
 **-tonemap**: Applies a *Reinhard tonemap operator* based on maximum luminosity to ensure HDR image data is adjusted to an LDR range.
@@ -92,7 +92,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 ## Alpha options
 
-**-pmalpha**: Converts the final texture data to use premultiplied alpha. This sets an alpha mode of ``DDS_ALPHA_MODE_PREMULTIPLIED`` unless the entire alpha channel is fully opaque.   
+**-pmalpha**: Converts the final texture data to use premultiplied alpha. This sets an alpha mode of ``DDS_ALPHA_MODE_PREMULTIPLIED`` unless the entire alpha channel is fully opaque.
 
 **-alpha**: Converts a premultiplied alpha image to non-premultiplied alpha (a.k.a. straight alpha).
 
@@ -153,7 +153,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 ## Image operation options
 
-**-hflip**: Perform horizonal flip of image   
+**-hflip**: Perform horizonal flip of image
 **-vflip**: Perform horizonal flip of image
 
 **-swizzle _rgbamask_**: Swizzles image channels using an [HLSL-style](https://docs.microsoft.com/windows/win32/direct3dhlsl/dx9-graphics-reference-asm-ps-registers-modifiers-source-register-swizzling) mask (``rgba``, ``rrra``, ``r``, ``a``, ``xy``, etc.). The mask is 1 to 4 characters in length. A ``0`` indicates setting that channel to zero, a ``1`` indicates setting that channel to maximum.
@@ -170,7 +170,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 ## DirectDraw Surface (DDS) file options
 
-**-tu**: DDS files with TYPELESS formats are treated as UNORM    
+**-tu**: DDS files with TYPELESS formats are treated as UNORM
 **-tf**: DDS files with TYPELESS formats are treated as FLOAT
 
 > Generally typeless formats will fail most operations, so these options let you override the type.
@@ -178,6 +178,10 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 **-dword**: For DDS files that use a DWORD alignment instead of BYTE alignment (used for some legacy files typically 24bpp).
 
 **-badtails**: For older DDS files that incorrectly encode the DXTn block compression mipchain surface blocks smaller than 4x4. This switch causes the loader to tolerate the slightly too short file length and to copy the 4x4 blocks to the smaller ones. The result is not identical to re-computing computing the mipchain fully, but does provide non-corrupted data.
+
+**-permissive**: Allows some malformed and variant header files to be loaded.
+
+**-ignoremips**: Loads only the top-level mipmap, which is useful for some malformed files that are missing data.
 
 **-fixbc4x4**: DDS files can contain BC compressed DDS files of arbitrary size, but Direct3D can only create BC resources where the top-level width & height are multiples of 4. This switch will resize the image to the proper size for loading as a texture, but any mipmaps will have to be regenerated.
 

@@ -53,7 +53,7 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 
 ## DirectDraw Surface (DDS) file options
 
-**-tu**: DDS files with TYPELESS formats are treated as UNORM    
+**-tu**: DDS files with TYPELESS formats are treated as UNORM
 **-tf**: DDS files with TYPELESS formats are treated as FLOAT
 
 > Generally typeless formats will fail most operations, so these options let you override the type.
@@ -61,6 +61,10 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 **-dword**: For DDS files that use a DWORD alignment instead of BYTE alignment (used for some legacy files typically 24bpp).
 
 **-badtails**: For older DDS files that incorrectly encode the DXTn block compression mipchain surface blocks smaller than 4x4. This switch causes the loader to tolerate the slightly too short file length and to copy the 4x4 blocks to the smaller ones. The result is not identical to re-computing computing the mipchain fully, but does provide non-corrupted data.
+
+**-permissive**: Allows some malformed and variant header files to be loaded.
+
+**-ignoremips**: Loads only the top-level mipmap, which is useful for some malformed files that are missing data.
 
 **-xlum**: DDS files with L8, A8L8, or L16 formats are expanded to 8:8:8:8 or 16:16:16:16. Without this flag, they are converted to 1-channel (red) or 2-channel (red/green) formats.
 
@@ -102,7 +106,7 @@ The basic use for this tool is just printing out the metadata for the image:
 
 ```
 texdiag info reftexture.dds
-```    
+```
 
 Results in the following output:
 
@@ -116,13 +120,13 @@ reftexture.dds
        format = B8G8R8A8_UNORM
     dimension = 2D
    alpha mode = Unknown
-```       
+```
 
 The analyzer computes statistics for the image:
 
 ```
     texdiag analyze tex_dxt1.DDS
-```    
+```
 
 Results in the following output:
 
@@ -225,7 +229,7 @@ Result item   0, mip   7:
          Total blocks - 1
        4 color blocks - 0
        3 color blocks - 1
-```           
+```
 
 The tool can be used to compute an error metric between two images:
 
@@ -253,7 +257,7 @@ Results by item (  1) and mip (  9)
     Minimum MSE: 0.000007 (0.000003 0.000001 0.000003 0.000000) PSNR 56.426357 dB
     Average MSE: 0.010048 (0.004751 0.000236 0.003603 0.000000) PSNR 25.431186 dB
     Maximum MSE: 0.067044 (0.033618 0.001000 0.032426 0.000000) PSNR 16.507608 dB
-```        
+```
 
 The tool can be used to create a difference image:
 
@@ -323,7 +327,7 @@ Results by item (  1) and mip (  8)
         Transparent - E0: (R: 0.032, G: 0.048, B: 0.032)
                       E1: (R: 0.065, G: 0.063, B: 0.065)
                    Index: 2 3 3 3 | 3 3 3 3 | 3 3 3 3 | 3 3 3 3
-```                       
+```
 
 In addition to analyzing images, the tool can also be used to dump out individual images:
 
