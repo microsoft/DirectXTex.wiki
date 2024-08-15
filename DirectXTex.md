@@ -55,7 +55,7 @@ These functions perform file I/O for [DirectDraw Surface](https://docs.microsoft
 * [[LoadFromDDSFile|DDS I/O Functions]] - Loads image data from a ``DDS`` file on disk
 * [[SaveToDDSMemory|DDS I/O Functions]] - Creates a ``DDS`` file in memory
 * [[SaveToDDSFile|DDS I/O Functions]] - Creates a ``DDS`` file on disk
-
+* [[EncodeDDSHeader|DDS I/O Functions]] - Helper for creating your own DDS files
 
 ## HDR I/O Functions
 The [Radiance RGBE](https://wikipedia.org/wiki/RGBE_image_format) (``.HDR``) format is commonly used as a texture source file format in game development for high-dynamic range images, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
