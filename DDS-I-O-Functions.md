@@ -63,6 +63,8 @@ HRESULT SaveToDDSFile( const Image* images, size_t nimages,
 
 # EncodeDDSHeader
 
+Helper functions for creating your own ``DDS_HEADER`` structure. The smallest valid header is 128 bytes. The "DX10" extended header is 148 bytes.
+
 ```cpp
 HRESULT EncodeDDSHeader( const TexMetadata& metadata, DDS_FLAGS flags,
     void* pDestination, size_t maxsize,
