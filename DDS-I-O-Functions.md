@@ -63,7 +63,7 @@ HRESULT SaveToDDSFile( const Image* images, size_t nimages,
 
 # EncodeDDSHeader
 
-```
+```cpp
 HRESULT EncodeDDSHeader( const TexMetadata& metadata, DDS_FLAGS flags,
     void* pDestination, size_t maxsize,
     size_t& required);
