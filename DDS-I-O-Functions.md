@@ -61,6 +61,14 @@ HRESULT SaveToDDSFile( const Image* images, size_t nimages,
     const TexMetadata& metadata, DDS_FLAGS flags, const wchar_t* szFile );
 ```
 
+# EncodeDDSHeader
+
+```
+HRESULT EncodeDDSHeader( const TexMetadata& metadata, DDS_FLAGS flags,
+    void* pDestination, size_t maxsize,
+    size_t& required);
+```
+
 # Parameters
 For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
 
