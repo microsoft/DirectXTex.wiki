@@ -48,30 +48,34 @@ namespace
         { DDSPF_G16R16, "DXGI_FORMAT_R16G16_UNORM" },
         { DDSPF_R5G6B5, "DXGI_FORMAT_B5G6R5_UNORM" },
         { DDSPF_A1R5G5B5, "DXGI_FORMAT_B5G5R5A1_UNORM" },
+        { DDSPF_X1R5G5B5, "D3DFMT_X1R5G5B5" },
         { DDSPF_A4R4G4B4, "DXGI_FORMAT_B4G4R4A4_UNORM" },
+        { DDSPF_X4R4G4B4, "D3DFMT_X4R4G4B4" },
         { DDSPF_R8G8B8, "D3DFMT_R8G8B8 (24bpp)" },
+        { DDSPF_A8R3G3B2, "D3DFMT_A8R3G3B2" },
+        { DDSPF_R3G3B2, "D3DFMT_R3G3B2" },
+        { DDSPF_A4L4, "D3DFMT_A4L4" },
+        { DDSPF_L8, "DXGI_FORMAT_R8_UNORM (L8)" },
+        { DDSPF_L8_NVTT1, "DXGI_FORMAT_R8_UNORM (L8 NV)"},
+        { DDSPF_L16, "DXGI_FORMAT_R16_UNORM (L16)" },
+        { DDSPF_L16_NVTT1, "DXGI_FORMAT_R16_UNORM (L16 NV)" },
+        { DDSPF_A8L8, "DXGI_FORMAT_R8G8_UNORM (A8L8)" },
+        { DDSPF_A8L8_ALT, "DXGI_FORMAT_R8G8_UNORM (A8L8 Alt)" },
+        { DDSPF_A8L8_NVTT1, "DXGI_FORMAT_R8G8_UNORM (A8L8 NV)" },
         { DDSPF_A8, "DXGI_FORMAT_A8_UNORM" },
         { DDSPF_V8U8, "DXGI_FORMAT_R8G8_SNORM" },
         { DDSPF_Q8W8V8U8, "DXGI_FORMAT_R8G8B8A8_SNORM" },
         { DDSPF_V16U16, "DXGI_FORMAT_R16G16_SNORM" },
+        { DDSPF_A2W10V10U10, "D3DFMT_A2W10V10U10 (mixed)" },
+        { DDSPF_L6V5U5, "D3DFMT_L6V5U5 (mixed)" },
+        { DDSPF_X8L8V8U8, "D3DFMT_X8L8V8U8(mixed)"},
         { { sizeof(DDS_PIXELFORMAT), DDS_RGBA, 0, 32, 0x3ff00000,0x000ffc00,0x000003ff,0xc0000000 }, "DXGI_FORMAT_R10G10B10A2_UNORM" },
         { { sizeof(DDS_PIXELFORMAT), DDS_RGBA, 0, 32, 0x000003ff,0x000ffc00,0x3ff00000,0xc0000000 }, "D3DFMT_A2R10G10B10" },
         { { sizeof(DDS_PIXELFORMAT), DDS_RGB, 0, 32, 0xffffffff,0x00000000,0x00000000,0x00000000 }, "DXGI_FORMAT_R32_FLOAT" },
-        { { sizeof(DDS_PIXELFORMAT), DDS_RGB, 0, 16, 0x7c00,0x03e0,0x001f,0x0000 }, "D3DFMT_X1R5G5B5" },
-        { { sizeof(DDS_PIXELFORMAT), DDS_RGB, 0, 16, 0x0f00,0x00f0,0x000f,0x0000 }, "D3DFMT_X4R4G4B4" },
-        { { sizeof(DDS_PIXELFORMAT), DDS_RGB, 0, 16, 0x00e0,0x001c,0x0003,0xff00 }, "D3DFMT_A8R3G3B2" },
-        { { sizeof(DDS_PIXELFORMAT), DDS_RGB, 0, 8, 0xe0,0x1c,0x03,0x00 }, "D3DFMT_R3G3B2" },
-        { DDSPF_L8, "DXGI_FORMAT_R8_UNORM (L8)" },
-        { DDSPF_L16, "DXGI_FORMAT_R16_UNORM (L16)" },
-        { DDSPF_A8L8, "DXGI_FORMAT_R8G8_UNORM (A8L8)" },
-        { { sizeof(DDS_PIXELFORMAT), DDS_LUMINANCE, 0, 8, 0x0f, 0x00, 0x00, 0xf0  }, "D3DFMT_A4L4" },
         { { sizeof(DDS_PIXELFORMAT), DDS_PAL8, 0, 16, 0,0,0,0}, "D3DFMT_A8P8" },
         { { sizeof(DDS_PIXELFORMAT), DDS_PAL8, 0, 8, 0,0,0,0}, "D3DFMT_P8" },
         { {}, nullptr }
     };
-
-    // TODO - DDPF_BUMPDUDV  D3DFMT_A2W10V10U10
-    // TODO - DDPF_BUMPLUMINANCE  D3DFMT_L6V5U5, D3DFMT_X8L8V8U8
 
     struct FOURCCPF
     {
@@ -175,7 +179,7 @@ namespace
         }
 
         // Need at least enough data to fill the header and magic number to be a valid DDS
-        if (fileInfo.EndOfFile.LowPart < (sizeof(DDS_HEADER) + sizeof(DWORD)))
+        if (fileInfo.EndOfFile.LowPart < DDS_MIN_HEADER_SIZE)
         {
             return E_FAIL;
         }
@@ -222,7 +226,7 @@ namespace
             return E_FAIL;
         }
 
-        ptrdiff_t offset = sizeof(uint32_t) + sizeof(DDS_HEADER);
+        ptrdiff_t offset = DDS_MIN_HEADER_SIZE;
 
         if (hdr->ddspf.flags & DDS_FOURCC)
         {
@@ -235,7 +239,7 @@ namespace
                 }
 
                 // Must be long enough for both headers and magic value
-                if (fileInfo.EndOfFile.LowPart < (sizeof(DDS_HEADER) + sizeof(uint32_t) + sizeof(DDS_HEADER_DXT10)))
+                if (fileInfo.EndOfFile.LowPart < DDS_DX10_HEADER_SIZE)
                 {
                     return E_FAIL;
                 }
