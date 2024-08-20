@@ -55,24 +55,24 @@ namespace
         { DDSPF_A8R3G3B2, "D3DFMT_A8R3G3B2" },
         { DDSPF_R3G3B2, "D3DFMT_R3G3B2" },
         { DDSPF_A4L4, "D3DFMT_A4L4" },
-        { DDSPF_L8, "DXGI_FORMAT_R8_UNORM (L8)" },
-        { DDSPF_L8_NVTT1, "DXGI_FORMAT_R8_UNORM (L8 NV)"},
-        { DDSPF_L16, "DXGI_FORMAT_R16_UNORM (L16)" },
-        { DDSPF_L16_NVTT1, "DXGI_FORMAT_R16_UNORM (L16 NV)" },
-        { DDSPF_A8L8, "DXGI_FORMAT_R8G8_UNORM (A8L8)" },
-        { DDSPF_A8L8_ALT, "DXGI_FORMAT_R8G8_UNORM (A8L8 Alt)" },
-        { DDSPF_A8L8_NVTT1, "DXGI_FORMAT_R8G8_UNORM (A8L8 NV)" },
+        { DDSPF_L8, "DXGI_FORMAT_R8_UNORM (D3DFMT_L8)" },
+        { DDSPF_L8_NVTT1, "DXGI_FORMAT_R8_UNORM (D3DFMT_L8 NV)"},
+        { DDSPF_L16, "DXGI_FORMAT_R16_UNORM (D3DFMT_L16)" },
+        { DDSPF_L16_NVTT1, "DXGI_FORMAT_R16_UNORM (D3DFMT_L16 NV)" },
+        { DDSPF_A8L8, "DXGI_FORMAT_R8G8_UNORM (D3DFMT_A8L8)" },
+        { DDSPF_A8L8_ALT, "DXGI_FORMAT_R8G8_UNORM (D3DFMT_A8L8 Alt)" },
+        { DDSPF_A8L8_NVTT1, "DXGI_FORMAT_R8G8_UNORM (D3DFMT_A8L8 NV)" },
         { DDSPF_A8, "DXGI_FORMAT_A8_UNORM" },
-        { DDSPF_V8U8, "DXGI_FORMAT_R8G8_SNORM" },
-        { DDSPF_Q8W8V8U8, "DXGI_FORMAT_R8G8B8A8_SNORM" },
-        { DDSPF_V16U16, "DXGI_FORMAT_R16G16_SNORM" },
+        { DDSPF_V8U8, "DXGI_FORMAT_R8G8_SNORM (D3DFMT_V8U8)" },
+        { DDSPF_Q8W8V8U8, "DXGI_FORMAT_R8G8B8A8_SNORM (D3DFMT_Q8W8V8U8)" },
+        { DDSPF_V16U16, "DXGI_FORMAT_R16G16_SNORM (D3DFMT_V16U16)" },
         { DDSPF_A2W10V10U10, "D3DFMT_A2W10V10U10 (mixed)" },
         { DDSPF_L6V5U5, "D3DFMT_L6V5U5 (mixed)" },
-        { DDSPF_X8L8V8U8, "D3DFMT_X8L8V8U8(mixed)"},
+        { DDSPF_X8L8V8U8, "D3DFMT_X8L8V8U8 (mixed)"},
         { { sizeof(DDS_PIXELFORMAT), DDS_RGBA, 0, 32, 0x3ff00000,0x000ffc00,0x000003ff,0xc0000000 }, "DXGI_FORMAT_R10G10B10A2_UNORM" },
         { { sizeof(DDS_PIXELFORMAT), DDS_RGBA, 0, 32, 0x000003ff,0x000ffc00,0x3ff00000,0xc0000000 }, "D3DFMT_A2R10G10B10" },
         { { sizeof(DDS_PIXELFORMAT), DDS_RGB, 0, 32, 0xffffffff,0x00000000,0x00000000,0x00000000 }, "DXGI_FORMAT_R32_FLOAT" },
-        { { sizeof(DDS_PIXELFORMAT), DDS_PAL8, 0, 16, 0,0,0,0}, "D3DFMT_A8P8" },
+        { { sizeof(DDS_PIXELFORMAT), DDS_PAL8A, 0, 16, 0,0,0,0xff00 }, "D3DFMT_A8P8" },
         { { sizeof(DDS_PIXELFORMAT), DDS_PAL8, 0, 8, 0,0,0,0}, "D3DFMT_P8" },
         { {}, nullptr }
     };
@@ -600,8 +600,11 @@ namespace
             }
         }
 
+        bool known = false;
         if (dx10ext)
         {
+            known = true;
+
             auto ext = reinterpret_cast<const DDS_HEADER_DXT10*>(reinterpret_cast<const char*>(header) + sizeof(DDS_HEADER));
 
             wprintf(L"dxgiFormat = %u: ", ext->dxgiFormat);
@@ -665,6 +668,7 @@ namespace
                 const FOURCCPF* entry = &g_FOURCCPF[j];
                 if (entry->fourCC == header->ddspf.fourCC)
                 {
+                    known = true;
                     wprintf(L"%hs\n", entry->name);
                     break;
                 }
@@ -675,29 +679,60 @@ namespace
             for (size_t j = 0; j < std::size(g_DDPF); ++j)
             {
                 const DDPF* entry = &g_DDPF[j];
-                if (header->ddspf.flags & entry->ddpf.flags)
+                if ((header->ddspf.flags == entry->ddpf.flags) && (header->ddspf.RGBBitCount == entry->ddpf.RGBBitCount))
                 {
                     if (header->ddspf.flags & DDS_PAL8)
                     {
-                        if (header->ddspf.RGBBitCount == entry->ddpf.RGBBitCount)
+                        known = true;
+                        wprintf(L"%hs\n", entry->name);
+                        break;
+                    }
+                    else if (header->ddspf.flags & DDS_LUMINANCE)
+                    {
+                        if (header->ddspf.flags & DDS_ALPHAPIXELS)
                         {
+                            if (header->ddspf.RBitMask == entry->ddpf.RBitMask
+                                && header->ddspf.ABitMask == entry->ddpf.ABitMask)
+                            {
+                                known = true;
+                                wprintf(L"%hs\n", entry->name);
+                                break;
+                            }
+                        }
+                        else if (header->ddspf.RBitMask == entry->ddpf.RBitMask)
+                        {
+                            known = true;
                             wprintf(L"%hs\n", entry->name);
                             break;
                         }
                     }
-                    else
+                    else if (header->ddspf.flags & DDS_ALPHAPIXELS)
                     {
                         if (header->ddspf.RBitMask == entry->ddpf.RBitMask
                             && header->ddspf.GBitMask == entry->ddpf.GBitMask
                             && header->ddspf.BBitMask == entry->ddpf.BBitMask
                             && header->ddspf.ABitMask == entry->ddpf.ABitMask)
                         {
+                            known = true;
                             wprintf(L"%hs\n", entry->name);
                             break;
                         }
                     }
+                    else if (header->ddspf.RBitMask == entry->ddpf.RBitMask
+                            && header->ddspf.GBitMask == entry->ddpf.GBitMask
+                            && header->ddspf.BBitMask == entry->ddpf.BBitMask)
+                    {
+                        known = true;
+                        wprintf(L"%hs\n", entry->name);
+                        break;
+                    }
                 }
             }
+        }
+
+        if (!known)
+        {
+            wprintf(L"DXGI_FORMAT_UNKNOWN!\n");
         }
 
         bool reservedUsed = false;
