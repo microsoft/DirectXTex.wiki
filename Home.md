@@ -115,3 +115,5 @@ Thanks to Paul Penson for his help with the implementation of ``MemoryStreamOnBl
 Thanks to Andrew Farrier and Scott Matloff for their on-going help with code reviews.
 
 Thanks to Park DongHa for their contribution of the JPEG/PNG auxiliary functions.
+
+Thanks to Isaac Plunkett for their help with the Standard Swizzle implementation.
