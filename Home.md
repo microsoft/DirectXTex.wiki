@@ -116,4 +116,4 @@ Thanks to Andrew Farrier and Scott Matloff for their on-going help with code rev
 
 Thanks to Park DongHa for their contribution of the JPEG/PNG auxiliary functions.
 
-Thanks to Isaac Plunkett, James Standard, and Danney Chen for their help with the Standard Swizzle implementation.
+Thanks to Isaac Plunkett, Danny Chen, Jesse Natalie, and James Stanard for their help with the Standard Swizzle implementation.
