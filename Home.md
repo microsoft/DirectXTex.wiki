@@ -100,7 +100,7 @@ For a list of known vulnerabilities, see [GitHub](https://github.com/microsoft/D
 
 # Roadmap
 
-Planned work is implementing DirectX12 features like the DirectCompute-based GPU codec (currently only supports DirectX 11), and an implementation of Standard Swizzle.
+Planned work is implementing DirectX12 features like the DirectCompute-based GPU BC6/BC7 codec (currently only supports DirectX 11), and an implementation of Standard Swizzle.
 
 New command-line tools are planned `texenvmap` for generating various styles of environment maps, and `textile` for processing data for texture tiling.
 
