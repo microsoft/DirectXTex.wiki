@@ -9,6 +9,11 @@
 * Xbox Series X|S
 * Windows Subsystem for Linux
 
+# Architecture
+* x86
+* x64
+* ARM64
+
 # For Development
 * Visual Studio 2022
 * Visual Studio 2019 (16.11)
