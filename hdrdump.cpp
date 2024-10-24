@@ -114,7 +114,7 @@ namespace
     }
 
 
-    void OutputHeader(const uint8_t* hdrData, const wchar_t* fname)
+    inline void OutputHeader(const uint8_t* hdrData, const wchar_t* fname)
     {
         wprintf(L"HDR %ls\n\n", fname);
 
