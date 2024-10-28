@@ -10,7 +10,7 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
 ``Texconv.exe`` uses the following command syntax:
 
 ```
-texconv [options] [--file-list  <filename>] <file-name(s)>
+texconv [options] [--file-list <filename>] <file-name(s)>
 ```
 
 The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, ``ppm``, ``pfm``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
