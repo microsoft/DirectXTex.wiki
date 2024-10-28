@@ -8,7 +8,7 @@ DirectXTex sample is a command-line utility analyzing the content of images.
 ``Texdiag.exe`` uses the following command syntax:
 
 ```
-texdiag <command> [options] [-flist <filename>] <file-name(s)>
+texdiag <command> [options] [--file-list <filename>] <file-name(s)>
 ```
 
 The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``, ``hdr``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
