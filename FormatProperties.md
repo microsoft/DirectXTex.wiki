@@ -12,7 +12,11 @@ size_t BitsPerPixel(DXGI_FORMAT fmt);
 ```
 
 ```cpp
-size_t BitsPerColorDXGI_FORMAT fmt);
+size_t BitsPerColor(DXGI_FORMAT fmt);
+```
+
+```cpp
+size_t BytesPerBlock(DXGI_FORMAT fmt);
 ```
 
 ```cpp
