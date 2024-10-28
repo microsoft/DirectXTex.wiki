@@ -147,6 +147,7 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 * [[HasAlpha|FormatProperties]] - Returns true of the DXGI format includes an alpha channel. Note that BC1 formats return true because they have a 'transparency bit' trick in the encoding to handle 1-bit alpha.
 * [[BitsPerPixel|FormatProperties]] - Returns the bits-per-pixel for a given DXGI format. For example, it returns 32 for ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 * [[BitsPerColor|FormatProperties]] - Returns the color-depth (aka bit-depth) for a given DXGI format. For formats with a mix of different channel sizes, it returns the color-depth of the largest channel. For example, it returns 10 for ``DXGI_FORMAT_R10G10B10A2_UNORM``.
+* [[BytesPerBlock|FormatProperties]] - Returns the number of bytes in a compressed block given a DXGI block-compression format.
 * [[FormatDataType|FormatProperties]] - Returns the primary data-type for the given DXGI format. The result is ``FORMAT_TYPE_FLOAT``, ``FORMAT_TYPE_UNORM``, ``FORMAT_TYPE_SNORM``, ``FORMAT_TYPE_UINT``, ``FORMAT_TYPE_SINT``, or ``FORMAT_TYPE_TYPELESS``.
 
 ### Image layout
