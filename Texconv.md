@@ -15,7 +15,7 @@ texconv [options] [-flist <filename>] <file-name(s)>
 
 The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, ``ppm``, ``pfm``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
 
-> The command-line parsing uses Windows-style `-` or `/` for options. It also has some POSIX-like behavior: it supports ``--version`` and ``--help`` command-line options, and the use of ``--`` disables further options parsing to support filenames that begin with `-` or `/` characters.
+> The command-line parsing uses Windows-style `-` or `/` for options. It also has some POSIX-like behavior: it supports ``--version`` and ``--help`` command-line options, and the use of ``--`` disables further options parsing to support filenames that begin with `-` or `/` characters. There are 'GNU long options' style command-line parameters that use ``--`` as well.
 
 # Optional Switches Description
 
@@ -23,21 +23,21 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched. If ``-r:keep`` is specified, then the output directory includes the subdirectory structure of the source tree. If no option is specified or ``-r:flatten`` is used, then the resulting output directory just includes the files.
 
-**-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
+**-flist _filename_**, **--file-list _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
 
-**-px _string_**: Text string to attach to the front of the resulting texture's name.
-**-sx _string_**: Text string to attach to the end of the resulting texture's name.
+**-px _string_**, **--prefix _string_**: Text string to attach to the front of the resulting texture's name.   
+**-sx _string_**, **--suffix _string_**: Text string to attach to the end of the resulting texture's name.
 
 **-o _directory_**: Output directory.
 
-**-l**: Forces the output path & filename to all lower-case. *Windows file system is case-insensitive by default, but some programs like git are case-sensitive*.
+**-l**, **--to-lowercase**: Forces the output path & filename to all lower-case. *Windows file system is case-insensitive by default, but some programs like git are case-sensitive*.
 
-**-y**: overwrite existing output file if any. By default, the tool will skip the write if the output file already exists.
+**-y**, **--overwrite**: overwrite existing output file if any. By default, the tool will skip the write if the output file already exists.
 
 
 ## File and pixel format options
 
-**-ft _file-type_**: A file type for the output texture. Use one of the following. The default value is ``dds``.
+**-ft _file-type_**, **--file-type _file-type_**: A file type for the output texture. Use one of the following. The default value is ``dds``.
  * ``bmp``: Windows BMP
  *  ``jpg``, ``jpeg``: Joint Photographic Experts Group
  * ``png``: Portable Network Graphics
@@ -48,22 +48,22 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
  *  ``wdp``, ``hdp``, ``jxr``: Windows Media Photo
  * ``ppm``, ``pfm``: Portable PixMap, Portable FloatMap (Netpbm)
 
-**-f _format_**: Output format. Specify the DXGI format without the ``DXGI_FORMAT_`` prefix (i.e. ``-f R10G10B10A2_UNORM``). It also supports some common aliases (``-f DXT1`` for ``DXGI_FORMAT_BC1_UNORM``, ``-f DXT5`` for ``DXGI_FORMAT_BC3_UNORM``, ``-f BGRA`` for ``DXGI_FORMAT_B8G8R8A8_UNORM``, ``-f BGR`` for ``DXGI_FORMAT_B8G8R8X8_UNORM``, ``-f FP16`` for ``DXGI_FORMAT_R16G16B16A16_FLOAT``, etc.)
+**-f _format_**. **--format _format_**: Output format. Specify the DXGI format without the ``DXGI_FORMAT_`` prefix (i.e. ``-f R10G10B10A2_UNORM``). It also supports some common aliases (``-f DXT1`` for ``DXGI_FORMAT_BC1_UNORM``, ``-f DXT5`` for ``DXGI_FORMAT_BC3_UNORM``, ``-f BGRA`` for ``DXGI_FORMAT_B8G8R8A8_UNORM``, ``-f BGR`` for ``DXGI_FORMAT_B8G8R8X8_UNORM``, ``-f FP16`` for ``DXGI_FORMAT_R16G16B16A16_FLOAT``, etc.)
 
 
 ## Resizing and mipmap options
 
-**-w _number_**: Width of the output texture in pixels.
-**-h _number_**: Height of the output texture in pixels. If no size is given, the size is taken from the first input image.
+**-w _number_**, **--width _number_**: Width of the output texture in pixels.   
+**-h _number_**, **--height _number_**: Height of the output texture in pixels. If no size is given, the size is taken from the first input image.
 
-**-m _number_**: Number of mipmap levels to generate in the output texture. This setting only applies to DDS output, which defaults to 0 which is generate all mipmaps. Use ``-m 1`` to remove mipmaps.
+**-m _number_**, **--mip-levels _number_**: Number of mipmap levels to generate in the output texture. This setting only applies to DDS output, which defaults to 0 which is generate all mipmaps. Use ``-m 1`` to remove mipmaps.
 
-**-pow2**: Fits each texture to a power-of-2 for width & height, minimizing changes to the aspect ratio. The maximum size for a dimension is based on the ``-fl`` switch (defaults to 16384).
+**-pow2**, **--fit-power-of-2**: Fits each texture to a power-of-2 for width & height, minimizing changes to the aspect ratio. The maximum size for a dimension is based on the ``-fl`` switch (defaults to 16384).
 
 
 ## Filtering options
 
-**-if _filter_**: Image filter used for resizing the images. Use one of the following: ``POINT``, ``LINEAR``, ``CUBIC``, ``FANT``, ``BOX``, ``TRIANGLE``, ``POINT_DITHER``, ``LINEAR_DITHER``, ``CUBIC_DITHER``, ``FANT_DITHER``, ``BOX_DITHER``, ``TRIANGLE_DITHER``, ``POINT_DITHER_DIFFUSION``, ``LINEAR_DITHER_DIFFUSION``, ``CUBIC_DITHER_DIFFUSION``, ``FANT_DITHER_DIFFUSION``, ``BOX_DITHER_DIFFUSION``, or ``TRIANGLE_DITHER_DIFFUSION``. Filters with ``DITHER`` in their name indicate that the 4x4 ordered dither algorithm, while ``DITHER_DIFFUSION`` is error diffusion dithering.
+**-if _filter_**, **--image-filter _filter_**: Image filter used for resizing the images. Use one of the following: ``POINT``, ``LINEAR``, ``CUBIC``, ``FANT``, ``BOX``, ``TRIANGLE``, ``POINT_DITHER``, ``LINEAR_DITHER``, ``CUBIC_DITHER``, ``FANT_DITHER``, ``BOX_DITHER``, ``TRIANGLE_DITHER``, ``POINT_DITHER_DIFFUSION``, ``LINEAR_DITHER_DIFFUSION``, ``CUBIC_DITHER_DIFFUSION``, ``FANT_DITHER_DIFFUSION``, ``BOX_DITHER_DIFFUSION``, or ``TRIANGLE_DITHER_DIFFUSION``. Filters with ``DITHER`` in their name indicate that the 4x4 ordered dither algorithm, while ``DITHER_DIFFUSION`` is error diffusion dithering.
 
 **-wrap**, **-mirror**: Sets the texture addressing mode for filtering to wrap or mirror, otherwise defaults to clamp.
 
@@ -72,9 +72,9 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 ## Colorspace options
 
-**-srgb**, **-srgbi**, or **-srgbo**: Use sRGB if both the input and output data are in the sRGB color format (ie. gamma ~2.2). Use sRGBi if only the input is in sRGB; use sRGBo if only the output is in sRGB.
+**-srgb**, **-srgbi** / **--srgb-in**, or **-srgbo** / **--srgb-out**: Use sRGB if both the input and output data are in the sRGB color format (ie. gamma ~2.2). Use sRGBi if only the input is in sRGB; use sRGBo if only the output is in sRGB.
 
-**-rotatecolor _rot_**: Performs color rotations and/or ST.2084 curves for converting image data to/from HDR10 signals.
+**--rotate-color _rot_**: Performs color rotations and/or ST.2084 curves for converting image data to/from HDR10 signals.
 
   * _709to2020_: Converts from Rec.709 color primaries to Rec.2020 color primaries.
   * _2020to709_: Converts from Rec.2020 color primaries to Rec.709 color primaries.
@@ -85,49 +85,49 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
   * _709toDisplayP3_: Converts from Rec.709 color primaries to Display-P3 (D65 white point)
   * _DisplayP3to709_: Converts from Display-P3 (D65 white point) to Rec.709 color primaries.
 
-**-nits _number_**: Provides a paper-white nits value for the HDR10 conversions above (defaults to 200.0) with an upper limit of 10000.
+**-nits _number_**, **--paper-white-nits _number_**: Provides a paper-white nits value for the HDR10 conversions above (defaults to 200.0) with an upper limit of 10000.
 
-**-tonemap**: Applies a *Reinhard tonemap operator* based on maximum luminosity to ensure HDR image data is adjusted to an LDR range.
+**--tonemap**: Applies a *Reinhard tonemap operator* based on maximum luminosity to ensure HDR image data is adjusted to an LDR range.
 
 
 ## Alpha options
 
-**-pmalpha**: Converts the final texture data to use premultiplied alpha. This sets an alpha mode of ``DDS_ALPHA_MODE_PREMULTIPLIED`` unless the entire alpha channel is fully opaque.
+**-pmalpha**, **--premultiplied-alpha**: Converts the final texture data to use premultiplied alpha. This sets an alpha mode of ``DDS_ALPHA_MODE_PREMULTIPLIED`` unless the entire alpha channel is fully opaque.
 
 **-alpha**: Converts a premultiplied alpha image to non-premultiplied alpha (a.k.a. straight alpha).
 
-**-sepalpha**: Separates alpha channel for resize/mipmap generation. This implies an alpha mode setting of ``DDS_ALPHA_MODE_CUSTOM`` as this is typically only used if the alpha channel doesn't contain transparency information.
+**-sepalpha**, **--separate-alpha**: Separates alpha channel for resize/mipmap generation. This implies an alpha mode setting of ``DDS_ALPHA_MODE_CUSTOM`` as this is typically only used if the alpha channel doesn't contain transparency information.
 
 > Without this flag, anywhere you have a 0 in the alpha channel, the RGB will be zero because of the fact that WIC operates with premultiplied-alpha. If the alpha channel is actually transparency, the default behavior works fine.
 
-**-at _number_**: Sets the alpha threshold value for 1-bit alpha such as BC1 or RGBA5551. Defaults to 0.5.
+**-at _number_**, **--alpha-threshold _number_**: Sets the alpha threshold value for 1-bit alpha such as BC1 or RGBA5551. Defaults to 0.5.
 
-**-keepcoverage _number_**: Preserves alpha coverage in generate mipmaps for alpha test reference value (0 to 1).
+**--keep-coverage _number_**: Preserves alpha coverage in generate mipmaps for alpha test reference value (0 to 1).
 
-**-c _color_**: Provides a colorkey/[chromakey](https://wikipedia.org/wiki/Chroma_key) value which is used to replace a specific RGB color in hexadecimal (within a tolerance) with alpha 0.0. Any existing color channel is overwritten. For example, ``-c 0000FF`` for a blue colorkey, ``-c 00FF00`` for a green colorkey, ``-c 0CFF5D`` for the typical 'green-screen' in a video.
+**-c _color_**, **--color-key _color_**: Provides a colorkey/[chromakey](https://wikipedia.org/wiki/Chroma_key) value which is used to replace a specific RGB color in hexadecimal (within a tolerance) with alpha 0.0. Any existing color channel is overwritten. For example, ``-c 0000FF`` for a blue colorkey, ``-c 00FF00`` for a green colorkey, ``-c 0CFF5D`` for the typical 'green-screen' in a video.
 
 
 ## Block Compression (BC) options
 
-**-singleproc**: If the DirectXTex library and the texconv utility are built with OpenMP enabled, by default the tool will use multi-threading for CPU-based compression of BC6H and BC7 formats to spread the compression work across multiple cores. This flag disables this behavior forcing it to remain on a single core.
+**--single-proc**: If the DirectXTex library and the texconv utility are built with OpenMP enabled, by default the tool will use multi-threading for CPU-based compression of BC6H and BC7 formats to spread the compression work across multiple cores. This flag disables this behavior forcing it to remain on a single core.
 
 **-gpu _adapterIndex_**: When compressing BC6H / BC7 content, texconv will use DirectCompute on the GPU at the given index if available. The default is 0 which is the default adapter.
 
 **-nogpu**: When compressing BC6H / BC7 content, texconv will use DirectCompute on the GPU if available. Use of this flag forces texconv to always use the software codec instead.
 
-**-bc _flags_**: Sets options for BC compression. The flags is a combination of one or more of the following:
+**-bc _flags_**, **--block-compress _flags_**: Sets options for BC compression. The flags is a combination of one or more of the following:
  * **u**: to use uniform weighting rather than perceptual (BC1-BC3)
  * **d**: use dithering (BC1-BC3)
  * **q**: Uses minimal compression (BC7: uses just mode 6)
  * **x**: Uses maximum compression (BC7: enables mode 0 & 2 usage)
 
-**-aw _number_**: Provides an alpha weighting to use with the error metric for the BC7 GPU compressor. Defaults to 1.0.
+**-aw _number_**, **--alpha-weight _number_**: Provides an alpha weighting to use with the error metric for the BC7 GPU compressor. Defaults to 1.0.
 
 
 
 ## Normal-map generation options
 
-**-nmap**: flags Indicates conversion from a height-map to a normal-map. The flags is a combination of one or more of the following, and must have one of r, g, b, a, or l:
+**-nmap _flags_**, **--normal-map _flags_**: Indicates conversion from a height-map to a normal-map. The flags is a combination of one or more of the following, and must have one of r, g, b, a, or l:
 
  * **r**: Use the red channel of the input as the height
  * **g**: Use the green channel of the input as the height
@@ -140,52 +140,52 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
  * **i**: Invert sign of the computed normal
  * **o**: Compute a rough occlusion term and encode it into the alpha channel of the output.
 
-**-nmapamp _number_**: Indicates an amplitude for the normal map, which defaults to 1.
+**-nmapamp _number_**, **--normal-map-amplitude _number_**: Indicates an amplitude for the normal map, which defaults to 1.
 
 > Remember that the output format defaults to the input format, so be sure to use ``-f`` if you want a different output format. See [[ComputeNormalMap]] for more information.
 
-**-inverty**: Inverts the value of the green channel. This is typically used for normal maps to deal with OpenGL vs. Direct3D conventions for 'push in' vs. 'push out'.
+**--invert-y**: Inverts the value of the green channel. This is typically used for normal maps to deal with OpenGL vs. Direct3D conventions for 'push in' vs. 'push out'.
 
-**-reconstructz**: Rebuilds the Z (blue) channel assuming X/Y are normals (primarily for converting from the BC5 format)
+**--reconstruct-z**: Rebuilds the Z (blue) channel assuming X/Y are normals (primarily for converting from the BC5 format)
 
-**-x2bias**: Enables special ``*2 -1`` conversion cases for converting unorm <-> float, and positive-only-floats <-> float/snorm. These are typically used with normal maps.
+**--x2-bias**: Enables special ``*2 -1`` conversion cases for converting unorm <-> float, and positive-only-floats <-> float/snorm. These are typically used with normal maps.
 
 
 ## Image operation options
 
-**-hflip**: Perform horizonal flip of image
-**-vflip**: Perform horizonal flip of image
+**-hflip**, **--horizontal-flip**: Perform horizonal flip of image
+**-vflip**, **--vertical-flip**: Perform horizonal flip of image
 
-**-swizzle _rgbamask_**: Swizzles image channels using an [HLSL-style](https://docs.microsoft.com/windows/win32/direct3dhlsl/dx9-graphics-reference-asm-ps-registers-modifiers-source-register-swizzling) mask (``rgba``, ``rrra``, ``r``, ``a``, ``xy``, etc.). The mask is 1 to 4 characters in length. A ``0`` indicates setting that channel to zero, a ``1`` indicates setting that channel to maximum.
+**--swizzle _rgbamask_**: Swizzles image channels using an [HLSL-style](https://docs.microsoft.com/windows/win32/direct3dhlsl/dx9-graphics-reference-asm-ps-registers-modifiers-source-register-swizzling) mask (``rgba``, ``rrra``, ``r``, ``a``, ``xy``, etc.). The mask is 1 to 4 characters in length. A ``0`` indicates setting that channel to zero, a ``1`` indicates setting that channel to maximum.
 
 
 ## Windows Image Component (WIC) options
 
-**-wicq _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, and ``jxr``.
+**-wicq _number_**, **--wic-quality _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, and ``jxr``.
 
-**-wiclossless**: Enable lossless encoding when encoding WIC images. Applies to ``jpg``, ``tiff``, and ``jxr``.
+**--wic-lossless**: Enable lossless encoding when encoding WIC images. Applies to ``jpg``, ``tiff``, and ``jxr``.
 
-**-wicmulti**: When encoding WIC images, the use of this flag will encode multiframe images. By default it writes only the first frame like the ``hdr`` and``tga`` writers. Note that only some WIC containers support multiframe images (notably ``gif`` and ``tif``).
+**--wic-multiframe**: When encoding WIC images, the use of this flag will encode multiframe images. By default it writes only the first frame like the ``hdr`` and``tga`` writers. Note that only some WIC containers support multiframe images (notably ``gif`` and ``tif``).
 
 
 ## DirectDraw Surface (DDS) file options
 
-**-tu**: DDS files with TYPELESS formats are treated as UNORM
-**-tf**: DDS files with TYPELESS formats are treated as FLOAT
+**-tu**, **--typeless-unorm**: DDS files with TYPELESS formats are treated as UNORM
+**-tf**, **--typeless-float**: DDS files with TYPELESS formats are treated as FLOAT
 
 > Generally typeless formats will fail most operations, so these options let you override the type.
 
-**-dword**: For DDS files that use a DWORD alignment instead of BYTE alignment (used for some legacy files typically 24bpp).
+**-dword**, **--dword-alignment*: For DDS files that use a DWORD alignment instead of BYTE alignment (used for some legacy files typically 24bpp).
 
-**-badtails**: For older DDS files that incorrectly encode the DXTn block compression mipchain surface blocks smaller than 4x4. This switch causes the loader to tolerate the slightly too short file length and to copy the 4x4 blocks to the smaller ones. The result is not identical to re-computing computing the mipchain fully, but does provide non-corrupted data.
+**--bad-tails**: For older DDS files that incorrectly encode the DXTn block compression mipchain surface blocks smaller than 4x4. This switch causes the loader to tolerate the slightly too short file length and to copy the 4x4 blocks to the smaller ones. The result is not identical to re-computing computing the mipchain fully, but does provide non-corrupted data.
 
-**-permissive**: Allows some malformed and variant header files to be loaded.
+**--permissive**: Allows some malformed and variant header files to be loaded.
 
-**-ignoremips**: Loads only the top-level mipmap, which is useful for some malformed files that are missing data.
+**--ignore-mips**: Loads only the top-level mipmap, which is useful for some malformed files that are missing data.
 
-**-fixbc4x4**: DDS files can contain BC compressed DDS files of arbitrary size, but Direct3D can only create BC resources where the top-level width & height are multiples of 4. This switch will resize the image to the proper size for loading as a texture, but any mipmaps will have to be regenerated.
+**--fix-bc-4x4**: DDS files can contain BC compressed DDS files of arbitrary size, but Direct3D can only create BC resources where the top-level width & height are multiples of 4. This switch will resize the image to the proper size for loading as a texture, but any mipmaps will have to be regenerated.
 
-**-xlum**: DDS files with L8, A8L8, or L16 formats are expanded to 8:8:8:8 or 16:16:16:16. Without this flag, they are converted to 1-channel (red) or 2-channel (red/green) formats.
+**-xlum**, **--expand-luminance**: DDS files with L8, A8L8, or L16 formats are expanded to 8:8:8:8 or 16:16:16:16. Without this flag, they are converted to 1-channel (red) or 2-channel (red/green) formats.
 
 **-dx10**: Forces DDS file output to always use the "DX10" header extension, and allows the writing of alpha mode metadata information. The resulting file may not be compatible with the legacy D3DX10 or D3DX11 libraries or older DDS readers.
 
@@ -196,18 +196,18 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **-tga20**: Forces TGA file output to include the TGA 2.0 extension area which includes gamma, alpha mode, and a time stamp.
 
-**-tgazeroalpha**: By default a TGA file with an alpha channel of all zeros is treated as 'opaque' which results in all ones for the alpha channel if present. With this switch, all zero alpha channels will be returned in their original form instead.
+**--tga-zero-alpha**: By default a TGA file with an alpha channel of all zeros is treated as 'opaque' which results in all ones for the alpha channel if present. With this switch, all zero alpha channels will be returned in their original form instead.
 
 
 ## Direct3D options
 
-**-fl _feature-level_**: Sets the target feature level which determines the maximum supported texture size: ``9.1``, ``9.2``, ``9.3``, ``10.0``, ``10.1``, ``11.0``, ``11.1``, ``12.0``, ``12.1``, or ``12.2``. Defaults to ``11.0`` which is 16834, the limit for 11.x and 12.x [Direct3D Hardware Feature Level](https://aka.ms/Apsgrj).
+**-fl _feature-level_**, **--feature-level _feature-level_**: Sets the target feature level which determines the maximum supported texture size: ``9.1``, ``9.2``, ``9.3``, ``10.0``, ``10.1``, ``11.0``, ``11.1``, ``12.0``, ``12.1``, or ``12.2``. Defaults to ``11.0`` which is 16834, the limit for 11.x and 12.x [Direct3D Hardware Feature Level](https://aka.ms/Apsgrj).
 
 ## Miscellaneous options
 
 **-nologo**: Suppress copyright message.
 
-**-timing**: Displays compression timing information
+**--timing**: Displays compression timing information
 
 
 # Examples
