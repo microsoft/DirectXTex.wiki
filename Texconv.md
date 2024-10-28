@@ -153,7 +153,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 ## Image operation options
 
-**-hflip**, **--horizontal-flip**: Perform horizonal flip of image
+**-hflip**, **--horizontal-flip**: Perform horizonal flip of image   
 **-vflip**, **--vertical-flip**: Perform horizonal flip of image
 
 **--swizzle _rgbamask_**: Swizzles image channels using an [HLSL-style](https://docs.microsoft.com/windows/win32/direct3dhlsl/dx9-graphics-reference-asm-ps-registers-modifiers-source-register-swizzling) mask (``rgba``, ``rrra``, ``r``, ``a``, ``xy``, etc.). The mask is 1 to 4 characters in length. A ``0`` indicates setting that channel to zero, a ``1`` indicates setting that channel to maximum.
