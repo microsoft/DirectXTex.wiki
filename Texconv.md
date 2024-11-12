@@ -253,7 +253,7 @@ When loading ``BMP`` files, if the WIC codec fails to load the image, the _texco
 
 Support for [OpenEXR](http://www.openexr.com/) (``EXR``) can be added to the *texconv* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library. This adds ``exr`` as an option for ``-ft``.
 
-The texconv tool supports any additional installed WIC codec. For example, if you install the [HEIF WIC Codec](https://aka.ms/heif), the tool can successfully read ``.heif`` or ``.heic`` images, and adds them as options for ``-ft``. If you install the [WEBP Codec](https://apps.microsoft.com/detail/9PG2DK419DRG), the tool can read ``.webp`` files--this codec does not support writing ``.webp`` files.
+The texconv tool supports any additional installed WIC codec. For example, if you install the [HEIF WIC Codec](https://aka.ms/heif), the tool can successfully read ``.heif`` or ``.heic`` images, and use ``.heif`` as an option for ``-ft``. If you install the [WEBP Codec](https://apps.microsoft.com/detail/9PG2DK419DRG), the tool can read ``.webp`` files--this codec does not support writing ``.webp`` files.
 
 # Further reading
 
