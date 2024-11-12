@@ -161,9 +161,9 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 ## Windows Image Component (WIC) options
 
-**-wicq _number_**, **--wic-quality _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, and ``jxr``.
+**-wicq _number_**, **--wic-quality _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, ``heif``, and ``jxr``.
 
-**--wic-lossless**: Enable lossless encoding when encoding WIC images. Applies to ``jpg``, ``tiff``, and ``jxr``.
+**--wic-lossless**: Enable lossless encoding when encoding WIC images. Applies to ``heif``, ``tiff``, and ``jxr``.
 
 **--wic-multiframe**: When encoding WIC images, the use of this flag will encode multiframe images. By default it writes only the first frame like the ``hdr`` and``tga`` writers. Note that only some WIC containers support multiframe images (notably ``gif`` and ``tif``).
 
