@@ -13,7 +13,7 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
 texconv [options] [--file-list <filename>] <file-name(s)>
 ```
 
-The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, ``ppm``, ``pfm``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, etc.).
+The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``, ``hdr``, ``phm``, ``ppm``, ``pfm``, or a WIC-supported format (``bmp``, ``jpg``, ``png``, ``jxr``, ``heif``, ``wepb``, etc.).
 
 > The command-line parsing uses Windows-style `-` or `/` for options. It also has some POSIX-like behavior: it supports ``--version`` and ``--help`` command-line options, and the use of ``--`` disables further options parsing to support filenames that begin with `-` or `/` characters. There are 'GNU long options' style command-line parameters that use ``--`` as well.
 
@@ -41,7 +41,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
  * ``bmp``: Windows BMP
  *  ``jpg``, ``jpeg``: Joint Photographic Experts Group
  * ``png``: Portable Network Graphics
- * ``dds``: DirectDraw Surface (Direct3D texture file format)
+ * ``dds``, ``ddx``: DirectDraw Surface (Direct3D texture file format)
  * ``tga``: Truevision Graphics Adapter
  * ``hdr``: Radiance RGBE
  * ``tif``, ``tiff``:  Tagged Image File Format
@@ -161,9 +161,11 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 ## Windows Image Component (WIC) options
 
-**-wicq _number_**, **--wic-quality _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tiff``, ``heif``, and ``jxr``.
+**-wicq _number_**, **--wic-quality _number_**: Provides an image quality setting to use when encoding WIC images ranging from 0.0 to 1.0. Applies to ``jpg``, ``tif``, ``heif``, and ``jxr``.
 
-**--wic-lossless**: Enable lossless encoding when encoding WIC images. Applies to ``heif``, ``tiff``, and ``jxr``.
+**--wic-lossless**: Enable lossless encoding when encoding WIC images. Applies to ``jxr``. This ignores any value for *wic-quality*.
+
+**--wic-uncompressed**: Enable uncompressed encoding for WIC images. Applies to `tif` and `heif`. This ignores any value for *wic-quality*.
 
 **--wic-multiframe**: When encoding WIC images, the use of this flag will encode multiframe images. By default it writes only the first frame like the ``hdr`` and``tga`` writers. Note that only some WIC containers support multiframe images (notably ``gif`` and ``tif``).
 
@@ -251,7 +253,7 @@ When loading ``BMP`` files, if the WIC codec fails to load the image, the _texco
 
 Support for [OpenEXR](http://www.openexr.com/) (``EXR``) can be added to the *texconv* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library. This adds ``exr`` as an option for ``-ft``.
 
-The texconv tool supports any additional installed WIC codec. For example, if you install the [HEIF WIC Codec](https://aka.ms/heif), the tool can successfully read ``.HEIF`` or ``.HEIC`` images. This WIC codec does not support writing these files formats, so texconv cannot output them.
+The texconv tool supports any additional installed WIC codec. For example, if you install the [HEIF WIC Codec](https://aka.ms/heif), the tool can successfully read ``.heif`` or ``.heic`` images, and adds them as options for ``-ft``. If you install the [WEBP Codec](https://apps.microsoft.com/detail/9PG2DK419DRG), the tool can read ``.webp`` files--this codec does not support writing ``.webp`` files.
 
 # Further reading
 
