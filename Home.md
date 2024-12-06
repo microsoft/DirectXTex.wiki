@@ -92,7 +92,7 @@ _Note that the NVIDIA tools haven't been updated in some time, and are currently
 
 ## OSS libraries
 
-* Binomial: [bc7e](https://github.com/BinomialLLC/bc7e), [](https://github.com/richgel999/bc7enc)
+* Binomial: [bc7e](https://github.com/BinomialLLC/bc7e), [bc7enc](https://github.com/richgel999/bc7enc)
 * Fabian Giesen & Sean Barrett: [stb](https://github.com/nothings/stb/blob/master/stb_dxt.h)
 * Ignacio Castano: [icbc](https://github.com/castano/icbc)
 * Rich Geldreich: [rgbcx, bc7enc](https://github.com/richgel999/bc7enc)
