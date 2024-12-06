@@ -82,8 +82,8 @@ The various video independent hardware vendors (IHVs) have their own texture too
 
 * [AMD Compress](http://developer.amd.com/tools-and-sdks/graphics-development/amdcompress/) and [Compressonator](http://gpuopen.com/gaming-product/compressonator/)
 
-* Intel ISPC compressors: [BC6H](https://software.intel.com/en-us/articles/fast-ispc-texture-compressor-update), [BC7](http://software.intel.com/en-us/articles/fast-ispc-texture-compressor)    
-[Intel Texture Works Plugin for Photoshop](https://github.com/GameTechDev/Intel-Texture-Works-Plugin), and [ISPCTextureCompressor](https://github.com/GameTechDev/ISPCTextureCompressor).
+* Intel ISPC compressors: [BC6H](https://software.intel.com/en-us/articles/fast-ispc-texture-compressor-update), [BC7](http://software.intel.com/en-us/articles/fast-ispc-texture-compressor), [ISPCTextureCompressor](https://github.com/GameTechDev/ISPCTextureCompressor)
+[Intel Texture Works Plugin for Photoshop](https://github.com/GameTechDev/Intel-Texture-Works-Plugin)
 
 * [NVIDIA Texture Tools](https://github.com/castano/nvidia-texture-tools)  
 [NVIDIA Texture Tools for Adobe Photoshop](https://developer.nvidia.com/nvidia-texture-tools-adobe-photoshop)
