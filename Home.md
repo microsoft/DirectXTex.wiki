@@ -80,7 +80,7 @@ The GPU implementation of BC6H/BC7 is from the **BC6HBC7EncoderCS** DirectComput
 ## IHV compressors
 The various video independent hardware vendors (IHVs) have their own texture toolsets as well.
 
-* [AMD Compress](http://developer.amd.com/tools-and-sdks/graphics-development/amdcompress/) and [Compressonator](http://gpuopen.com/gaming-product/compressonator/)
+* [AMD Compress](http://developer.amd.com/tools-and-sdks/graphics-development/amdcompress/) and [Compressonator](https://github.com/GPUOpen-Tools/compressonator)
 
 * Intel ISPC compressors: [BC6H](https://software.intel.com/en-us/articles/fast-ispc-texture-compressor-update), [BC7](http://software.intel.com/en-us/articles/fast-ispc-texture-compressor), [ISPCTextureCompressor](https://github.com/GameTechDev/ISPCTextureCompressor)   
 [Intel Texture Works Plugin for Photoshop](https://github.com/GameTechDev/Intel-Texture-Works-Plugin)
@@ -92,10 +92,12 @@ _Note that the NVIDIA tools haven't been updated in some time, and are currently
 
 ## OSS libraries
 
-* Binomial: [bc7e](https://github.com/BinomialLLC/bc7e), [bc7enc](https://github.com/richgel999/bc7enc)
+* Aras Pranckevičius & Michael Schmidt: [bcdec](https://github.com/iOrange/bcdec)
+* Binomial: [bc7e](https://github.com/BinomialLLC/bc7e)
+* Eric Lasota: [convection](https://github.com/elasota/ConvectionKernels)
 * Fabian Giesen & Sean Barrett: [stb](https://github.com/nothings/stb/blob/master/stb_dxt.h)
 * Ignacio Castano: [icbc](https://github.com/castano/icbc)
-* Rich Geldreich: [rgbcx, bc7enc](https://github.com/richgel999/bc7enc)
+* Rich Geldreich: [rgbcx, bc7enc](https://github.com/richgel999/bc7enc), [bc7enc_rdo](https://github.com/richgel999/bc7enc_rdo)
 * Simon Brown: [libsquish](https://oblivioncth.github.io/libsquish/)
 
 # Support
