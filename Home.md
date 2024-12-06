@@ -75,7 +75,7 @@ The **xtexconv** sample also includes some auxiliary platform-specific functiona
 
 The implementation of BC1-BC7 software compression & decompression in this library comes from the D3DX library, with some fixes included from Xbox variant libraries (XGraphics) for BC1-5. The intent of the software library here is a 'reference' compression scheme for these formats. In other words, it should always be as good as or better than legacy D3DX.
 
-The GPU implementation of BC6H/BC7 is from the **BC6BC7EncoderCS** DirectCompute 4.0 sample that originally shipped in the legacy DirectX SDK.
+The GPU implementation of BC6H/BC7 is from the **BC6HBC7EncoderCS** DirectCompute 4.0 sample that originally shipped in the legacy DirectX SDK.
 
 ## IHV compressors
 The various video independent hardware vendors (IHVs) have their own texture toolsets as well.
