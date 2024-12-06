@@ -96,7 +96,7 @@ _Note that the NVIDIA tools haven't been updated in some time, and are currently
 * Fabian Giesen & Sean Barrett: [stb](https://github.com/nothings/stb/blob/master/stb_dxt.h)
 * Ignacio Castano: [icbc](https://github.com/castano/icbc)
 * Rich Geldreich: [rgbcx, bc7enc](https://github.com/richgel999/bc7enc)
-* Simon Brown [libsquish](https://oblivioncth.github.io/libsquish/)
+* Simon Brown: [libsquish](https://oblivioncth.github.io/libsquish/)
 
 # Support
 
