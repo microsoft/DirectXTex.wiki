@@ -71,18 +71,32 @@ See [Direct3D 11 Textures and Block Compression](https://walbourn.github.io/dire
 # Xbox
 The **xtexconv** sample also includes some auxiliary platform-specific functionality for Xbox One XDK / Microsoft GDKX development, which are in the *Auxiliary* folder. This includes functions for tiling & de-tiling textures, and a variant ``.DDS`` file reader/writer for storing tiled textures. The *DirectX Tool Kit* includes the XboxDDSTextureLoader [DX11](https://github.com/Microsoft/DirectXTK/wiki/XboxDDSTextureLoader) / [DX12](https://github.com/Microsoft/DirectXTK12/wiki/XboxDDSTextureLoader) for using placement texture creation using this DDS file variant.
 
-# IHV compressors
+# BC/DXT compression
+
+The implementation of BC1-BC7 software compression & decompression in this library comes from the D3DX library, with some fixes included from Xbox variant libraries (XGraphics) for BC1-5. The intent of the software library here is a 'reference' compression scheme for these formats. In other words, it should always be as good as or better than legacy D3DX.
+
+The GPU implementation of BC6H/BC7 is from the **BC6BC7EncoderCS** DirectCompute 4.0 sample that originally shipped in the legacy DirectX SDK.
+
+## IHV compressors
 The various video independent hardware vendors (IHVs) have their own texture toolsets as well.
 
 * [AMD Compress](http://developer.amd.com/tools-and-sdks/graphics-development/amdcompress/) and [Compressonator](http://gpuopen.com/gaming-product/compressonator/)
 
 * Intel ISPC compressors: [BC6H](https://software.intel.com/en-us/articles/fast-ispc-texture-compressor-update), [BC7](http://software.intel.com/en-us/articles/fast-ispc-texture-compressor)    
-[Intel Texture Works Plugin for Photoshop](https://github.com/GameTechDev/Intel-Texture-Works-Plugin)
+[Intel Texture Works Plugin for Photoshop](https://github.com/GameTechDev/Intel-Texture-Works-Plugin), and [ISPCTextureCompressor](https://github.com/GameTechDev/ISPCTextureCompressor).
 
 * [NVIDIA Texture Tools](https://github.com/castano/nvidia-texture-tools)  
 [NVIDIA Texture Tools for Adobe Photoshop](https://developer.nvidia.com/nvidia-texture-tools-adobe-photoshop)
 
 _Note that the NVIDIA tools haven't been updated in some time, and are currently missing support for the DX10 header extension, BC6H, and BC7._
+
+## OSS libraries
+
+* Binomial: [bc7e](https://github.com/BinomialLLC/bc7e), [](https://github.com/richgel999/bc7enc)
+* Fabian Giesen & Sean Barrett: [stb](https://github.com/nothings/stb/blob/master/stb_dxt.h)
+* Ignacio Castano: [icbc](https://github.com/castano/icbc)
+* Rich Geldreich: [rgbcx, bc7enc](https://github.com/richgel999/bc7enc)
+* Simon Brown [libsquish](https://oblivioncth.github.io/libsquish/)
 
 # Support
 
