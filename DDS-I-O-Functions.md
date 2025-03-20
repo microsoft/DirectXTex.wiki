@@ -8,19 +8,33 @@ Returns the _TexMetadata_ structure from a ``.DDS`` file.
 
 ```cpp
 HRESULT GetMetadataFromDDSMemory( const void* pSource, size_t size,
-    DDS_FLAGS flags, TexMetadata& metadata );
+    DDS_FLAGS flags,
+    TexMetadata& metadata );
 
 HRESULT GetMetadataFromDDSFile( const wchar_t* szFile,
-    DDS_FLAGS flags, TexMetadata& metadata );
+    DDS_FLAGS flags,
+    TexMetadata& metadata );
 ```
 
 ```cpp
 HRESULT GetMetadataFromDDSMemoryEx( const void* pSource, size_t size,
-    DDS_FLAGS flags, TexMetadata& metadata,
-    DDSMetaData* ddPixelFormat );
+    DDS_FLAGS flags,
+    TexMetadata& metadata, DDSMetaData* ddPixelFormat );
 HRESULT GetMetadataFromDDSFileEx( const wchar_t* szFile,
-    DDS_FLAGS flags, TexMetadata& metadata,
-    DDSMetaData* ddPixelFormat );
+    DDS_FLAGS flags,
+    TexMetadata& metadata, DDSMetaData* ddPixelFormat );
+```
+
+For C++17 or later:
+
+```cpp
+HRESULT GetMetadataFromDDSMemory( const std::byte* pSource, size_t size,
+    DDS_FLAGS flags,
+    TexMetadata& metadata );
+
+HRESULT GetMetadataFromDDSMemoryEx( const std::byte* pSource, size_t size,
+    DDS_FLAGS flags,
+    TexMetadata& metadata, DDSMetaData* ddPixelFormat );
 ```
 
 # LoadFromDDSMemory, LoadFromDDSFile
@@ -28,20 +42,34 @@ Loads a ``.DDS`` file (including performing any necessary legacy conversions).
 
 ```cpp
 HRESULT LoadFromDDSMemory( const void* pSource, size_t size,
-    DDS_FLAGS flags, TexMetadata* metadata, ScratchImage& image );
+    DDS_FLAGS flags,
+    TexMetadata* metadata, ScratchImage& image );
 
 HRESULT LoadFromDDSFile( _In_z_ const wchar_t* szFile,
-    DDS_FLAGS flags, TexMetadata* metadata, ScratchImage& image );
+    DDS_FLAGS flags,
+    TexMetadata* metadata, ScratchImage& image );
 ```
 
 ```cpp
 HRESULT LoadFromDDSMemoryEx( const void* pSource, size_t size,
-    DDS_FLAGS flags, TexMetadata* metadata,
-    DDSMetaData* ddPixelFormat, ScratchImage& image );
+    DDS_FLAGS flags,
+    TexMetadata* metadata, DDSMetaData* ddPixelFormat, ScratchImage& image );
 
 HRESULT LoadFromDDSFileEx( const wchar_t* szFile,
-    DDS_FLAGS flags, TexMetadata* metadata,
-    DDSMetaData* ddPixelFormat, ScratchImage& image );
+    DDS_FLAGS flags,
+    TexMetadata* metadata, DDSMetaData* ddPixelFormat, ScratchImage& image );
+```
+
+For C++17 or later:
+
+```cpp
+HRESULT LoadFromDDSMemory( const std::byte* pSource, size_t size,
+    DDS_FLAGS flags,
+    TexMetadata* metadata, ScratchImage& image );
+
+HRESULT LoadFromDDSMemoryEx( const std::byte* pSource, size_t size,
+    DDS_FLAGS flags,
+    TexMetadata* metadata, DDSMetaData* ddPixelFormat, ScratchImage& image );
 ```
 
 # SaveToDDSMemory, SaveToDDSFile

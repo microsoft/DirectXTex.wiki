@@ -16,6 +16,14 @@ HRESULT GetMetadataFromTGAFile( const wchar_t* szFile,
     TexMetadata& metadata );
 ```
 
+For C++17 or later:
+
+```cpp
+HRESULT GetMetadataFromTGAMemory( const std::byte* pSource, size_t size,
+    TGA_FLAGS flags,
+    TexMetadata& metadata);
+```
+
 # LoadFromTGAMemory, LoadFromTGAFile
 Loads a ``.TGA`` file.
 
@@ -25,6 +33,14 @@ HRESULT LoadFromTGAMemory( const void* pSource, size_t size,
     TexMetadata* metadata, ScratchImage& image );
 
 HRESULT LoadFromTGAFile( const wchar_t* szFile,
+    TGA_FLAGS flags,
+    TexMetadata* metadata, ScratchImage& image );
+```
+
+For C++17 or later:
+
+```cpp
+HRESULT LoadFromTGAMemory( const std::byte* pSource, size_t size,
     TGA_FLAGS flags,
     TexMetadata* metadata, ScratchImage& image );
 ```

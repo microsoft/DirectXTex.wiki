@@ -14,6 +14,13 @@ HRESULT GetMetadataFromHDRFile( const wchar_t* szFile,
     TexMetadata& metadata );
 ```
 
+For C++17 or later:
+
+```cpp
+HRESULT GetMetadataFromHDRMemory( const std::byte* pSource, size_t size,
+    TexMetadata& metadata );
+```
+
 # LoadFromHDRMemory, LoadFromHDRFile
 Loads a ``.HDR`` file.
 
@@ -27,6 +34,13 @@ HRESULT LoadFromHDRFile( const wchar_t* szFile,
 
 * The data is always loaded as ``R32G32B32A32_FLOAT`` with the alpha channel always set to 1.
 * If the file contains a ``32-bit_rle_xyze`` header, no color space conversions are performed and the data is read "as is".
+
+For C++17 or later:
+
+```cpp
+HRESULT LoadFromHDRMemory( const std::byte* pSource, size_t size,
+    TexMetadata* metadata, ScratchImage& image );
+```
 
 # SaveToHDRMemory, SaveToHDRFile
 Saves an image to a ``.HDR`` file.

@@ -10,12 +10,23 @@ Returns the _TexMetadata_ metadata from a WIC-supported bitmap file.
 
 ```cpp
 HRESULT GetMetadataFromWICMemory( const void* pSource, size_t size,
-    WIC_FLAGS flags, TexMetadata& metadata,
+    WIC_FLAGS flags,
+    TexMetadata& metadata,
     std::function<void(IWICMetadataQueryReader*)> getMQR = nullptr );
 
 HRESULT GetMetadataFromWICFile( const wchar_t* szFile,
-    WIC_FLAGS flags, TexMetadata& metadata,
+    WIC_FLAGS flags,
+    TexMetadata& metadata,
     std::function<void(IWICMetadataQueryReader*)> getMQR = nullptr );
+```
+
+For C++17 or later:
+
+```cpp
+HRESULT GetMetadataFromWICMemory( const std::byte* pSource, size_t size,
+    WIC_FLAGS flags,
+    TexMetadata& metadata,
+    std::function<void __cdecl(IWICMetadataQueryReader*)> getMQR = nullptr );
 ```
 
 # LoadFromWICMemory,  LoadFromWICFile
@@ -23,12 +34,23 @@ Loads a WIC-supported bitmap file.
 
 ```cpp
 HRESULT LoadFromWICMemory( const void* pSource, size_t size,
-    WIC_FLAGS flags, TexMetadata* metadata, ScratchImage& image,
+    WIC_FLAGS flags,
+    TexMetadata* metadata, ScratchImage& image,
     std::function<void(IWICMetadataQueryReader*)> getMQR = nullptr );
 
 HRESULT LoadFromWICFile( const wchar_t* szFile,
-    WIC_FLAGS flags, TexMetadata* metadata, ScratchImage& image,
+    WIC_FLAGS flags,
+    TexMetadata* metadata, ScratchImage& image,
     std::function<void(IWICMetadataQueryReader*)> getMQR = nullptr );
+```
+
+For C++17 or later:
+
+```cpp
+HRESULT LoadFromWICMemory( const uint8_t* pSource, size_t size,
+    WIC_FLAGS flags,
+    TexMetadata* metadata, ScratchImage& image,
+    std::function<void __cdecl(IWICMetadataQueryReader*)> getMQR = nullptr );
 ```
 
 # SaveToWICMemory, SaveToWICFile
