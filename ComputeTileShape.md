@@ -1,7 +1,7 @@
 |[[DirectXTex]]|
 |---|
 
-Computes the width and height of a Direct3D 11 Tile Resource using the standard layouts for 64KiB tiles based on DXGI format.
+Computes the width and height of a Direct3D 11.2 or DirectX 12 Tile Resource using the standard layouts for 64KiB tiles based on DXGI format.
 
 ```cpp
 HRESULT ComputeTileShape(DXGI_FORMAT fmt, TEX_DIMENSION dimension,
