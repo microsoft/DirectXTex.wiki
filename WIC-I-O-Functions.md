@@ -251,19 +251,17 @@ Note that when writing out screenshots captured from Direct3D render targets, yo
 
 * JPEG-XR / HD Photo supports nearly all WIC pixel formats including floating-point for both encoding and decoding.
 
-* ``TIFF`` can contain floating-point data (128bpp or 96bpp), but the WIC built-in codec can only decode such images. It always converts floating-point data to unorm when encoding. Windows 7 incorrectly handles decoding 96bpp ``TIFF`` files, which is corrected with WIC2 by returning the new format ``GUID_WICPixelFormat96bppRGBFloat``
+* ``TIFF`` can contain floating-point data (128bpp or 96bpp), but the WIC built-in codec can only decode such images. It always converts floating-point data to unorm when encoding.
 
-* Windows WIC codec for ``.BMP`` files does not support alpha channels for 16-bit files. For 32-bit files, the alpha channel is ignored by Windows 7 or earlier. The WIC2 ``BMP`` codec can read 32-bit alpha channels if using the ``BITMAPV5HEADER`` header. DirectXTex opts into the WIC2 behavior for writing 32-bit alpha channels using the V5 header when available
+* Windows WIC codec for ``.BMP`` files does not support alpha channels for 16-bit files. The WIC2 ``BMP`` codec can read 32-bit alpha channels if using the ``BITMAPV5HEADER`` header. DirectXTex opts into the WIC2 behavior for writing 32-bit alpha channels using the V5 header when available
 
 * ``GUID_WICPixelFormat32bppRGBE`` is an 8:8:8:8 format, which does not match ``DXGI_FORMAT_R9G9B9E5_SHAREDEXP``. This WIC pixel format is therefore converted to ``GUID_WICPixelFormat128bppRGBAFloat`` and returns as ``DXGI_FORMAT_R32G32B32A32_FLOAT``.
 
-* Paletted WIC formats are not supported for writing by the SaveToWIC functions.
+* Paletted WIC formats are not supported for writing by the `SaveToWIC` functions.
 
 * When writing PNG files, if the input image format is ``DXGI_FORMAT_*_SRGB``, then the resulting file will have the ``sRGB`` rendering intent chunk. Otherwise, it will not have the ``sRGB`` chunk and instead will have an explicit ``gAMA`` chunk of 1.0.
 
 # WIC2
-WIC2 is available on Windows 8 and on Windows 7 Service Pack 1 with [KB 2670838](http://support.microsoft.com/kb/2670838) installed.
-
 * The WIC2 pixel format ``GUID_WICPixelFormat96bppRGBFloat`` loads as ``DXGI_FORMAT_R32G32B32_FLOAT``. Otherwise it converts this to ``DXGI_FORMAT_R32G32B32A32_FLOAT``.
 
 * Conversions cases for WIC2 pixel formats ``GUID_WICPixelFormat32bppRGB``, ``GUID_WICPixelFormat64bppRGB``, and ``GUID_WICPixelFormat64bppPRGBAHalf`` are included. The pixel format ``GUID_WICPixelFormat96bppRGBFixedPoint`` is converted to ``DXGI_FORMAT_R32G32B32_FLOAT`` rather than ``DXGI_FORMAT_R32G32B32A32_FLOAT``
