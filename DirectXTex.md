@@ -182,7 +182,7 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
 <table>
  <tr>
   <td>DirectXTex_Desktop_2022</td>
-  <td>Windows desktop applications for Windows 7 Service Pack 1 or later building with VS 2022 Community, Professional or higher with the latest installed Windows SDK.</td>
+  <td>Windows desktop applications for Windows 8.1 or later building with VS 2022 Community, Professional or higher with the latest installed Windows SDK.</td>
  </tr>
  <tr>
   <td>DirectXTex_Desktop_2022_Win10</td>
@@ -197,7 +197,7 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
 <table>
  <tr>
   <td>DirectXTex_Desktop_2019</td>
-  <td>Windows desktop applications for Windows 7 Service Pack 1 or later building with VS 2019 Community, Professional or higher with the latest installed Windows SDK.</td>
+  <td>Windows desktop applications for Windows 8.1 or later building with VS 2019 Community, Professional or higher with the latest installed Windows SDK.</td>
  </tr>
  <tr>
   <td>DirectXTex_Desktop_2019_Win10</td>
@@ -225,7 +225,7 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/nuget/what-is-nuget
 <table>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtex_desktop_2019/">directxtex_desktop_2019</a></td>
-  <td>This NuGet package is configured for Windows desktop C++ applications building with VS 2019 or VS 2022 Community/Professional or higher for Windows 7 Service Pack 1 or later.</td>
+  <td>This NuGet package is configured for Windows desktop C++ applications building with VS 2019 or VS 2022 Community/Professional or higher for Windows 8.1 or later.</td>
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtex_desktop_win10/">directxtex_desktop_win10</a></td>
