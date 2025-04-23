@@ -29,7 +29,7 @@ https://go.microsoft.com/fwlink/?LinkId=248926
 
 ![DirectX Logo](https://github.com/Microsoft/DirectXTex/wiki/X_jpg.jpg) **DirectXTex**, a shared source library for reading and writing ``.DDS`` files, and performing various texture content processing operations including resizing, format conversion, mip-map generation, block compression for Direct3D runtime texture resources, and height-map to normal-map conversion. This library makes use of the Windows Image Component (WIC) APIs. It also includes simple ``.TGA`` and ``.HDR`` readers and writers since these image file format are commonly used for texture content processing pipelines, but are not supported by a built-in WIC codec.
 
-See this [blog post](https://walbourn.github.io/directxtex/) for an overview.
+See this [blog post](https://walbourn.github.io/directxtex/) for an overview. For some recent changes, see [this blog post](https://walbourn.github.io/github-project-updates-2025/).
 
 [[DirectXTex]] library
 
