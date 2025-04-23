@@ -305,6 +305,8 @@ For Xbox One with the *Microsoft GDK with Xbox Extensions* installed:
 vcpkg install directxtex:x64-xbox-xboxone
 ```
 
+> If using vcpkg+MSBuild integration and the DLL versions of the libraries (i.e. not the *-static* triplets), you will need to manually define the preprocessor symbol `DIRECTX_TEX_IMPORT` or you will get link errors. This is automatically set for CMake integration when using CMake targets.
+
 ## CMake
 
 You can reference the *DirectXTex* CMake package using:
