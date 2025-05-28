@@ -31,6 +31,8 @@ https://go.microsoft.com/fwlink/?LinkId=248926
 
 See this [blog post](https://walbourn.github.io/directxtex/) for an overview. For some recent changes, see [this blog post](https://walbourn.github.io/github-project-updates-2025/).
 
+[[Getting Started]]
+
 [[DirectXTex]] library
 
 [[Texconv]] utility
