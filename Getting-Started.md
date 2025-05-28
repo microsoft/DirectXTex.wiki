@@ -111,3 +111,9 @@ int main()
     return 0;
 }
 ```
+
+# Further reading
+
+[[DirectXTex]] provides details on how to build and link the library
+
+See [[texassemble]], [[texconv]], and [[texdiag]] for more details on the command-line tools.
