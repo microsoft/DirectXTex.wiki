@@ -1,4 +1,4 @@
-The DirectXTex library is designed to operate on textures to prepare them for use by Direct3D. The project includes a C++ library, and a number of programs built using the library.
+The DirectXTex library is designed to operate on textures to prepare them for use by Direct3D. The project includes a C++ library and a number of programs built using the library.
 
 ```mermaid
 flowchart TD
