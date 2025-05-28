@@ -39,7 +39,8 @@ subgraph Image I/O
     H[HDR]
 end
 ```
-
+> WIC is the Windows Image Component which is a built-in library for reading and writing image files like BMP, PNG, JPEG, etc. The DirectXTex library makes extensive use of WIC where applicable, but also includes custom code focused on the needs of texture processing. On non-Windows platforms, WIC is not available so only a subset of functionality is implemented.
+ 
 # Command-line tools
 
 The **texassemble**, **texconv**, and **texdiag** programs are command-line tools for doing various operations related to Direct3D texture files. For example, the following will convert an image to a DDS file using BC3 format compression:
