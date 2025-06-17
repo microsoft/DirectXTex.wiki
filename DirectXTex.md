@@ -248,6 +248,10 @@ These packages are no longer supported:
 ## Using the vcpkg C++ library manager
 _DirectXTex_ is also available through the [vcpkg](https://github.com/microsoft/vcpkg) C++ Library Manager.
 
+Using 'manifest-mode' is the recommended way to integrate VCPKG into your project.
+
+For 'system-wide' access, use:
+
 ```
 vcpkg install directxtex
 ```
@@ -329,6 +333,8 @@ If using ``CMakePresets.json`` set the environment variable ``VCPKG_ROOT`` and a
 ```
 
 If not using **vcpkg**, you have to provide a per-configuration path to the individual installed package in the ``directxtex_DIR`` variable. Otherwise the ``find_package`` will fail.
+
+With Visual Studio 2022 Update 6 or later, VCPKG is available via **Microsoft.VisualStudio.Component.Vcpkg**. Use of 'manifest-mode' is recommended.
 
 ## Extensions
 
