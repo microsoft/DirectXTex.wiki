@@ -37,6 +37,14 @@ HRESULT LoadFromJPEGFile(const wchar_t* szFile, TexMetadata* metadata, ScratchIm
 HRESULT SaveToJPEGFile(const Image& image, const wchar_t* szFile);
 ```
 
+## Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or *system_error* code using `HRESULT_FROM_WIN32`).
+
+## Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
 # libpng
 
 The files `Auxiliary/DirectXTexPNG.h` and `DirectXTexPNG.cpp` implement the following wrapper functions for [libpng](https://github.com/glennrp/libpng).
@@ -67,7 +75,15 @@ HRESULT LoadFromPNGFile(const wchar_t* szFile, TexMetadata* metadata, ScratchIma
 HRESULT SaveToPNGFile(const Image& image, const wchar_t* szFile);
 ```
 
-# References
+## Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or *system_error* code using `HRESULT_FROM_WIN32`).
+
+## Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
+# Further reading
 
 * JPEG: https://www.ijg.org
 * PNG: http://www.libpng.org/pub/png/

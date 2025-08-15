@@ -28,6 +28,22 @@ This controls color space transformation for conversions.
 * *``TEX_PMALPHA_SRGB_OUT``* Indicates the output format is the sRGB format. This is implied if using a ``DXGI_FORMAT_*_SRGB`` format
 * *``TEX_PMALPHA_SRGB``* This is the same as setting both ``TEX_PMALPHA_SRGB_IN``  and ``TEX_PMALPHA_SRGB_OUT``
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
+# Remarks
+
+This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
+
+This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
+This is most useful for working with rendering that relies on premultiplied alpha blending (see _DirectX Tool Kit_ for [DX11](https://github.com/Microsoft/DirectXTK) / [DX12](https://github.com/Microsoft/DirectXTK12)).
+
 # Example
 
 ```cpp
@@ -42,15 +58,7 @@ if ( FAILED(hr) )
     ...
 ```
 
-# Remarks
-
-This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
-
-This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
-
-This is most useful for working with rendering that relies on premultiplied alpha blending (see _DirectX Tool Kit_ for [DX11](https://github.com/Microsoft/DirectXTK) / [DX12](https://github.com/Microsoft/DirectXTK12)).
-
-# Related Links
+# Further reading
 
 [Premultiplied alpha](http://www.shawnhargreaves.com/blog/premultiplied-alpha.html)  
 [Premultiplied alpha and image composition](http://www.shawnhargreaves.com/blog/premultiplied-alpha-and-image-composition.html)  

@@ -22,6 +22,24 @@ _filter_: One or more [[Filter Flags]]. The default value is ``TEX_FILTER_DEFAUL
 
 If using ``TEX_FILTER_DEFAULT``, this routine will default to using FANT if using the WIC code paths. If using the non-WIC codepaths, it defaults to BOX if the destination image is half the size in both dimensions of the source image, otherwise it defaults to LINEAR.
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, or an error code from *Windows Imaging Component*).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
+# Remarks
+
+This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
+
+This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
+The second version of _Resize_ is intended for working with 1D arrays, 2D arrays, cubemaps, and cubemap arrays with mipmaps.
+
+This function is implemented with both WIC and non-WIC code paths. The WIC code paths are used for > 8-bit color depth formats, sRGB color formats, or when WRAP/MIRROR semantics are requested.
+
 # Example
 
 If you have a 2D array of pixel data of 640 x 480 in 32 bit-per-pixel BGRA format, this products a new image 320 x 200 in size:
@@ -60,16 +78,6 @@ hr = Resize( srcImage.GetImages(), srcImage.GetImageCount(),
 if ( FAILED(hr) )
     ...
 ```
-
-# Remarks
-
-This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
-
-This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
-
-The second version of _Resize_ is intended for working with 1D arrays, 2D arrays, cubemaps, and cubemap arrays with mipmaps.
-
-This function is implemented with both WIC and non-WIC code paths. The WIC code paths are used for > 8-bit color depth formats, sRGB color formats, or when WRAP/MIRROR semantics are requested.
 
 # Release Notes
 * When resizing HDR images, be sure to stick with the default of ``TEX_FILTER_FANT`` when using WIC as the ``IWICBitmapScalar`` has limited supported for high bit-depth and extended range formats. By default, the DirectXTex library chooses to use non-WIC codepaths when resizing for > 8 color-depth images with LINEAR or CUBIC filtering, with sRGB images, with MIRROR/WRAP semantics, or when using TRIANGLE filtering. It will also select non-WIC paths when dealing with 16k textures that are too large for WIC.

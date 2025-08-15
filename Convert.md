@@ -17,6 +17,12 @@ HRESULT Convert(
 ```
 
 ```cpp
+struct ConvertOptions
+{
+    TEX_FILTER_FLAGS filter;
+    float            threshold;
+};
+
 HRESULT ConvertEx(
     const Image& srcImage,
     DXGI_FORMAT format, const ConvertOptions& options,
@@ -42,6 +48,28 @@ _threshold_: Alpha threshold used for converting to single bit alpha channels (0
 _options_: The Ex versions take the parameters _filter_, _threshold_, etc. using the ``ConvertOptions`` structure.
 
 _statusCallBack_: This is an optional status callback invoked during processing. If the status callback returns **false**, then the function is exited with an ``E_ABORT``.
+
+# Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, or an error code from *Windows Imaging Component*).
+
+If the *statusCallBack* return false, then the function exits with `E_ABORT`.
+
+On Linux or Windows Subsystem for Linux, any attempt to use WIC results in `E_NOTIMPL`.
+
+# Exceptions
+
+The majority of these functions are marked `noexcept`, and do not throw C++ exceptions.
+
+The functions which take a *statusCallBack* are not marked `noexcept` since it is possible for the callback itself to generate an exception.
+
+# Remarks
+
+This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
+
+This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
+This function is implemented with both WIC and non-WIC code paths. The non-WIC paths is generally used when the standard WIC conversion behavior is unintuitive for textures or would modify the color space in unexpected ways.
 
 # Example
 
@@ -75,11 +103,3 @@ hr = ConvertEx( srcImage.GetImages(), srcImage.GetImageCount(),
  );
 if ( FAILED(hr))
 ```
-
-# Remarks
-
-This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
-
-This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
-
-This function is implemented with both WIC and non-WIC code paths. The non-WIC paths is generally used when the standard WIC conversion behavior is unintuitive for textures or would modify the color space in unexpected ways.

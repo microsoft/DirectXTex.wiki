@@ -42,6 +42,21 @@ _amplitude_: Scaling factor for normals
 
 _format_: Format of the resulting ScratchImage
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
+# Remarks
+This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
+
+This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
+This method computes the normal by using the central difference with a kernel size of 3x3. The central differencing denominator used is 2.0. RGB channels in the destination contain biased (x,y,z) components of the normal.
+
 # Example
 
 ```cpp
@@ -56,10 +71,3 @@ hr = ComputeNormalMap( hmapImage.GetImage(0,0,0),
 if ( FAILED(hr) )
     ...
 ```
-
-# Remarks
-This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
-
-This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
-
-This method computes the normal by using the central difference with a kernel size of 3x3. The central differencing denominator used is 2.0. RGB channels in the destination contain biased (x,y,z) components of the normal.

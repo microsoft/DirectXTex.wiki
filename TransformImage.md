@@ -25,6 +25,22 @@ HRESULT TransformImage(
 
 _pixelFunc_: A callback function to invoke for each scanline of the image which outputs the new scanline.
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+
+# Exceptions
+
+These functions do not throw C++ exceptions, but are not marked `noexcept` because *pixelFunc* could generate one.
+
+# Remarks
+
+The user-supplied function always reads & writes ``DXGI_FORMAT_R32G32B32A32_FLOAT`` data in the scanlines.
+
+Block compressed formats are not supported. See [[Decompress]].
+
+This function cannot operate directly on planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
 # Example
 This function performs a colorkey or [chromakey](https://wikipedia.org/wiki/Chroma_key) transformation setting alpha to 0 (transparent) wherever the color is found and 1 (opaque) otherwise.
 
@@ -33,6 +49,7 @@ ScratchImage result;
 hr = TransformImage(image->GetImages(), image->GetImageCount(), image->GetMetadata(),
     [](XMVECTOR* outPixels, const XMVECTOR* inPixels, size_t width, size_t y)
 {
+
     static const XMVECTORF32 s_chromaKey = { 0.f, 1.f, 0.f, 0.f };
     static const XMVECTORF32 s_tolerance = { 0.2f, 0.2f, 0.2f, 0.f };
 
@@ -104,10 +121,3 @@ hr = TransformImage(image->GetImages(), image->GetImageCount(), image->GetMetada
 if (FAILED(hr))
     ...
 ```
-
-# Remarks
-The user-supplied function always reads & writes ``DXGI_FORMAT_R32G32B32A32_FLOAT`` data in the scanlines.
-
-Block compressed formats are not supported. See [[Decompress]].
-
-This function cannot operate directly on planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.

@@ -51,6 +51,24 @@ HRESULT PrepareUpload(
 
 * _loadFlags_: Values here are ``CREATETEX_DEFAULT``, ``CREATETEX_FORCE_SRGB``, and ``CREATETEX_IGNORE_SRGB``.
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return a HRESULT error code (``E_INVALIDARG``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or a value returned by Direct3D).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
+# Remarks
+
+The  ``CREATETEX_SRGB`` flag provides an option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format. This will force the resource format be one of the of ``DXGI_FORMAT_*_SRGB`` formats if it exist. Note that no pixel data conversion takes place. The ``CREATETEX_IGNORE_SRGB`` flag does the opposite; it will force the resource format to not have the ``_*_SRGB`` version.
+
+This function does not provide support for auto-gen mipmaps (the runtime/engine loaders can support this) because the assumption is if you need mipmaps with DirectTex you will call [[GenerateMipMaps]] or [[GenerateMipMaps3D]]
+
+> If support for DirectX 12 is required, you must explicitly include ``#include <d3d12.h>`` before including ``#include "DirectXTex.h"``
+
+DirectX 12 version does not support creating textures from depth/stencil non-planar data.
+
 # Example
 
 ```cpp
@@ -132,13 +150,3 @@ Note the data is copied out of the ``image`` into the UPLOAD resource by the tim
 Typically you'd add a resource barrier on the command-list for the DEFAULT resource to transition it from the initial ``D3D12_RESOURCE_STATE_COPY_DEST`` state to something like ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE`` for rendering so that when the command-list completes, the texture is ready to use.
 
 > You can obtain the ``d3dx12.h`` header from [GitHub](https://github.com/microsoft/DirectX-Headers/blob/main/include/directx/d3dx12.h). It's included in a number of DirectX 12 templates. For Xbox One, the XDK includes a ``d3dx12_x.h`` header.
-
-# Remark
-
-The  ``CREATETEX_SRGB`` flag provides an option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format. This will force the resource format be one of the of ``DXGI_FORMAT_*_SRGB`` formats if it exist. Note that no pixel data conversion takes place. The ``CREATETEX_IGNORE_SRGB`` flag does the opposite; it will force the resource format to not have the ``_*_SRGB`` version.
-
-This function does not provide support for auto-gen mipmaps (the runtime/engine loaders can support this) because the assumption is if you need mipmaps with DirectTex you will call [[GenerateMipMaps]] or [[GenerateMipMaps3D]]
-
-> If support for DirectX 12 is required, you must explicitly include ``#include <d3d12.h>`` before including ``#include "DirectXTex.h"``
-
-DirectX 12 version does not support creating textures from depth/stencil non-planar data.

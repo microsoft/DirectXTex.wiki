@@ -4,7 +4,7 @@
 These functions perform file I/O for ``.DDS`` files. These functions support many legacy Direct3D 9 ``.DDS`` files and all Direct3D 10.x/11.x era "DX10" extension ``.DDS`` files
 
 # GetMetadataFromDDSMemory, GetMetadataFromDDSFile
-Returns the _TexMetadata_ structure from a ``.DDS`` file.
+Returns the [[TexMetadata]] structure from a ``.DDS`` file.
 
 ```cpp
 HRESULT GetMetadataFromDDSMemory( const void* pSource, size_t size,
@@ -89,67 +89,22 @@ HRESULT SaveToDDSFile( const Image* images, size_t nimages,
     const TexMetadata& metadata, DDS_FLAGS flags, const wchar_t* szFile );
 ```
 
-# EncodeDDSHeader
-
-Helper functions for creating your own 'magic value' + ``DDS_HEADER`` structure. The smallest valid header is 128 bytes. The "DX10" extended header is 148 bytes. If `pDestination` is *nullptr*, it will return the amount of memory required.
-
-```cpp
-HRESULT EncodeDDSHeader( const TexMetadata& metadata, DDS_FLAGS flags,
-    void* pDestination, size_t maxsize,
-    size_t& required);
-```
-
 # Parameters
 For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
 
 The _flags_ parameter is one of the ``DDS_FLAGS`` below. By default use ``DDS_FLAGS_NONE``.
 
-The Ex versions of the metadata and load functions return the original DDS pixel format via the optional ``ddPixelFormat`` parameter. This will always be the "DX10" extended version for non-legacy DDS files which can be evaluated using the **DDSMetaData::IsDX10** helper method.
+The Ex versions of the metadata and load functions return the original DDS pixel format via the optional ``ddPixelFormat`` parameter. See [[DDSMetadata]].
 
 > Use caution when examining the values of the ``DDSMetaData`` structure as they come directly from the file. The _ddPixelFormat.size_ parameter can be either a 0 or 32 depending on the original writer of the file header.
 
-> Keep in mind that the original pixel format is subject to numerous conversions and options so the ``DXGI_FORMAT`` value returned should always be used to interpret the returned image instead of the original ``DDPIXELFORMAT`` structure information.
+# Returns 
 
-# Examples
-This is a simple loading example. A ``DDS`` file can potentially include any kind of Direct3D resource in any DXGI format, so the _TexMetadata_ info is needed to understand the full content of the file.
+These functions will succeed with an `S_OK` or will return a HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_INVALID_DATA)``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, ``HRESULT_FROM_WIN32(ERROR_HANDLE_EOF)``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or in some cases an ``HRESULT_FROM_WIN32`` result from a Win32 function failure).
 
-```cpp
-TexMetadata info;
-auto image = std::make_unique<ScratchImage>();
-HRESULT hr = LoadFromDDSFile( L"TEXTURE.DDS",
-    DDS_FLAGS_NONE, &info, *image );
-if ( FAILED(hr) )
-    // error
-```
+# Exceptions
 
-When saving a ``DDS`` file, it can contain one or more images (mipmaps, arrays, volumes, cubemaps, etc.).
-Therefore, the writer needs the _TexMetadata_ info to know how to interpret the image set.
-
-```cpp
-const Image* img = image->GetImages();
-assert( img );
-size_t nimg = image->GetImageCount();
-assert( nimg > 0 );
-HRESULT hr = SaveToDDSFile( img, nimg, image->GetMetadata(),
-     DDS_FLAGS_NONE, L"NEW_TEXTURE.DDS" );
-if ( FAILED(hr) )
-    // error
-```
-
-You can also save data directly from memory without using the intermediate **ScratchImage** at all. This example assumes a single 2D image is being written out.
-
-```cpp
-Image img;
-img.width = /*<width of pixel data>*/;
-img.height = /*<height of pixel data>*/;
-img.format = /*<any DXGI format>*/;
-img.rowPitch = /*<number of bytes in a scanline of the source data>*/;
-img.slicePitch = /*<number of bytes in the entire 2D image>*/;
-img.pixels = /*<pointer to pixel data>*/;
-HRESULT hr = SaveToDDSFile( img, DDS_FLAGS_NONE, L"NEW_TEXTURE.DDS" );
-if ( FAILED(hr) )
-    // error
-```
+These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Related Flags
 * ``DDS_FLAGS_NONE`` is the default
@@ -252,6 +207,47 @@ Many older Direct3D 9 formats that do not directly map to DXGI formats are conve
 
 Note that for Direct3D 11.1 video formats, only ``DXGI_FORMAT_YUY2`` is supported by Direct3D 9. Legacy ``DDS`` files containing FourCC "UYVY" are converted to YUY2 at load-time.
 
+# Examples
+This is a simple loading example. A ``DDS`` file can potentially include any kind of Direct3D resource in any DXGI format, so the _TexMetadata_ info is needed to understand the full content of the file.
+
+```cpp
+TexMetadata info;
+auto image = std::make_unique<ScratchImage>();
+HRESULT hr = LoadFromDDSFile( L"TEXTURE.DDS",
+    DDS_FLAGS_NONE, &info, *image );
+if ( FAILED(hr) )
+    // error
+```
+
+When saving a ``DDS`` file, it can contain one or more images (mipmaps, arrays, volumes, cubemaps, etc.).
+Therefore, the writer needs the _TexMetadata_ info to know how to interpret the image set.
+
+```cpp
+const Image* img = image->GetImages();
+assert( img );
+size_t nimg = image->GetImageCount();
+assert( nimg > 0 );
+HRESULT hr = SaveToDDSFile( img, nimg, image->GetMetadata(),
+     DDS_FLAGS_NONE, L"NEW_TEXTURE.DDS" );
+if ( FAILED(hr) )
+    // error
+```
+
+You can also save data directly from memory without using the intermediate **ScratchImage** at all. This example assumes a single 2D image is being written out.
+
+```cpp
+Image img;
+img.width = /*<width of pixel data>*/;
+img.height = /*<height of pixel data>*/;
+img.format = /*<any DXGI format>*/;
+img.rowPitch = /*<number of bytes in a scanline of the source data>*/;
+img.slicePitch = /*<number of bytes in the entire 2D image>*/;
+img.pixels = /*<pointer to pixel data>*/;
+HRESULT hr = SaveToDDSFile( img, DDS_FLAGS_NONE, L"NEW_TEXTURE.DDS" );
+if ( FAILED(hr) )
+    // error
+```
+
 # Windows Store apps
 
 [File access and permissions (Windows Runtime apps)](https://docs.microsoft.com/windows/uwp/files/file-access-permissions)
@@ -294,6 +290,8 @@ auto folder = Windows::Storage::ApplicationData::Current->TemporaryFolder;
 ```
 
 # Further reading
+
+See [[EncodeDDSHeader]]
 
 [The DDS File Format Lives](https://walbourn.github.io/the-dds-file-format-lives/)
 

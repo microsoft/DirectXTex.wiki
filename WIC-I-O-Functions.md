@@ -6,7 +6,7 @@ These functions use the Windows Imaging Component (WIC) to read or write an imag
 > WIC is not supported on Linux or Windows Subsystem for Linux, so these functions are not supported for non-Win32 platforms. WIC2 is supported on Xbox One and Xbox Series X\|S.
 
 # GetMetadataFromWICMemory, GetMetadataFromWICFile
-Returns the _TexMetadata_ metadata from a WIC-supported bitmap file.
+Returns the [[TexMetadata]] metadata from a WIC-supported bitmap file.
 
 ```cpp
 HRESULT GetMetadataFromWICMemory( const void* pSource, size_t size,
@@ -104,6 +104,57 @@ For the load functions, the _metadata_ parameter can be nullptr as this informat
 For the metadata and loading functions, _getMQR_ is an optional callback. If it is non-null and the WIC container codec supports a metadata query reader, then the callback is triggered. This allows an application to extract additional metadata from the file that is otherwise unused by DirectXTex.
 
 For the saving functions, _setCustomProps_ is an optional callback. If it is non-null, then the callback is triggered so it can set additional WIC properties such as compression methods.
+
+# Returns
+
+These functions will succeed with an `S_OK` or will return a HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or an error code from *Windows Imaging Component*).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
+# Related Flags
+* ``WIC_FLAGS_NONE`` Default flags.
+
+* ``WIC_FLAGS_FORCE_RGB`` By default we map many BGR formats directly to DXGI 1.1 formats. Use of this flag forces the use of DXGI 1.0 RGB formats instead for improved Direct3D 10.0/Windows Vista RTM/WDDM 1.0 driver support.
+
+* ``WIC_FLAGS_NO_X2_BIAS`` By default ``GUID_WICPixelFormat32bppRGBA1010102XR`` is loaded as ``R10G10B10_XR_BIAS_A2_UNORM``. Use of this flag will force it to convert to ``R10G10B10A2_UNORM`` instead.
+
+* ``WIC_FLAGS_NO_16BPP`` By default, 5:6:5 and 5:5:5:1 formats are returned as DXGI 1.2 formats. If this flag is used, the loader will expand these to R8G8B8A8 instead.
+
+* ``WIC_FLAGS_ALLOW_MONO`` By default, monochrome data is converted to greyscale. By using this flag, this data is loaded as ``R1_UNORM`` which is not supported for rendering by Direct3D.
+
+* ``WIC_FLAGS_ALL_FRAMES`` By default, only the first frame of a multi-frame file is loaded. If this flag is provided, all frames are loaded and resized to match the size of the first image to fit the DirectXTex requirements for a 2D array.
+
+## Color space
+* ``WIC_FLAGS_IGNORE_SRGB`` While there is no explicit 'sRGB' pixel format defined for WIC, the load function will check for known metadata tags and may return ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents of the same size and
+channel configuration available. If this flag is specified, any 'sRGB' metadata is ignored instead.
+
+* ``WIC_FLAGS_DEFAULT_SRGB`` When there is no explicit colorspace information, the loader assumes it's a 'standard' type unless this flag is set to indicate it should use ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents. In other words, unless this flag is set or the incoming color format is explicitly ``_SRGB``, the reader does not set sRGB colorspace metadata. *This flag is ignored if you use ``WIC_FLAGS_IGNORE_SRGB``*.
+
+* ``WIC_FLAGS_FORCE_SRGB`` When writing a file, the ``DXGI_FORMAT_*_SRGB`` formats are used to indicate the need to write with 'sRGB' metadata. If this flag is specified, 'sRGB' metadata is always written even if the input format is not explicitly an ``DXGI_FORMAT_*_SRGB`` format.
+
+* ``WIC_FLAGS_FORCE_LINEAR`` When writing a file, if the type is not a ``DXGI_FORMAT_*_SRGB`` format, then metadata for a gamma of 1.0 is written to indicate the file is in linear color space. If this flag is specified, 1.0 gamma metadata is always written even if the input format is a ``DXGI_FORMAT_*_SRGB`` format.
+
+> Note these flags apply to the JPEG, TIFF, and PNG container file formats.
+
+## Dithering
+These flags control the use of dithering for image conversions. It defaults to 'no' dithering.
+* ``WIC_FLAGS_DITHER`` WIC will use 4x4 ordered dithering.
+* ``WIC_FLAGS_DITHER_DIFFUSION`` WIC will use error-diffusion (Floyd-Steinberg dithering).
+
+## Algorithm
+These flags control the use of interpolation modes for image conversions/resizing--WIC containers support a limited number of pixel formats, so conversions are sometimes required to write out images. It defaults to "Fant"
+* ``WIC_FLAGS_FILTER_POINT`` Nearest-neighbor
+* ``WIC_FLAGS_FILTER_LINEAR`` - Bilinear interpolation
+* ``WIC_FLAGS_FILTER_CUBIC`` - Bicubic interpolation
+* ``WIC_FLAGS_FILTER_FANT`` - Fant which is equivalent to 'box' filteirng for down-scaling.
+
+> Note that WIC does not implement the Triangle filtering algorithm that is supported by DirectXTex's custom filtering paths.
+
+# Remarks
+
+Note that when writing out screenshots captured from Direct3D render targets, you typically do not want to write out the alpha channel. In this case, you should specify a target format of ``GUID_WICPixelFormat24bppBGR``, ``GUID_WICPixelFormat48bppBGR``, ``GUID_WICPixelFormat16bppBGR555``, or ``GUID_WICPixelFormat16bppBGR565``.  ``GUID_WICPixelFormat96bppRGBFloat`` is also an option when using WIC2 (see below).
 
 # Examples
 
@@ -203,49 +254,6 @@ HRESULT hr = SaveToWICFile( *img, WIC_FLAGS_NONE,
 if ( FAILED(hr) )
     // error
 ```
-
-# Related Flags
-* ``WIC_FLAGS_NONE`` Default flags.
-
-* ``WIC_FLAGS_FORCE_RGB`` By default we map many BGR formats directly to DXGI 1.1 formats. Use of this flag forces the use of DXGI 1.0 RGB formats instead for improved Direct3D 10.0/Windows Vista RTM/WDDM 1.0 driver support.
-
-* ``WIC_FLAGS_NO_X2_BIAS`` By default ``GUID_WICPixelFormat32bppRGBA1010102XR`` is loaded as ``R10G10B10_XR_BIAS_A2_UNORM``. Use of this flag will force it to convert to ``R10G10B10A2_UNORM`` instead.
-
-* ``WIC_FLAGS_NO_16BPP`` By default, 5:6:5 and 5:5:5:1 formats are returned as DXGI 1.2 formats. If this flag is used, the loader will expand these to R8G8B8A8 instead.
-
-* ``WIC_FLAGS_ALLOW_MONO`` By default, monochrome data is converted to greyscale. By using this flag, this data is loaded as ``R1_UNORM`` which is not supported for rendering by Direct3D.
-
-* ``WIC_FLAGS_ALL_FRAMES`` By default, only the first frame of a multi-frame file is loaded. If this flag is provided, all frames are loaded and resized to match the size of the first image to fit the DirectXTex requirements for a 2D array.
-
-## Color space
-* ``WIC_FLAGS_IGNORE_SRGB`` While there is no explicit 'sRGB' pixel format defined for WIC, the load function will check for known metadata tags and may return ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents of the same size and
-channel configuration available. If this flag is specified, any 'sRGB' metadata is ignored instead.
-
-* ``WIC_FLAGS_DEFAULT_SRGB`` When there is no explicit colorspace information, the loader assumes it's a 'standard' type unless this flag is set to indicate it should use ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents. In other words, unless this flag is set or the incoming color format is explicitly ``_SRGB``, the reader does not set sRGB colorspace metadata. *This flag is ignored if you use ``WIC_FLAGS_IGNORE_SRGB``*.
-
-* ``WIC_FLAGS_FORCE_SRGB`` When writing a file, the ``DXGI_FORMAT_*_SRGB`` formats are used to indicate the need to write with 'sRGB' metadata. If this flag is specified, 'sRGB' metadata is always written even if the input format is not explicitly an ``DXGI_FORMAT_*_SRGB`` format.
-
-* ``WIC_FLAGS_FORCE_LINEAR`` When writing a file, if the type is not a ``DXGI_FORMAT_*_SRGB`` format, then metadata for a gamma of 1.0 is written to indicate the file is in linear color space. If this flag is specified, 1.0 gamma metadata is always written even if the input format is a ``DXGI_FORMAT_*_SRGB`` format.
-
-> Note these flags apply to the JPEG, TIFF, and PNG container file formats.
-
-## Dithering
-These flags control the use of dithering for image conversions. It defaults to 'no' dithering.
-* ``WIC_FLAGS_DITHER`` WIC will use 4x4 ordered dithering.
-* ``WIC_FLAGS_DITHER_DIFFUSION`` WIC will use error-diffusion (Floyd-Steinberg dithering).
-
-## Algorithm
-These flags control the use of interpolation modes for image conversions/resizing--WIC containers support a limited number of pixel formats, so conversions are sometimes required to write out images. It defaults to "Fant"
-* ``WIC_FLAGS_FILTER_POINT`` Nearest-neighbor
-* ``WIC_FLAGS_FILTER_LINEAR`` - Bilinear interpolation
-* ``WIC_FLAGS_FILTER_CUBIC`` - Bicubic interpolation
-* ``WIC_FLAGS_FILTER_FANT`` - Fant which is equivalent to 'box' filteirng for down-scaling.
-
-> Note that WIC does not implement the Triangle filtering algorithm that is supported by DirectXTex's custom filtering paths.
-
-# Remarks
-
-Note that when writing out screenshots captured from Direct3D render targets, you typically do not want to write out the alpha channel. In this case, you should specify a target format of ``GUID_WICPixelFormat24bppBGR``, ``GUID_WICPixelFormat48bppBGR``, ``GUID_WICPixelFormat16bppBGR555``, or ``GUID_WICPixelFormat16bppBGR565``.  ``GUID_WICPixelFormat96bppRGBFloat`` is also an option when using WIC2 (see below).
 
 # Release Notes
 

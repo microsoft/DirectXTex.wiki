@@ -46,7 +46,9 @@ If you need Windows Runtime functionality in your application on Windows 10 or W
 > If you get an ``E_NOINTERFACE`` HRESULT back from a DirectXTex function, then you likely didn't initialize COM on the calling thread.
 
 # Functions
+
 ## DDS I/O Functions
+
 These functions perform file I/O for [DirectDraw Surface](https://docs.microsoft.com/windows/win32/direct3ddds/dx-graphics-dds-pguide) (``.DDS``) files. These functions support many legacy Direct3D 9 ``.DDS`` files and all [Direct3D 10.x/11.x era](https://walbourn.github.io/the-dds-file-format-lives/) ``DX10`` extension ``.DDS`` files.
 
 * [[GetMetadataFromDDSMemory|DDS I/O Functions]] - Extracts the metadata from a ``DDS`` file in memory
@@ -55,9 +57,10 @@ These functions perform file I/O for [DirectDraw Surface](https://docs.microsoft
 * [[LoadFromDDSFile|DDS I/O Functions]] - Loads image data from a ``DDS`` file on disk
 * [[SaveToDDSMemory|DDS I/O Functions]] - Creates a ``DDS`` file in memory
 * [[SaveToDDSFile|DDS I/O Functions]] - Creates a ``DDS`` file on disk
-* [[EncodeDDSHeader|DDS I/O Functions]] - Helper for creating your own DDS files
+* [[EncodeDDSHeader]] - Helper for creating your own DDS files
 
 ## HDR I/O Functions
+
 The [Radiance RGBE](https://wikipedia.org/wiki/RGBE_image_format) (``.HDR``) format is commonly used as a texture source file format in game development for high-dynamic range images, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
 
 * [[GetMetadataFromHDRMemory|HDR I/O Functions]] - Extracts the metadata from a ``HDR`` file in memory
@@ -68,6 +71,7 @@ The [Radiance RGBE](https://wikipedia.org/wiki/RGBE_image_format) (``.HDR``) for
 * [[SaveToHDRFile|HDR I/O Functions]] - Creates a ``HDR`` file on disk
 
 ## TGA I/O Functions
+
 The [Targa Truevision](http://wikipedia.org/wiki/Truevision_TGA) (``.TGA``) format is commonly used as a texture source file format in game development, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
 
 * [[GetMetadataFromTGAMemory|TGA I/O Functions]] - Extracts the metadata from a ``TGA`` file in memory
@@ -78,6 +82,7 @@ The [Targa Truevision](http://wikipedia.org/wiki/Truevision_TGA) (``.TGA``) form
 * [[SaveToTGAFile|TGA I/O Functions]] - Creates a ``TGA`` file on disk
 
 ## WIC I/O Functions
+
 These functions use the [Windows Imaging Component](https://docs.microsoft.com/windows/win32/wic/-wic-about-windows-imaging-codec) (WIC) to read or write an image file. There are built-in WIC codecs in Windows for ``.BMP``, ``.PNG``, ``.GIF``, ``.TIFF``, ``.JPEG``, and JPEG-XR / HD Photo images. Some containers (``.GIF`` and ``.TIFF``) can contain multi-frame bitmaps files.
 
 * [[GetMetadataFromWICMemory|WIC I/O Functions]] - Extracts the metadata from a WIC-supported file in memory
@@ -90,6 +95,7 @@ These functions use the [Windows Imaging Component](https://docs.microsoft.com/w
 > These functions also work with additional installed codecs. For example, you can read HEIF files if you install the [HEIF WIC Codec](https://aka.ms/heif), but this only supports reading so the save functions can't write these files.
 
 ## Texture Functions
+
 Functions for doing texture processing based on DirectXTex data typically loaded from a WIC or ``TGA`` image file and then written to a ``.DDS`` file.
 
 _The majority of these functions cannot operate on planar or palettized formats. For video formats, AYUV, Y410, Y416, YUY2, Y216, and Y416 are supported and all operations are performed in RGB colorspace._
@@ -113,6 +119,7 @@ _The majority of these functions cannot operate on planar or palettized formats.
 See [[Filter Flags]], [[Texconv]], [[Texassemble]]
 
 ## Direct3D 11 / DirectX 12 Helper Functions
+
 Functions for working with the Direct3D 11 / DirectX 12 API using DirectXTex image data.
 
 * [[IsSupportedTexture]] - Returns true if the given texture metadata is supported by the device
@@ -121,9 +128,11 @@ Functions for working with the Direct3D 11 / DirectX 12 API using DirectXTex ima
 * [[CaptureTexture]] - Captures a Direct3D render target and returns an image.
 
 ## Utility Functions
+
 These functions provide utility functionality when working with ``DXGI_FORMAT`` throughout the library.
 
 ### WIC helpers
+
 * [[GetWICCodec]] - Returns a WIC GUID for a given file container given a simple enumeration value. This function is optional and you can instead use the WIC container GUID directly instead.
 
 > This function exists to make it easier to use the WIC I/O DirectXTex functions without having to include the ``wincodec.h`` header globally.
@@ -132,6 +141,7 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 * [[SetWICFactory|WICFactory]] - Helper to set the WIC factory to use in _DirectXTex_.
 
 ### DXGI format tests
+
 * [[IsValid|FormatTests]] - Returns false if the DXGI format is unknown.
 * [[IsCompressed|FormatTests]] - Returns true if the DXGI format is a block compressed format.
 * [[IsPacked|FormatTests]] - Returns true if the DXGI format is a 'packed' format (such as 4:2:2 video formats)
@@ -144,6 +154,7 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 * [[IsTypeless|FormatTests]] - Returns true if the DXGI format is a 'typeless' format. If partialTypeless is 'true' (the default) then formats with both typeless and typed content return true. If partialTypeless is 'false', then the mixed DXGI types (such as ``DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS``) will return false instead.
 
 ### DXGI format properties
+
 * [[HasAlpha|FormatProperties]] - Returns true of the DXGI format includes an alpha channel. Note that BC1 formats return true because they have a 'transparency bit' trick in the encoding to handle 1-bit alpha.
 * [[BitsPerPixel|FormatProperties]] - Returns the bits-per-pixel for a given DXGI format. For example, it returns 32 for ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 * [[BitsPerColor|FormatProperties]] - Returns the color-depth (aka bit-depth) for a given DXGI format. For formats with a mix of different channel sizes, it returns the color-depth of the largest channel. For example, it returns 10 for ``DXGI_FORMAT_R10G10B10A2_UNORM``.
@@ -151,11 +162,13 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 * [[FormatDataType|FormatProperties]] - Returns the primary data-type for the given DXGI format. The result is ``FORMAT_TYPE_FLOAT``, ``FORMAT_TYPE_UNORM``, ``FORMAT_TYPE_SNORM``, ``FORMAT_TYPE_UINT``, ``FORMAT_TYPE_SINT``, or ``FORMAT_TYPE_TYPELESS``.
 
 ### Image layout
+
 * [[ComputePitch]] - Returns both the row and slice pitch for a given width, height, and DXGI format. It supports a number of flags for overriding the default byte-alignment usually used by ``DDS`` files and Direct3D 11 resources.
 * [[ComputeScanlines]] - Returns the number of horizontal scanlines in an image given the DXGI format and pixel height.
 * [[ComputeTileShape]] - Computes Direct3D tile resource standard dimensions.
 
 ### DXGI format type promoters
+
 * [[MakeSRGB|FormatPromoters]] - Converts a DXGI format to the sRGB equivalent if any.
 * [[MakeLinear|FormatPromoters]] - Converts a DXGI format to the non-sRGB equivalent.
 * [[MakeTypeless|FormatPromoters]] - Converts a DXGI format to a TYPELESS equivalent if any. This does not modify depth/stencil formats which have multiple 'typeless' mappings.
@@ -165,7 +178,10 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 _Note if there is no format that matches the desired property for the input format, the original format is returned._
 
 # Structures
+
 [[TexMetadata]] contains metadata information about the texture resource and organization such as width, height, depth, format, dimension, etc.
+
+[[DDSMetadata]] is used to return extended metadata from DDS files.
 
 [[Image]] contains information about the surface including width, height, format, rowPitch, slicePitch, and a pointer to pixel data. Note that for 1D and 2D images, slicePitch should be set to the full size of the image.
 
@@ -176,7 +192,9 @@ _Note if there is no format that matches the desired property for the input form
 [[Rect|CopyRectangle]] contains a simple pixel-based rectangle used by the [[CopyRectangle]] function.
 
 # Adding to a VS solution
+
 ## Using project-to-project references
+
 In your application's solution, right-click on the Solution and use "Add \ Existing Project..." to add the appropriate ``.vcxproj`` file to your solution.
 
 <table>
@@ -220,6 +238,7 @@ See the [Visual C++ Team Blog](https://devblogs.microsoft.com/cppblog/flexible-p
  >  DirectXTex was never supported on Windows Phone 8.0, because WIC is not available on that platform. The ``.DDS`` files it generates are suitable for use on Windows Phone 8.x assuming the pixel format is supported by the device (Feature Level 9.3).
 
 ## Using NuGet package manager
+
 Alternatively you can use [NuGet](https://docs.microsoft.com/nuget/what-is-nuget) to install one of the DirectXTex packages. Use *Project / Manage NuGet Packages...* then select "Online" and search for "DirectXTex".
 
 <table>
@@ -246,6 +265,7 @@ These packages are no longer supported:
 * [Windows desktop app using VS 2015](https://www.nuget.org/packages/directxtex_desktop_2015/)
 
 ## Using the vcpkg C++ library manager
+
 _DirectXTex_ is also available through the [vcpkg](https://github.com/microsoft/vcpkg) C++ Library Manager.
 
 Using 'manifest-mode' is the recommended way to integrate VCPKG into your project.
@@ -277,7 +297,7 @@ The **vcpkg** port supports five optional features. The default is to build with
 * ``tools``: Installs texture command-line tools
 * ``spectre``: Builds the library with Spectre-mitigation enabled
 * ``openexr``: Adds OpenEXR support
-* ``xbox``: Adds support for Xbox off-line content processing; requires the *Microsoft GDKX*
+* ``xbox``: Adds support for Xbox off-line content processing; requires the *Microsoft GDK with Xbox Extensions*
 
 For [Windows Subsystem for Linux](https://docs.microsoft.com/windows/wsl/install-win10), use:
 
@@ -351,6 +371,7 @@ The _DirectXTex_ library assumes your binary is linking with the following syste
 On _Windows Subsystem for Linux_, Windows Imaging Component (WIC) is not available so functionality that requires WIC is not present for that platform. Only DDS, HDR, and TGA file support is included. To support PNG and/or JPEG on this platform, see [[Using-JPEG-PNG-OSS]].
 
 # Release Notes
+
 * The alpha mode specification for ``DDS`` files was updated between the March 2013 and April 2013 releases. Any ``DDS`` files created using the ``DDS_FLAGS_FORCE_DX10_EXT_MISC2`` flag or the [[texconv]] ``-dx10`` switch using the March 2013 release should be refreshed.
 
 * Due to the underlying Windows BMP WIC codec, alpha channels are not supported for 16bpp or 32bpp BMP pixel format files. In Windows 8.x and later, the Windows BMP WIC codec does support 32bpp pixel formats with alpha when using the ``BITMAPV5HEADER`` file header.

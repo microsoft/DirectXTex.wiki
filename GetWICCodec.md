@@ -7,6 +7,8 @@ Returns a WIC GUID for a given file container given a simple enumeration value. 
 REFGUID GetWICCodec( _In_ WICCodecs codec );
 ```
 
+> This function is not supported on Linux or Windows Subsystem for Linux.
+
 # Parameters
 
 The _codecs_ enumeration is one of the following values:
@@ -19,7 +21,16 @@ The _codecs_ enumeration is one of the following values:
 * ``WIC_CODEC_WMP`` Windows Media Photo / HD Photo / JPEG XR (``.hdp``, ``.jxr``, ``.wdp``).
 * ``WIC_CODEC_ICO`` Windows Icon (``.ico``)
 
+# Returns
+
+Returns a `GUID` or a `GUID_NULL`.
+
+# Exceptions
+
+This function is marked `noexcept`, and does not throw C++ exceptions.
+
 # Remarks
+
 The primary benefit of this function is that you do not have to include ``<wincodec.h>`` for every client module that calls DirectXTex's [[WIC I/O Functions]].
 
 # Platform notes

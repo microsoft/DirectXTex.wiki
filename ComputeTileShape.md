@@ -14,8 +14,19 @@ struct TileShape
     size_t width;
     size_t height;
     size_t depth;
+
+    void GetTileShape11(D3D11_TILE_SHAPE& tile) const;
+    void GetTileShape12(D3D12_TILE_SHAPE& tile) const;
 };
 ```
+
+# Returns
+
+These functions will succeed with an `S_OK` or will return a HRESULT error code (``E_INVALIDARG``).
+
+# Exceptions
+
+This function is marked `noexcept`, and does not throw C++ exceptions.
 
 # Remarks
 

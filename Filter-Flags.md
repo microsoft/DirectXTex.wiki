@@ -2,10 +2,10 @@
 |---|
 
 ```cpp
-enum TEX_FILTER_FLAGS
+enum TEX_FILTER_FLAGS : uint32_t
 ```
 
-``TEX_FILTER_DEFAULT`` Default flags
+``TEX_FILTER_DEFAULT`` Default flags.
 
 # Algorithm
 This selects the filtering mode used for resizing and mipmap generation. In most cases it defaults to using "Fant" (aka "Box").

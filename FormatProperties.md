@@ -27,8 +27,16 @@ FORMAT_TYPE FormatDataType(DXGI_FORMAT fmt);
 
 These functions all take a ``DXGI_FORMAT`` as their input value.
 
-# Return value
+# Returns
 
 Unsupported formats for the given function results in a `0` return value.
 
 The ``FormatDataType`` function returns ``FORMAT_TYPE_FLOAT``, ``FORMAT_TYPE_UNORM``, ``FORMAT_TYPE_SNORM``, ``FORMAT_TYPE_UINT``, ``FORMAT_TYPE_SINT`` or otherwise ``FORMAT_TYPE_TYPELESS``.
+
+# Remarks
+
+The `BytesPerBlock` will return a 0 size for any input that is not a block-compressed (BC) format.
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.

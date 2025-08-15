@@ -15,6 +15,14 @@ struct TexMetadata
     uint32_t        miscFlags2;
     DXGI_FORMAT     format;
     TEX_DIMENSION   dimension;
+
+    size_t ComputeIndex(size_t mip, size_t item, size_t slice) const;
+    bool IsCubemap() const;
+    bool IsPMAlpha();
+    void SetAlphaMode(TEX_ALPHA_MODE mode);
+    bool IsVolumemap();
+    uint32_t CalculateSubresource(size_t mip, size_t item) const;
+    uint32_t CalculateSubresource(size_t mip, size_t item, size_t plane) const;
 }
 ```
 
@@ -29,7 +37,6 @@ struct TexMetadata
 * **mipLevels** should be 1 for non-mipmapped images.
 
 * **dimension** can be 1D, 2D, or 3D.  ``D3D1x_RESOURCE_DIMENSION_BUFFER`` is not a valid value.
-
 
 # Methods
 
@@ -47,14 +54,19 @@ struct TexMetadata
 
 * **IsVolumemap**: Returns true if the image data is a volume map (i.e. 3D texture) as indicated by _dimension_.
 
+# Exceptions
+
+These methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Remarks
 
 The alpha modes are ``TEX_ALPHA_MODE_UNKNOWN``, ``TEX_ALPHA_MODE_STRAIGHT``, ``TEX_ALPHA_MODE_PREMULTIPLIED``, ``TEX_ALPHA_MODE_OPAQUE``, and ``TEX_ALPHA_MODE_CUSTOM``. They match ``DDS_ALPHA_MODE``.
-
-# Remarks
 
 * ``TEX_DIMENSION_TEXTURE1D``, ``TEX_DIMENSION_TEXTURE2D``, and ``TEX_DIMENSION_TEXTURE3D`` are aliases for ``D3D10_RESOURCE_DIMEMSION``,  ``D3D11_RESOURCE_DIMENSION``, and ``D3D12_RESOURCE_DIMENSION`` values.
 
 * ``TEX_MISC_TEXTURECUBE`` is an alias for the same ``D3D10_RESOURCE_MISC_FLAG`` and ``D3D11_RESOURCE_MISC_FLAG``.
 
 * ``TEX_MISC2_ALPHA_MODE_MASK`` is a mask for _miscFlags2_ to obtain the ``TEX_ALPHA_MODE``.
+
+* The plane index version of `CalculateSubresource` only applies for Direct3D 12. In Direct3D 11, planar surfaces are not representive as distinct subresources.
+

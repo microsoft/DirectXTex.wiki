@@ -27,9 +27,13 @@ DXGI_FORMAT MakeTypelessFLOAT(DXGI_FORMAT fmt);
 
 These functions all take a ``DXGI_FORMAT`` as input.
 
-# Return value
+# Returns
 
 The return value is the promoted type if it exists. Otherwise, the original input type is returned.
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 

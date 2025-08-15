@@ -57,6 +57,19 @@ HRESULT SaveToHDRFile( const Image& image, const wchar_t* szFile );
 # Parameters
 For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return a HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``HRESULT_FROM_WIN32(ERROR_INVALID_DATA)``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, ``HRESULT_FROM_WIN32(ERROR_FILE_TOO_LARGE)``
+or in some cases an ``HRESULT_FROM_WIN32`` result from a Win32 function failure).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
+# Remarks
+
+* The reader only supports -Y +X format headers
+
 # Examples
 This is a simple loading example. The ``HDR`` format cannot contain complicated multi-image formats, so the _TexMetadata_ info is redundant information.
 
@@ -91,10 +104,6 @@ HRESULT hr = SaveToHDRFile( img, L"NEW_IMAGE.HDR" );
 if ( FAILED(hr) )
     // error
 ```
-
-# Implementation Notes
-
-* The reader only supports -Y +X format headers
 
 # Windows Store apps
 

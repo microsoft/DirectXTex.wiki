@@ -21,6 +21,20 @@ HRESULT EvaluateImage(const Image* images, size_t nimages, const TexMetadata& me
 
 _pixelFunc_: A callback function to invoke for each scanline of the image.
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+
+# Exceptions
+
+These functions do not throw C++ exceptions, but are not marked `noexcept` because *pixelFunc* could generate one.
+
+# Remarks
+
+Image data is converted to ``DXGI_FORMAT_R32G32B32A32_FLOAT`` for this operation. BC data is automatically decompressed.
+
+This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
 # Example
 
 This function computes the maximum luminance of an input.
@@ -45,8 +59,3 @@ HRESULT hr = EvaluateImage(*image.GetImage(0, 0, 0),
 if (FAILED(hr))
     ...
 ```
-
-# Remarks
-Image data is converted to ``DXGI_FORMAT_R32G32B32A32_FLOAT`` for this operation. BC data is automatically decompressed.
-
-This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.

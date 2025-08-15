@@ -41,10 +41,14 @@ A non-standard pitch can computed by the use of the _flags_ parameter:
 
 _These flags only effect standard color formats. They have no effect on BC, packed, or planar format._
 
-# Return values
+# Returns
 
 In most cases the function returns ``S_OK`` and valid output parameters ``rowPitch`` and ``slicePitch``.
 
 If the input DXGI format is unknown, then it can return ``E_INVALIDARG``, which only happens if ``BitsPerPixel`` returns 0.
 
 In 32-bit builds, the function will return ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)`` if either of the computed pitch values exceed the range of ``size_t``.
+
+# Exceptions
+
+This function is marked `noexcept`, and does not throw C++ exceptions.

@@ -20,6 +20,13 @@ HRESULT Compress(
 ```
 
 ```cpp
+struct CompressOptions
+{
+    TEX_COMPRESS_FLAGS flags;
+    float              threshold;
+    float              alphaWeight;
+};
+
 HRESULT CompressEx(
     const Image& srcImage,
     DXGI_FORMAT format,
@@ -73,7 +80,7 @@ HRESULT CompressEx(
     std::function<bool (size_t, size_t)> statusCallBack = nullptr);
 ```
 
-> GPU compression is not yet supported for DirectX 12 devices.
+> GPU compression is not yet supported for DirectX 12 devices, Linux, or Windows Subsystem for Linux.
 
 # Parameters
 
@@ -92,6 +99,18 @@ _alphaWeight_: Used to weight the error metric's alpha computation for the BC7 G
 _options_: The Ex versions take the parameters _compress_, _threshold_, _alphaWeight_, etc. using the ``CompressOptions`` structure.
 
 _statusCallBack_: This is an optional status callback invoked during processing. If the status callback returns **false**, then the function is exited with an ``E_ABORT``.
+
+# Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+
+If trying to use `TEX_COMPRESS_PARALLEL` and the library was built without OpenMP support, it will return `E_NOTIMPL`.
+
+# Exceptions
+
+The majority of these functions are marked `noexcept`, and do not throw C++ exceptions.
+
+The functions which take a *statusCallBack* are not marked `noexcept` since it is possible for the callback itself to generate an exception.
 
 # Related flags
 ``TEX_COMPRESS_DEFAULT`` Default flags.
@@ -118,6 +137,18 @@ _The [sRGB color space](http://wikipedia.org/wiki/SRGB) overall is approximately
 * ``TEX_COMPRESS_BC7_USE_3SUBSETS`` Indicates that BC7 compression should use the 3 subset modes (mode 0 and 2). Otherwise it skips these to improve compression performance. This does not usually have significant quality impacts as modes 0 & 2 are rarely selected. Also note that BC6H does not have 3-subset partition modes.
 
 * ``TEX_COMPRESS_BC7_QUICK`` Indicates that the BC7 compression should check the minimal number of modes (typically just mode 6). This is significantly faster compression, but is not as high-quality as standard BC7. It is better quality than using BC1/BC2/BC3 compression.
+
+# Remarks
+
+By default, the BC1 - BC3 color encoding algorithms will use a perceptual weighting of the Red and Blue channels which usually gives better visual results for standard color textures. For textures that do not contain color data, you will likely want to use ``TEX_COMPRESS_UNIFORM`` to disable the perceptual weighting.
+
+When compressing for BC4, only the RED channel in the original image is used. When compressing for BC5, only the RED and GREEN channels are used.
+
+The DirectXTex library functions allow arbitrary sized images to handle non-power-of-2 mipmapped BC textures. Note that Direct3D will not allow a resource to be created using BC format with the top-level size set to something other than a multiple of 4 in width and height, even though it does allow the mipchain below it to _not_ meet that requirement. In other words, the library allows some textures to be compressed that are not actually valid on Direct3D 11.
+
+> Note that on DirectX 12, there is an optional feature of the DirectX Agility SDK 1.4 / Windows 11 or later that does support the top-level of a BC texture not being a multiple of 4. See ``D3D12_FEATURE_DATA_D3D12_OPTIONS8.UnalignedBlockTexturesSupported``.
+
+This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
 
 # Example
 
@@ -151,18 +182,6 @@ if ( FAILED(hr) )
     ...
 ```
 
-# Remarks
-
-By default, the BC1 - BC3 color encoding algorithms will use a perceptual weighting of the Red and Blue channels which usually gives better visual results for standard color textures. For textures that do not contain color data, you will likely want to use ``TEX_COMPRESS_UNIFORM`` to disable the perceptual weighting.
-
-When compressing for BC4, only the RED channel in the original image is used. When compressing for BC5, only the RED and GREEN channels are used.
-
-The DirectXTex library functions allow arbitrary sized images to handle non-power-of-2 mipmapped BC textures. Note that Direct3D will not allow a resource to be created using BC format with the top-level size set to something other than a multiple of 4 in width and height, even though it does allow the mipchain below it to _not_ meet that requirement. In other words, the library allows some textures to be compressed that are not actually valid on Direct3D 11.
-
-> Note that on DirectX 12, there is an optional feature of the DirectX Agility SDK 1.4 / Windows 11 or later that does support the top-level of a BC texture not being a multiple of 4. See ``D3D12_FEATURE_DATA_D3D12_OPTIONS8.UnalignedBlockTexturesSupported``.
-
-This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
-
 # Release Notes
 
 The software based encoder for BC6H and BC7 is computationally expensive and can be quite slow. The DirectCompute based encoder which is much faster has been integrated into the DirectXTex library, but the standalone version is also available on [GitHub](https://github.com/walbourn/directx-sdk-samples/tree/main/BC6HBC7EncoderCS).
@@ -173,7 +192,7 @@ The CPU-based compressor will use all cores on a system if given ``TEX_COMPRESS_
 
 The DirectCompute GPU-based compressor makes use of the device's immediate context.
 
-# Related Links
+# Further reading
 
 [Compressed Texture Resources (Direct3D 9)](https://docs.microsoft.com/windows/win32/direct3d9/compressed-texture-resources)  
 [Block Compression (Direct3D 10)](https://docs.microsoft.com/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression)  

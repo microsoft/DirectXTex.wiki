@@ -20,6 +20,30 @@ HRESULT CaptureTexture(
     D3D12_RESOURCE_STATES afterState = D3D12_RESOURCE_STATE_RENDER_TARGET );
 ```
 
+# Parameters
+
+These functions take a Direct3D device and either a device context or command queue to perform the 'read back' operation.
+
+For Direct3D 12, the before and after resource states are provided for any required resource state transitions. The *isCubeMap* indicates the *result* should assume the texture array is a cubemap array.
+
+# Returns
+
+The function will succeed with an `S_OK` or will return a HRESULT error code (``E_INVALIDARG``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or a value returned by Direct3D).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
+# Remarks
+
+This function can support capturing 1D, 1D array, 2D, 2D array, cubemap, cubemap array, and 3D textures in the full range of DXGI formats.
+
+MSAA textures are resolved before being captured.
+
+> If support for DirectX 12 is required, you must explicitly include ``#include <d3d12.h>`` before including ``#include "DirectXTex.h"``
+
+DirectX 12 version does not support capturing textures from depth/stencil planar formats.
+
 # Example
 
 ```cpp
@@ -34,13 +58,3 @@ if ( SUCCEEDED(hr) )
     {
         ...
 ```
-
-# Remarks
-
-This function can support capturing 1D, 1D array, 2D, 2D array, cubemap, cubemap array, and 3D textures in the full range of DXGI formats.
-
-MSAA textures are resolved before being captured.
-
-> If support for DirectX 12 is required, you must explicitly include ``#include <d3d12.h>`` before including ``#include "DirectXTex.h"``
-
-DirectX 12 version does not support capturing textures from depth/stencil planar formats.

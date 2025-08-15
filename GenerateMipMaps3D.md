@@ -26,6 +26,26 @@ _filter_: See [[Filter Flags]]. Note that for non-power-of-2 depth volume maps, 
 
 _levels_: Number of mip map levels including base. A value of 0 indicates creating a full mipmap chain down to 1x1x1.
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, or an error code from *Windows Imaging Component*).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
+# Remarks
+
+This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
+
+This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
+Each miplevel of a 3D volume texture is half the size in width & height and half the number of slices of the one above to a minimum of 1.
+
+This function does not make use of WIC for resizing since volume textures require 3D filtering methods.
+
+**Note:** All slices in a miplevel must be in contiguous memory for working with Direct3D, which is how _ScratchImage_ is implemented.
+
 # Example
 
 ```cpp
@@ -39,15 +59,3 @@ hr = GenerateMipMaps3D( baseImages.GetImages(), baseImages.GetImageCount(),
 if ( FAILED(hr) )
     ...
 ```
-
-# Remarks
-
-This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
-
-This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
-
-Each miplevel of a 3D volume texture is half the size in width & height and half the number of slices of the one above to a minimum of 1.
-
-This function does not make use of WIC for resizing since volume textures require 3D filtering methods.
-
-**Note:** All slices in a miplevel must be in contiguous memory for working with Direct3D, which is how _ScratchImage_ is implemented.

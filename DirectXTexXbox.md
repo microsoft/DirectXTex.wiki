@@ -29,6 +29,14 @@ Helper for creating your own DDS files
 # Structures
 **XboxImage** is a variant of [[Image]] with additional metadata.
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, or an error code from *Windows Imaging Component*).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
 # Adding to a VS solution
 ## Using project-to-project references
 In your application's solution, right-click on the Solution and use "Add \ Existing Project..." to add the appropriate ``.vcxproj`` file to your solution.
@@ -54,6 +62,9 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
   <td>This project is a variant of <i>DirectXTex_Desktop_2019</i> that includes the extensions for PC-hosted content tools for Microsoft GDKX development.</td>
  </tr>
 </table>
+
+## Using the vcpkg C++ library manager
+When using [vcpkg](https://github.com/microsoft/vcpkg) C++ Library Manager, the `xbox` feature will add this functionality if the *Microsoft GDK with Xbox Extensions* is available.
 
 ## Dependencies
 

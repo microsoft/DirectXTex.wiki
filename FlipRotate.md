@@ -27,6 +27,20 @@ Optionally a flip
 * ``TEX_FR_FLIP_HORIZONTAL`` Horizonal flip
 * ``TEX_FR_FLIP_VERTICAL`` Vertical flip
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_POINTER``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, or an error code from *Windows Imaging Component*).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
+# Remarks
+
+This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
+
+This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
 # Example
 
 ```cpp
@@ -41,9 +55,3 @@ hr = FlipRotate( srcImage.GetImages(), srcImage.GetImageCount(),
 if ( FAILED(hr) )
     ...
 ```
-
-# Remarks
-
-This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
-
-This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.

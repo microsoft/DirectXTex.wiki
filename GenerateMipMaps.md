@@ -26,6 +26,23 @@ _levels_: Number of mip map levels including base. A value of 0 indicates creati
 
 _allow1D_: If set to true and given an input baseImage with a height of 1 then the resulting mipChain will be a ``TEX_DIMENSION_TEXTURE1D``. Otherwise the resulting mipChain is a ``TEX_DIMENSION_TEXTURE2D``.
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return an HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, or an error code from *Windows Imaging Component*).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
+# Remarks
+This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
+
+This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
+The second version of _GenerateMipMaps_ is intended for working with 1D arrays, 2D arrays, cubemaps, and cubemap arrays with mipmaps. For volume maps, see [[GenerateMipMaps3D]]
+
+This function is implemented with both WIC and non-WIC code paths. The WIC code paths are used for > 8-bit color depth formats, sRGB color formats, or when WRAP/MIRROR semantics are requested.
+
 # Example
 
 ```cpp
@@ -39,15 +56,6 @@ hr = GenerateMipMaps( baseImage.GetImages(), baseImage.GetImageCount(),
 if ( FAILED(hr) )
     ...
 ```
-
-# Remarks
-This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
-
-This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
-
-The second version of _GenerateMipMaps_ is intended for working with 1D arrays, 2D arrays, cubemaps, and cubemap arrays with mipmaps. For volume maps, see [[GenerateMipMaps3D]]
-
-This function is implemented with both WIC and non-WIC code paths. The WIC code paths are used for > 8-bit color depth formats, sRGB color formats, or when WRAP/MIRROR semantics are requested.
 
 # Release Notes
 

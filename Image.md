@@ -1,6 +1,8 @@
 |[[DirectXTex]]|
 |---|
 
+# Image
+
 The **Image** class is a structure that defines the system memory image most DirectXTex functions operate on.
 
 ```cpp
@@ -70,3 +72,11 @@ For DirectXTex functions that create new images, the results are returned in an 
 * **GetPixels**, **GetPixelsSize**: Returns the system memory that holds all image pixels for the scratch image instance and the size in bytes. This includes all alignment padding as well.
 
 * **IsAlphaAllOpaque**: Returns true if all alpha-channel data in the image is set to fully opaque.
+
+## Returns
+
+These functions will succeed with an `S_OK` or will return a HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)`` or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+
+## Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.

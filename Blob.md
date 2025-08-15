@@ -16,3 +16,11 @@ The **Blob** class is a simple container for binary data, typically used as the 
 * **Trim**: Used to reduce the reported size via ``GetBufferSize``. Only succeeds if the new size is less-than-or-equal-to the blob's data memory size.
 
 * **Resize**: Used to resize the buffer. Any existing data is copied to the new buffer (or at least as much as will fit).
+
+# Returns
+
+The `Initialize`, `Resize`, and `Trim` functions return a `HRESULT` error code (``E_INVALIDARG`` or ``E_OUTOFMEMORY``).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
