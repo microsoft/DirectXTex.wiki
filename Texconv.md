@@ -89,6 +89,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **--tonemap**: Applies a *Reinhard tonemap operator* based on maximum luminosity to ensure HDR image data is adjusted to an LDR range.
 
+**--ignore-srgb**: When reading an image from the various WIC formats or `TGA`, this flag indicates that any metadata about color-space in the file should be ignored and the resulting format is never ``DXGI_FORMAT_*_SRGB``.
 
 ## Alpha options
 
