@@ -26,15 +26,15 @@ The **libjpeg-turbo** library is licensed under *BSD-3-Clause*, while **ijg-libj
 ## Functions
 
 ```
-HRESULT GetMetadataFromJPEGFile(const wchar_t* szFile, TexMetadata& metadata);
+HRESULT GetMetadataFromJPEGFile(const wchar_t* szFile, JPEG_FLAGS flags, TexMetadata& metadata);
 ```
 
 ```
-HRESULT LoadFromJPEGFile(const wchar_t* szFile, TexMetadata* metadata, ScratchImage& image);
+HRESULT LoadFromJPEGFile(const wchar_t* szFile, JPEG_FLAGS flags, TexMetadata* metadata, ScratchImage& image);
 ```
 
 ```
-HRESULT SaveToJPEGFile(const Image& image, const wchar_t* szFile);
+HRESULT SaveToJPEGFile(const Image& image, JPEG_FLAGS flags, const wchar_t* szFile);
 ```
 
 ## Returns
