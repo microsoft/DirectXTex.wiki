@@ -64,15 +64,15 @@ The **libpng** library is licensed under a custom license known as the *PNG Refe
 ## Functions
 
 ```
-HRESULT GetMetadataFromPNGFile(const wchar_t* szFile, TexMetadata& metadata);
+HRESULT GetMetadataFromPNGFile(const wchar_t* szFile, PNG_FLAGS flags, TexMetadata& metadata);
 ```
 
 ```
-HRESULT LoadFromPNGFile(const wchar_t* szFile, TexMetadata* metadata, ScratchImage& image);
+HRESULT LoadFromPNGFile(const wchar_t* szFile, PNG_FLAGS flags, TexMetadata* metadata, ScratchImage& image);
 ```
 
 ```
-HRESULT SaveToPNGFile(const Image& image, const wchar_t* szFile);
+HRESULT SaveToPNGFile(const Image& image, PNG_FLAGS flags, const wchar_t* szFile);
 ```
 
 ## Returns
