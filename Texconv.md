@@ -48,8 +48,7 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
  *  ``wdp``, ``hdp``, ``jxr``: Windows Media Photo
  * ``ppm``, ``pfm``: Portable PixMap, Portable FloatMap (Netpbm)
 
-**-f _format_**. **--format _format_**: Output format. Specify the DXGI format without the ``DXGI_FORMAT_`` prefix (i.e. ``-f R10G10B10A2_UNORM``). It also supports some common aliases (``-f DXT1`` for ``DXGI_FORMAT_BC1_UNORM``, ``-f DXT5`` for ``DXGI_FORMAT_BC3_UNORM``, ``-f BGRA`` for ``DXGI_FORMAT_B8G8R8A8_UNORM``, ``-f BGR`` for ``DXGI_FORMAT_B8G8R8X8_UNORM``, ``-f FP16`` for ``DXGI_FORMAT_R16G16B16A16_FLOAT``, etc.)
-
+**-f _format_**. **--format _format_**: Output format. Specify the DXGI format without the ``DXGI_FORMAT_`` prefix (i.e. ``-f R10G10B10A2_UNORM``). It also supports some common aliases (``-f DXT1`` for ``DXGI_FORMAT_BC1_UNORM``, ``-f DXT5`` for ``DXGI_FORMAT_BC3_UNORM``, ``-f BGRA`` for ``DXGI_FORMAT_B8G8R8A8_UNORM``, ``-f BGR`` for ``DXGI_FORMAT_B8G8R8X8_UNORM``, ``-f FP16`` for ``DXGI_FORMAT_R16G16B16A16_FLOAT``, etc.). See *Remarks*.
 
 ## Resizing and mipmap options
 
@@ -255,6 +254,11 @@ When loading ``BMP`` files, if the WIC codec fails to load the image, the _texco
 Support for [OpenEXR](http://www.openexr.com/) (``EXR``) can be added to the *texconv* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library. This adds ``exr`` as an option for ``-ft``.
 
 The texconv tool supports any additional installed WIC codec. For example, if you install the [HEIF WIC Codec](https://aka.ms/heif), the tool can successfully read ``.heif`` or ``.heic`` images, and use ``.heif`` as an option for ``-ft``. If you install the [WEBP Codec](https://apps.microsoft.com/detail/9PG2DK419DRG), the tool can read ``.webp`` files--this codec does not support writing ``.webp`` files.
+
+The tool supports writing some special variant cases when provided as the output format which should be combined with `-dx9` to force legacy DDS header structures.
+
+* `-f BC3n` or `-f DXT5nm`: This is a DXT5 variant which swaps color channels to improve normal-map compression before BC4/BC5 was widely available. See the article *Real-Time Normal Map DXT Compression* (2008) for details.
+* `-f RXGB -dx9`: This is a custom FourCC with another legacy DXT5 variant style for normal-maps which requires less reconstruction required in the shader.
 
 # Further reading
 
