@@ -133,6 +133,10 @@ These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 * ``DDS_FLAGS_FORCE_DX9_LEGACY`` - When saving ``DDS`` files, never use the 'DX10' header extension. This will return a failure if it can't encode the metadata using legacy DX9 headers.
 
+* ``DDS_FLAGS_FORCE_DXT5_RXGB`` - When saving ``DDS`` files using the legacy Direct3D 9 header, this replaces the FourCC with 'R', 'X', 'G', 'B' when writing `DXGI_FORMAT_BC3_UNORM` formats.
+
+* ``DDS_FLAGS_FORCE_24BPP_RGB`` - When saving ``DDS`` files using the legacy Direct3D 9 header, this writes ``DXGI_FORMAT_B8G8R8X8_UNORM`` image data using the legacy 24bpp ``D3DFMT_R8G8B8`` format which otherwise has no DXGI equivalent.
+
 * ``DDS_FLAGS_ALLOW_LARGE_FILES`` - When reading ``DDS`` files, the codec will check if the sizes exceed known Direct3D hardware limitations (larger than 16k texture dimension for example) and return a failure if the resource is too large to be supported. For tools scenarios expected to process large images on the CPU (likely using x64 native memory sizes), you can use this flag to skip the additional bounds checks. Even with this enabled, however, the ``DDS`` file format is limited to 4 GB.
 
 # Remarks
