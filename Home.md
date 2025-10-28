@@ -68,6 +68,8 @@ Instead, a game or application should make use of [[DDSTextureLoader]] or [[WICT
 
 These modules are included in _DirectX Tool Kit_ ([DX11](http://go.microsoft.com/fwlink/?LinkId=248929) and [DX12](http://go.microsoft.com/fwlink/?LinkID=615561)), and there are 'standalone' versions available in the _DirectXTex_ distribution as well.
 
+If you are wanting to load DDS files on non-Direct3D platforms, take a look at [this project](https://github.com/redorav/ddspp).
+
 See [Direct3D 11 Textures and Block Compression](https://walbourn.github.io/direct3d-11-textures-and-block-compression/)
 
 # Xbox
