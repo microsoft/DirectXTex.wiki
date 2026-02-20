@@ -82,7 +82,7 @@ int main()
     }
 
     ScratchImage timage;
-    hr = GenerateMipMaps(image, TEX_FILTER_DEFAULT, 0, timage);
+    hr = GenerateMipMaps(*image.GetImage(0,0,0), TEX_FILTER_DEFAULT, 0, timage);
     if (FAILED(hr))
     {
         wprintf(L"Failed to generate mipmaps (%08X)\n", static_cast<unsigned int>(hr));
