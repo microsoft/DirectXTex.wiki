@@ -53,7 +53,7 @@ The output will be ``texture.dds`` in the current working directory which will i
 
 # "Hello, World"
 
-The following is a simple program which does the same thing as the `texconv` option above:
+The following is a simple program which reads a PNG and writes a DDS with mipmaps.
 
 ```cpp
 #include <Windows.h>
