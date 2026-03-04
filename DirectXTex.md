@@ -163,6 +163,8 @@ These functions provide utility functionality when working with ``DXGI_FORMAT`` 
 
 ### Image layout
 
+* [[CalculateMipLevels]] - Validates and calculates the appropriate number of mipmap levels for 1D and 2D textures.
+* [[CalculateMipLevels3D|CalculateMipLevels]] - Validates and calculates the appropriate number of mipmap levels for volume maps.
 * [[ComputePitch]] - Returns both the row and slice pitch for a given width, height, and DXGI format. It supports a number of flags for overriding the default byte-alignment usually used by ``DDS`` files and Direct3D 11 resources.
 * [[ComputeScanlines]] - Returns the number of horizontal scanlines in an image given the DXGI format and pixel height.
 * [[ComputeTileShape]] - Computes Direct3D tile resource standard dimensions.
