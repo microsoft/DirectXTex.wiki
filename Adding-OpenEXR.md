@@ -45,6 +45,16 @@ Returns the _TexMetadata_ from a ``.EXR`` file.
 HRESULT GetMetadataFromEXRFile( wchar_t* szFile, TexMetadata& metadata );
 ```
 
+## LoadFromEXRMemory
+
+```cpp
+HRESULT LoadFromEXRMemory(
+    const uint8_t* pSource, size_t size,
+    TexMetadata* metadata, ScratchImage& image);
+```
+
+* The data is always loaded as ``R16G16B16A16_FLOAT``.
+
 ## LoadFromEXRFile
 Loads a ``.EXR`` file.
 
@@ -65,6 +75,16 @@ HRESULT SaveToEXRFile( const Image& image, const wchar_t* szFile );
 
 ## Parameters
 For the load functions, the _metadata_ parameter can be nullptr as this information is also available in the returned **ScratchImage**.
+
+## Exceptions
+
+These functions generally try to return `HRESULT` values to behavior like other functions in the library, but the implementation makes use of some cases where C++ exceptions could be thrown.
+
+## Remarks
+
+* Cubemaps are returned as an array of 6 images.
+
+* Stereo images and files containing mipmaps only returns the first image.
 
 ## Examples
 

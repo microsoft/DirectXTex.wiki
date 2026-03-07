@@ -43,7 +43,7 @@ These functions will succeed with an `S_OK` or will return an HRESULT error code
 
 ## Exceptions
 
-These functions are marked `noexcept`, and do not throw C++ exceptions.
+These functions generally try to return `HRESULT` values to behavior like other functions in the library, but the implementation makes use of some cases where C++ exceptions could be thrown.
 
 # libpng
 
@@ -81,7 +81,7 @@ These functions will succeed with an `S_OK` or will return an HRESULT error code
 
 ## Exceptions
 
-These functions are marked `noexcept`, and do not throw C++ exceptions.
+These functions generally try to return `HRESULT` values to behavior like other functions in the library, but the implementation makes use of some cases where C++ exceptions could be thrown.
 
 # Further reading
 
