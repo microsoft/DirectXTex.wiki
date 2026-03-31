@@ -29,6 +29,8 @@ See this [blog post](https://walbourn.github.io/directxtex/) for an overview. Fo
 
 [[Getting Started]]
 
+[[Integration]]
+
 [[DirectXTex]] library
 
 [[Texconv]] utility
