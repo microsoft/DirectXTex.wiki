@@ -52,18 +52,8 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
  </tr>
 </table>
 
-<table>
- <tr>
-  <td>DirectXTex_GDK_2019</td>
-  <td>For the Gaming.Xbox.*.x64 platforms, this project includes the extension functions.</td>
- </tr>
- <tr>
-  <td>DirectXTex_GXDK_PC_2019</td>
-  <td>This project is a variant of <i>DirectXTex_Desktop_2019</i> that includes the extensions for PC-hosted content tools for Microsoft GDKX development.</td>
- </tr>
-</table>
-
 ## Using the vcpkg C++ library manager
+
 When using [vcpkg](https://github.com/microsoft/vcpkg) C++ Library Manager, the `xbox` feature will add this functionality if the *Microsoft GDK with Xbox Extensions* is available.
 
 ## Dependencies
