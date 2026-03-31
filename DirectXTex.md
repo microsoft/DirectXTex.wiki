@@ -223,6 +223,10 @@ In your application's solution, right-click on the Solution and use "Add \ Exist
   <td>DirectXTex_GDK_2022</td>
   <td>Windows 10, Windows 11, and Xbox games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
+ <tr>
+  <td>DirectXTex_GDKX_2022</td>
+  <td>Xbox games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+ </tr>
 </table>
 
 > For VS 2022, use of the [17.12](https://walbourn.github.io/vs-2022-update-12/) is required as all previous versions are no longer supported.
