@@ -10,7 +10,6 @@ https://go.microsoft.com/fwlink/?LinkId=248926
 
 ![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2167?label=BUILD%20%28VS%202022%29&style=for-the-badge)
 
-![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2175?label=BUILD%20%28GDK%29&style=for-the-badge)
 ![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2176?label=BUILD%20%28GDK%20VS%202022%29&style=for-the-badge)
 
 ![Azure DevOps GDK Xbox Exts](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2186?label=BUILD%20GDK%20%28Xbox%29&style=for-the-badge)
