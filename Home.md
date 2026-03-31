@@ -64,7 +64,7 @@ The _DirectXTex_ library is designed a full-featured texture processing library 
 
 Instead, a game or application should make use of [[DDSTextureLoader]] or [[WICTextureLoader]. These modules provide light-weight versions of texture creation from ``.dds``, ``.bmp``, ``.png``, ``.gif``, ``.jpg``, ``.tif``, and JPEG-XR / HD Photo files. [[ScreenGrab]] is a light-weight screenshot capture utility for writing out the same file types.
 
-These modules are included in _DirectX Tool Kit_ ([DX11](http://go.microsoft.com/fwlink/?LinkId=248929) and [DX12](http://go.microsoft.com/fwlink/?LinkID=615561)), and there are 'standalone' versions available in the _DirectXTex_ distribution as well.
+These modules are included in _DirectX Tool Kit_ ([DX11](https://go.microsoft.com/fwlink/?LinkId=248929) and [DX12](https://go.microsoft.com/fwlink/?LinkID=615561)), and there are 'standalone' versions available in the _DirectXTex_ distribution as well.
 
 If you are wanting to load DDS files on non-Direct3D platforms, take a look at [this project](https://github.com/redorav/ddspp).
 
@@ -82,9 +82,9 @@ The GPU implementation of BC6H/BC7 is from the **BC6HBC7EncoderCS** DirectComput
 ## IHV compressors
 The various video independent hardware vendors (IHVs) have their own texture toolsets as well.
 
-* [AMD Compress](http://developer.amd.com/tools-and-sdks/graphics-development/amdcompress/) and [Compressonator](https://github.com/GPUOpen-Tools/compressonator)
+* [AMD Compress](https://developer.amd.com/tools-and-sdks/graphics-development/amdcompress/) and [Compressonator](https://github.com/GPUOpen-Tools/compressonator)
 
-* Intel ISPC compressors: [BC6H](https://software.intel.com/en-us/articles/fast-ispc-texture-compressor-update), [BC7](http://software.intel.com/en-us/articles/fast-ispc-texture-compressor), [ISPCTextureCompressor](https://github.com/GameTechDev/ISPCTextureCompressor)
+* Intel ISPC compressors: [BC6H](https://software.intel.com/en-us/articles/fast-ispc-texture-compressor-update), [BC7](https://software.intel.com/en-us/articles/fast-ispc-texture-compressor), [ISPCTextureCompressor](https://github.com/GameTechDev/ISPCTextureCompressor)
 [Intel Texture Works Plugin for Photoshop](https://github.com/GameTechDev/Intel-Texture-Works-Plugin)
 
 * [NVIDIA Texture Tools](https://github.com/castano/nvidia-texture-tools)

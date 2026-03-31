@@ -69,4 +69,4 @@ for (size_t item = 0; item < info.arraySize; ++item)
 
 # Further reading
 
-[Computing Alpha Mipmaps](http://the-witness.net/news/2010/09/computing-alpha-mipmaps/)
+[Computing Alpha Mipmaps](https://the-witness.net/news/2010/09/computing-alpha-mipmaps/)

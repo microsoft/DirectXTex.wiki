@@ -74,7 +74,7 @@ if (FAILED(hr))
     ...
 ```
 
-Here is an example for applying a [tonemap operator](http://www.cs.utah.edu/~reinhard/cdrom/):
+Here is an example for applying a [tonemap operator](https://www.cs.utah.edu/~reinhard/cdrom/):
 
 ```cpp
 XMVECTOR maxLum = XMVectorZero();

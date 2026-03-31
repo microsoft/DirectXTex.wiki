@@ -131,7 +131,7 @@ The functions which take a *statusCallBack* are not marked `noexcept` since it i
 * ``TEX_COMPRESS_SRGB_OUT`` Indicates the output format is the sRGB format. This is implied if using a ``DXGI_FORMAT_*_SRGB`` format
 * ``TEX_COMPRESS_SRGB`` This is the same as setting both ``TEX_COMPRESS_SRGB_IN``  and ``TEX_COMPRESS_SRGB_OUT``
 
-_The [sRGB color space](http://wikipedia.org/wiki/SRGB) overall is approximately equivalent to gamma 2.2. It's actually linear below a threshold, and gamma 2.4 beyond that._
+_The [sRGB color space](https://wikipedia.org/wiki/SRGB) overall is approximately equivalent to gamma 2.2. It's actually linear below a threshold, and gamma 2.4 beyond that._
 
 ## BC7
 * ``TEX_COMPRESS_BC7_USE_3SUBSETS`` Indicates that BC7 compression should use the 3 subset modes (mode 0 and 2). Otherwise it skips these to improve compression performance. This does not usually have significant quality impacts as modes 0 & 2 are rarely selected. Also note that BC6H does not have 3-subset partition modes.
@@ -197,6 +197,6 @@ The DirectCompute GPU-based compressor makes use of the device's immediate conte
 [Compressed Texture Resources (Direct3D 9)](https://docs.microsoft.com/windows/win32/direct3d9/compressed-texture-resources)  
 [Block Compression (Direct3D 10)](https://docs.microsoft.com/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression)  
 [Texture Block Compression in Direct3D 11](https://docs.microsoft.com/windows/win32/direct3d11/texture-block-compression-in-direct3d-11)  
-[S3 Texture Compress](http://wikipedia.org/wiki/S3_Texture_Compression)  
-[3Dc](http://wikipedia.org/wiki/3Dc)  
-[OpenGL ARB BPTC](http://developer.download.nvidia.com/opengl/specs/GL_ARB_texture_compression_bptc.txt)
+[S3 Texture Compress](https://wikipedia.org/wiki/S3_Texture_Compression)  
+[3Dc](https://wikipedia.org/wiki/3Dc)  
+[OpenGL ARB BPTC](https://developer.download.nvidia.com/opengl/specs/GL_ARB_texture_compression_bptc.txt)

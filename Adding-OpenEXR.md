@@ -5,7 +5,7 @@ The [OpenEXR](https://wikipedia.org/wiki/OpenEXR) format is a high dynamic-range
 
 # Building the OpenEXR auxiliary library
 
-The OpenEXR library can be obtained from [GitHub](https://github.com/openexr/openexr). Building the library requires [CMake](https://cmake.org/download/) and [ZLib](http://www.zlib.net).
+The OpenEXR library can be obtained from [GitHub](https://github.com/openexr/openexr). Building the library requires [CMake](https://cmake.org/download/) and [ZLib](https://www.zlib.net).
 
 > To build the library with Visual C++ 2015 for x64, the [zlib.cmd](https://raw.githubusercontent.com/vfxpro99/usd-build-club/master/prerequisites-vc140-x64/zlib.cmd) script followed by the [openexr.cmd](
 https://raw.githubusercontent.com/vfxpro99/usd-build-club/master/prerequisites-vc140-x64/openexr.cmd) script can be used. Be sure to have installed the _Git for Windows_ tools (optional feature of Visual Studio) before running as well.
@@ -34,7 +34,7 @@ vcpkg install directxtex[openexr,tools]
 
 ## License
 
-Note that OpenEXR is subject to its own [license](https://github.com/openexr/openexr/blob/develop/OpenEXR/LICENSE) as is [zlib](http://zlib.net/zlib_license.html).
+Note that OpenEXR is subject to its own [license](https://github.com/openexr/openexr/blob/develop/OpenEXR/LICENSE) as is [zlib](https://zlib.net/zlib_license.html).
 
 # Functions
 
@@ -133,8 +133,8 @@ Sample images can be obtained from [GitHub](https://github.com/openexr/openexr-i
 The tools that use DirectXTex can be updated to opt-in to OpenEXR support as well, typically by enabling ``#define USE_OPENEXR`` and rebuilding. See [[texconv]], [[texdiag]], [[texassemble]], and [uvatlastool](https://github.com/Microsoft/UVAtlas/wiki/UVAtlasTool).
 
 # Further reading
-[OpenEXR](http://www.openexr.com/)
+[OpenEXR](https://www.openexr.com/)
 
 Kainz, Bogart, and Hess. "Chapter 26. The OpenEXR Image File Format", _GPU Gems_, Addison-Wesley, 2004 [link](https://developer.nvidia.com/sites/all/modules/custom/gpugems/books/GPUGems/gpugems_ch26.html)
 
-[High Dynamic Range Image Encodings](http://www.anyhere.com/gward/hdrenc/hdr_encodings.html)
+[High Dynamic Range Image Encodings](https://www.anyhere.com/gward/hdrenc/hdr_encodings.html)

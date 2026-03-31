@@ -9,7 +9,7 @@ Using CMake there is an option to opt-in to using the Open Source **libjpeg** (`
 
 # libjpeg
 
-The files `Auxiliary/DirectXTexJPEG.h` and `DirectXTexJPEG.cpp` implement the following wrapper functions for **libjpeg** ([ijg-libjpeg](http://www.ijg.org/) or [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo)).
+The files `Auxiliary/DirectXTexJPEG.h` and `DirectXTexJPEG.cpp` implement the following wrapper functions for **libjpeg** ([ijg-libjpeg](https://www.ijg.org/) or [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo)).
 
 ## Using vcpkg
 
@@ -86,7 +86,7 @@ These functions generally try to return `HRESULT` values to behavior like other 
 # Further reading
 
 * JPEG: https://www.ijg.org
-* PNG: http://www.libpng.org/pub/png/
+* PNG: https://www.libpng.org/pub/png/
 
 # Credit
 

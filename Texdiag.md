@@ -350,7 +350,7 @@ reftexture_item000_mip008.BMP
 
 # Remarks
 
-Support for [OpenEXR](http://www.openexr.com/) (``EXR``) can be added to the *texdiag* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library.
+Support for [OpenEXR](https://www.openexr.com/) (``EXR``) can be added to the *texdiag* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library.
 
 The texdiag tool supports any additional installed WIC codec. For example, if you install the [HEIF WIC Codec](https://aka.ms/heif), the tool can successfully read ``.HEIF`` or ``.HEIC`` images.
 

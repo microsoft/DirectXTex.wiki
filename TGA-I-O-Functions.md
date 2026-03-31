@@ -1,7 +1,7 @@
 |[[DirectXTex]]|
 |---|
 
-The [Targa Truvision](http://wikipedia.org/wiki/Truevision_TGA) (``.TGA``) format is commonly used as a texture source file format in game development, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
+The [Targa Truvision](https://wikipedia.org/wiki/Truevision_TGA) (``.TGA``) format is commonly used as a texture source file format in game development, but this format is not supported by any built-in WIC codec. These functions implement a simple reader and writer for this format.
 
 # GetMetadataFromTGAMemory, GetMetadataFromTGAFile
 Returns the [[TexMetadata]] metadata from a ``.TGA`` file.
@@ -192,4 +192,4 @@ auto folder = Windows::Storage::ApplicationData::Current->TemporaryFolder;
 
 # Further reading
 
-[2D graphics format web collection](http://www.gamers.org/dEngine/quake3/TGA.txt)
+[2D graphics format web collection](https://www.gamers.org/dEngine/quake3/TGA.txt)

@@ -84,7 +84,7 @@ The file-name parameter indicates the file(s) to use to create the assembled ima
 
 **-srgb**, **-srgbi** / **--srgb-in**, or **-srgbo** / **--srgb-out**: Use sRGB if both the input and output data are in the sRGB color format (ie. gamma ~2.2). Use sRGBi if only the input is in sRGB; use sRGBo if only the output is in sRGB.
 
-**--tonemap**: Applies [tonemap operator](http://www.cs.utah.edu/~reinhard/cdrom/) based on maximum luminosity to ensure HDR image data is adjusted to an LDR range.
+**--tonemap**: Applies [tonemap operator](https://www.cs.utah.edu/~reinhard/cdrom/) based on maximum luminosity to ensure HDR image data is adjusted to an LDR range.
 
 
 ## Alpha options
@@ -174,7 +174,7 @@ This creates a DDS that contains a texture 2D array with format ``DXGI_FORMAT_B8
 
 Partial cubemaps (where less than 6 faces are specified) are not supported by Direct3D 10 or later. Therefore this tool only supports cubemaps with all six faces defined.
 
-Support for [OpenEXR](http://www.openexr.com/) (``EXR``) can be added to the *texassemble* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library.
+Support for [OpenEXR](https://www.openexr.com/) (``EXR``) can be added to the *texassemble* utility. Uncomment ``#define USE_OPENEXR`` in the source, and add the DirectXTex auxiliary module to the project. See [[Adding OpenEXR]] for more details including building the OpenEXR library.
 
 The texassemble tool supports any additional installed WIC codec. For example, if you install the [HEIF WIC Codec](https://aka.ms/heif), the tool can successfully read ``.HEIF`` or ``.HEIC`` images. This WIC codec does not support writing these files formats, so texassemble cannot output them.
 
