@@ -16,7 +16,6 @@
 # For Development
 * Visual Studio 2026
 * Visual Studio 2022 (17.12 or later)
-* Visual Studio 2019 (16.11)
 * clang/LLVM v12 - v20
 * GCC 10.5, 11.4, 12.3, 13.3, 14.2
 * MinGW 12.2, 13.2
