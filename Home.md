@@ -48,7 +48,7 @@ See this [blog post](https://walbourn.github.io/directxtex/) for an overview. Fo
 # NuGet
 
 DirectXTex is also available from the NuGet Gallery:
-- [Windows desktop app using VS 2022 for Windows 10 / DX 12](https://www.nuget.org/packages/directxtex_desktop_win10) *includes ARM64*
+- [Windows desktop app using VS 2022 or VS 2026 for Windows 10 / DX 12](https://www.nuget.org/packages/directxtex_desktop_win10) *includes ARM64*
 - [Universal Windows Platform apps using VS 2022](https://www.nuget.org/packages/directxtex_uwp)
 
 # vcpkg C++ Package Manager
