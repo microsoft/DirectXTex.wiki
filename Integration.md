@@ -51,7 +51,7 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/nuget/what-is-nuget
 <table>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtex_desktop_win10/">directxtex_desktop_win10</a></td>
-  <td>This NuGet package is configured for Windows desktop C++ applications building with VS 2019 or VS 2022 Community/Professional or higher for Windows 10/Windows 11.<I>This includes DirectX 12 support and ARM64 binaries.</I></td>
+  <td>This NuGet package is configured for Windows desktop C++ applications building with VS VS 2022 or VS 2026 Community/Professional or higher for Windows 10/Windows 11.<I>This includes DirectX 12 support and ARM64 binaries.</I></td>
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtex_uwp/">directxtex_uwp</a></td>
