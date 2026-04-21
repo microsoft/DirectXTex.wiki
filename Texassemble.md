@@ -4,6 +4,14 @@ This DirectXTex sample is a command-line texture utility for creating ``DDS`` fi
 
 > This utility does not support mipmap generation or texture compression, but the resulting ``DDS`` file can be further processed by the [[Texconv]] utility. Any texture compressed input file is decompressed on load.
 
+# Installation
+
+```
+winget install Microsoft.DirectXTex.Texassemble
+```
+
+> Texassemble can be built from source in this project as well.
+
 # Syntax
 ``Texassemble.exe`` uses the following command syntax:
 
