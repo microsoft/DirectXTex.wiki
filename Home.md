@@ -61,7 +61,7 @@ See [this post](https://aka.ms/Kfsdiu) for a complete listing of D3DX equivalent
 # DirectXTex vs. DirectX Tool Kit
 The _DirectXTex_ library is designed a full-featured texture processing library that includes a sophisticated DDS file reader. This reader can handle numerous legacy formats and automatically performs required conversions. This makes it extremely useful in tools and content pipelines, but is far more code that is really needed for a game or application at runtime that loads 'cooked' textures.
 
-Instead, a game or application should make use of [[DDSTextureLoader]] or [[WICTextureLoader]. These modules provide light-weight versions of texture creation from ``.dds``, ``.bmp``, ``.png``, ``.gif``, ``.jpg``, ``.tif``, and JPEG-XR / HD Photo files. [[ScreenGrab]] is a light-weight screenshot capture utility for writing out the same file types.
+Instead, a game or application should make use of [[DDSTextureLoader]] or [[WICTextureLoader]]. These modules provide light-weight versions of texture creation from ``.dds``, ``.bmp``, ``.png``, ``.gif``, ``.jpg``, ``.tif``, and JPEG-XR / HD Photo files. [[ScreenGrab]] is a light-weight screenshot capture utility for writing out the same file types.
 
 These modules are included in _DirectX Tool Kit_ ([DX11](https://go.microsoft.com/fwlink/?LinkId=248929) and [DX12](https://go.microsoft.com/fwlink/?LinkID=615561)), and there are 'standalone' versions available in the _DirectXTex_ distribution as well.
 
@@ -105,7 +105,7 @@ _Note that the NVIDIA tools haven't been updated in some time, and are currently
 
 For questions, consider using [Stack Overflow](https://stackoverflow.com/questions/tagged/directxtk) with the *directxtk* tag, or the [DirectX Discord Server](https://discord.gg/directx) in the *dx12-developers* or *dx9-dx11-developers* channel.
 
-For bug reports and feature requests, please use GitHub [issues](https://github.com/microsoft/DirectXTK12/issues) for this project.
+For bug reports and feature requests, please use GitHub [issues](https://github.com/microsoft/DirectXTex/issues) for this project.
 
 # Security
 
