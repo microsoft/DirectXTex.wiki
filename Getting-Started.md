@@ -9,7 +9,7 @@ flowchart TD
     A--sample-->E
     B[texconv]
     C[texdiag]
-    D[texdiag]
+    D[texassemble]
     E[DDSView]
 ```
 
