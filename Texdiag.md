@@ -4,6 +4,14 @@ DirectXTex sample is a command-line utility analyzing the content of images.
 
 > This tool is primarily used for debugging and development purposes.
 
+# Installation
+
+```
+winget install Microsoft.DirectXTex.Texdiag
+```
+
+> Texdiag can be built from source in this project as well.
+
 # Syntax
 ``Texdiag.exe`` uses the following command syntax:
 
