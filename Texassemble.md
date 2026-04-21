@@ -44,6 +44,7 @@ The file-name parameter indicates the file(s) to use to create the assembled ima
 
 **from-mips**: create a 2D mipmapped texture with custom mip images.
 
+**cube-from-mips**: create a cubemap texture with custom mip images.
 
 # Optional Switches Description
 
