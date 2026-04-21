@@ -83,7 +83,7 @@ hr = Convert( srcImage.GetImages(), srcImage.GetImageCount(),
     srcImage.GetMetadata(),
     DXGI_FORMAT_R8G8B8A8_UNORM, TEX_FILTER_DEFAULT, TEX_THRESHOLD_DEFAULT,
     destImage );
-if ( FAILED(hr) )
+if (FAILED(hr))
     ...
 
 ...
@@ -100,6 +100,5 @@ hr = ConvertEx( srcImage.GetImages(), srcImage.GetImageCount(),
         // Do status update here current of count
         return true;
     });
- );
-if ( FAILED(hr))
+if (FAILED(hr))
 ```
