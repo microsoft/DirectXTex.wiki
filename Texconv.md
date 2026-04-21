@@ -6,6 +6,14 @@ This DirectXTex sample is an implementation of the **texconv** command-line text
 
 *The 'texconv' in the [Azure Remote Rendering](https://docs.microsoft.com/azure/remote-rendering/) tooling is completely unrelated to this 'texconv' tool.*
 
+# Installation
+
+```
+winget install Microsoft.DirectXTex.Texconv
+```
+
+> Texconv can be built from source in this project as well.
+
 # Syntax
 ``Texconv.exe`` uses the following command syntax:
 
