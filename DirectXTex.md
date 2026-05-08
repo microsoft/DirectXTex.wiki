@@ -217,6 +217,10 @@ On _Windows Subsystem for Linux_, Windows Imaging Component (WIC) is not availab
 
 # Additional Information
 
+# Additional Information
+
+The `DIRECTX_TEX_VERSION` number indicates an API version. `123` would be version `1.2.3` and matches the CMakeLists.txt version value.
+
 [[Integration]]
 
 [Implementation](https://github.com/microsoft/DirectXTK/wiki/Implementation)
