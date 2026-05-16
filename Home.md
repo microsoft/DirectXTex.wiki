@@ -18,6 +18,7 @@ https://go.microsoft.com/fwlink/?LinkId=248926
 ![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2168?label=BUILD%20%28CMake%29&style=for-the-badge)
 ![Azure DevOps CMake Latest](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2169?label=BUILD%20%28CMake%20VS%202022%29&style=for-the-badge)
 
+![GitHub Actions Workflow Ubuntu](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/wsl.yml?style=for-the-badge&label=WSL%20(GCC%2012%2F13%2F14%20CLANG%2016%2F17%2F18))
 ![Azure DevOps WSL 11](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2171?label=BUILD%20%28WSL%20GCC%2011%29&style=for-the-badge)
 ![Azure DevOps MinGW](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2172?label=BUILD%20%28MinGW%29&style=for-the-badge)
 
