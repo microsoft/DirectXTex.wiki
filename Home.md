@@ -29,6 +29,7 @@ https://go.microsoft.com/fwlink/?LinkId=248926
 ![GitHub Actions Workflow Build Verification Test x64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/bvt.yml?style=for-the-badge&label=BVT%20(x64))
 ![GitHub Actions Workflow Build Verification Test arm64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/arm64bvt.yml?style=for-the-badge&label=BVT%20(ARM64))
 ![GitHub Actions Workflow Build Verification Test auxiliary](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/auxbvt.yml?style=for-the-badge&label=BVT%20(Auxiliary))
+![GitHub Actions Workflow Super-Linter](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/lint.yml?style=for-the-badge&label=LINT)
 
 ![DirectX Logo](https://github.com/Microsoft/DirectXTex/wiki/X_jpg.jpg) **DirectXTex**, a shared source library for reading and writing ``.DDS`` files, and performing various texture content processing operations including resizing, format conversion, mip-map generation, block compression for Direct3D runtime texture resources, and height-map to normal-map conversion. This library makes use of the Windows Image Component (WIC) APIs. It also includes simple ``.TGA`` and ``.HDR`` readers and writers since these image file format are commonly used for texture content processing pipelines, but are not supported by a built-in WIC codec.
 
