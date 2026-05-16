@@ -6,7 +6,9 @@ https://go.microsoft.com/fwlink/?LinkId=248926
 
 [![Nuget UWP](https://img.shields.io/nuget/dt/directxtex_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtex_uwp/) [![Nuget Win10](https://img.shields.io/nuget/dt/directxtex_desktop_win10?label=NuGet%20%28Win10%29&style=for-the-badge)](https://www.nuget.org/packages/directxtex_desktop_win10/)
 
-![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTex?style=for-the-badge) ![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXTex?style=for-the-badge)
+![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTex?style=for-the-badge)
+![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXTex?style=for-the-badge)
+![Vcpkg Version](https://img.shields.io/vcpkg/v/directxtex?style=for-the-badge)
 
 ![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2167?label=BUILD%20%28VS%202022%29&style=for-the-badge)
 
