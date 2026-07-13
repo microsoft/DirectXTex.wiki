@@ -5,11 +5,11 @@ https://go.microsoft.com/fwlink/?LinkId=248926
 [![GitHub All Releases](https://img.shields.io/github/downloads/Microsoft/DirectXTex/total?style=for-the-badge) ![GitHub Release Date](https://img.shields.io/github/release-date/Microsoft/DirectXTex?style=for-the-badge)](https://github.com/microsoft/DirectXTex/releases/latest)
 
 [![Nuget UWP](https://img.shields.io/nuget/dt/directxtex_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtex_uwp/) [![Nuget Win10](https://img.shields.io/nuget/dt/directxtex_desktop_win10?label=NuGet%20%28Win10%29&style=for-the-badge)](https://www.nuget.org/packages/directxtex_desktop_win10/)
+![Vcpkg Version](https://img.shields.io/vcpkg/v/directxtex?style=for-the-badge)
+![WinGet Package Version](https://img.shields.io/winget/v/Microsoft.DirectXTex.Texassemble?style=for-the-badge&label=winget)
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTex?style=for-the-badge)
 ![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXTex?style=for-the-badge)
-![Vcpkg Version](https://img.shields.io/vcpkg/v/directxtex?style=for-the-badge)
-![WinGet Package Version](https://img.shields.io/winget/v/Microsoft.DirectXTex.Texassemble?style=for-the-badge&label=winget)
 
 ![GitHub Actions Workflow Ubuntu](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/wsl.yml?style=for-the-badge&label=WSL%20(GCC%2012%2F13%2F14%20CLANG%2016%2F17%2F18))
 
