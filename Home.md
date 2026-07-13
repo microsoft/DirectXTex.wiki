@@ -11,23 +11,10 @@ https://go.microsoft.com/fwlink/?LinkId=248926
 ![Vcpkg Version](https://img.shields.io/vcpkg/v/directxtex?style=for-the-badge)
 ![WinGet Package Version](https://img.shields.io/winget/v/Microsoft.DirectXTex.Texassemble?style=for-the-badge&label=winget)
 
-![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2167?label=BUILD%20%28VS%202022%29&style=for-the-badge)
-
-![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2176?label=BUILD%20%28GDK%20VS%202022%29&style=for-the-badge)
-
-![Azure DevOps GDK Xbox Exts](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2186?label=BUILD%20GDK%20%28Xbox%29&style=for-the-badge)
-![Azure DevOps GDK Xbox Exts](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2187?label=BUILD%20GDK%20%28Xbox%20VS%202022%29&style=for-the-badge)
-
-![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2168?label=BUILD%20%28CMake%29&style=for-the-badge)
-![Azure DevOps CMake Latest](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2169?label=BUILD%20%28CMake%20VS%202022%29&style=for-the-badge)
-
 ![GitHub Actions Workflow Ubuntu](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/wsl.yml?style=for-the-badge&label=WSL%20(GCC%2012%2F13%2F14%20CLANG%2016%2F17%2F18))
-![Azure DevOps WSL 11](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2171?label=BUILD%20%28WSL%20GCC%2011%29&style=for-the-badge)
-![Azure DevOps MinGW](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2172?label=BUILD%20%28MinGW%29&style=for-the-badge)
 
-![Azure DevOps test suite build](https://img.shields.io/azure-devops/build/mscodehub/ca4f06c8-d88d-40fb-ada3-b70b24a98714/2174?label=BUILD%20%28TEST%20SUITE%20VS%202022%29&style=for-the-badge)
-![GitHub Actions test suite VS 2022/VS2026](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/test.yml?style=for-the-badge&label=TEST%20SUITE%20(VS%202026))
-![GitHub Actions native arm64 build](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/arm64.yml?style=for-the-badge&label=TEST%20SUITE%20(ARM64))
+![GitHub Actions test suite VS 2022/VS2026](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/test.yml?style=for-the-badge&label=BUILD%20(VS%202022/2026))
+![GitHub Actions native arm64 build](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/arm64.yml?style=for-the-badge&label=BUILD%20(ARM64))
 
 ![GitHub Actions Workflow Build Verification Test x64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/bvt.yml?style=for-the-badge&label=BVT%20(x64))
 ![GitHub Actions Workflow Build Verification Test arm64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTex/arm64bvt.yml?style=for-the-badge&label=BVT%20(ARM64))
