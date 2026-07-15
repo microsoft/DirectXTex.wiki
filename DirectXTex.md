@@ -223,4 +223,4 @@ The `DIRECTX_TEX_VERSION` number indicates an API version. `123` would be versio
 
 [[Integration]]
 
-[Implementation](https://github.com/microsoft/DirectXTK/wiki/Implementation)
+[[Implementation]]
