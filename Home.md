@@ -157,8 +157,10 @@ The DirectXTex library is the work of Chuck Walbourn, with contributions from Ma
 
 Thanks to Paul Penson for his help with the implementation of ``MemoryStreamOnBlob``.
 
-Thanks to Andrew Farrier and Scott Matloff for their on-going help with code reviews.
-
 Thanks to Park DongHa for their contribution of the JPEG/PNG auxiliary functions.
 
 Thanks to Isaac Plunkett, Danny Chen, Jesse Natalie, and James Stanard for their help with the Standard Swizzle implementation.
+
+Thanks to Andrew Farrier, Jon Martin, and Scott Matloff for their help with code reviews.
+
+Thanks to Shawn Hargreaves and Nada Ouf for their continued support for this library.
