@@ -26,7 +26,7 @@ Optionally a flip
 * ``TEX_FR_FLIP_VERTICAL`` Vertical flip
 
 * WIC vs. non-WIC
-* ``TEX_FR_FORCE_NON_WIC`` By default on Windows and Xbox, this function uses WIC. This flag forces the non-WIC paths which are always used on Linux
+* ``TEX_FR_FORCE_NON_WIC`` By default on Windows and Xbox, this function uses WIC. This flag forces the use of non-WIC code paths which are always used on Linux
 
 # Returns
 
