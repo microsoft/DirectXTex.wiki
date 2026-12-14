@@ -40,7 +40,7 @@ These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 Behavior of this function is not defined if the source and destination image are the same and the source and destination rectangles overlap.
 
-Block compressed images are not supported as either the source or destination. Use [[Decompress]] to uncompress BC images before using this function.
+Block compressed images can copied if the formats match, and the rectangle is always inflated to the 4x4 block boundary.
 
 This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
 
