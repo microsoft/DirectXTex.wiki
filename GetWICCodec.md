@@ -20,6 +20,7 @@ The _codecs_ enumeration is one of the following values:
 * ``WIC_CODEC_GIF`` Graphics Interchange Format  (``.gif``)
 * ``WIC_CODEC_WMP`` Windows Media Photo / HD Photo / JPEG XR (``.hdp``, ``.jxr``, ``.wdp``).
 * ``WIC_CODEC_ICO`` Windows Icon (``.ico``)
+* ``WIC_CODEC_HEIF`` High Efficiency Image File (``.heif``, ``.heic``). Using this container requires an installed codec with support for the requested operation.
 
 # Returns
 

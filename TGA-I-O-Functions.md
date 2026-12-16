@@ -7,7 +7,7 @@ The [Targa Truvision](https://wikipedia.org/wiki/Truevision_TGA) (``.TGA``) form
 Returns the [[TexMetadata]] metadata from a ``.TGA`` file.
 
 ```cpp
-HRESULT GetMetadataFromTGAMemory( const void* pSource, size_t size,
+HRESULT GetMetadataFromTGAMemory( const uint8_t* pSource, size_t size,
     TGA_FLAGS flags,
     TexMetadata& metadata );
 
@@ -28,7 +28,7 @@ HRESULT GetMetadataFromTGAMemory( const std::byte* pSource, size_t size,
 Loads a ``.TGA`` file.
 
 ```cpp
-HRESULT LoadFromTGAMemory( const void* pSource, size_t size,
+HRESULT LoadFromTGAMemory( const uint8_t* pSource, size_t size,
     TGA_FLAGS flags,
     TexMetadata* metadata, ScratchImage& image );
 
@@ -44,6 +44,8 @@ HRESULT LoadFromTGAMemory( const std::byte* pSource, size_t size,
     TGA_FLAGS flags,
     TexMetadata* metadata, ScratchImage& image );
 ```
+
+The memory functions accept ``const uint8_t*`` or, when ``__cpp_lib_byte`` is defined (C++17 or later), ``const std::byte*``; there is no ``const void*`` overload.
 
 # SaveToTGAMemory, SaveToTGAFile
 Saves an image to a ``.TGA`` file.

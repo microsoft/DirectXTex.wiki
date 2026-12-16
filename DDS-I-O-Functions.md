@@ -7,7 +7,7 @@ These functions perform file I/O for ``.DDS`` files. These functions support man
 Returns the [[TexMetadata]] structure from a ``.DDS`` file.
 
 ```cpp
-HRESULT GetMetadataFromDDSMemory( const void* pSource, size_t size,
+HRESULT GetMetadataFromDDSMemory( const uint8_t* pSource, size_t size,
     DDS_FLAGS flags,
     TexMetadata& metadata );
 
@@ -17,7 +17,7 @@ HRESULT GetMetadataFromDDSFile( const wchar_t* szFile,
 ```
 
 ```cpp
-HRESULT GetMetadataFromDDSMemoryEx( const void* pSource, size_t size,
+HRESULT GetMetadataFromDDSMemoryEx( const uint8_t* pSource, size_t size,
     DDS_FLAGS flags,
     TexMetadata& metadata, DDSMetaData* ddPixelFormat );
 HRESULT GetMetadataFromDDSFileEx( const wchar_t* szFile,
@@ -41,7 +41,7 @@ HRESULT GetMetadataFromDDSMemoryEx( const std::byte* pSource, size_t size,
 Loads a ``.DDS`` file (including performing any necessary legacy conversions).
 
 ```cpp
-HRESULT LoadFromDDSMemory( const void* pSource, size_t size,
+HRESULT LoadFromDDSMemory( const uint8_t* pSource, size_t size,
     DDS_FLAGS flags,
     TexMetadata* metadata, ScratchImage& image );
 
@@ -51,7 +51,7 @@ HRESULT LoadFromDDSFile( _In_z_ const wchar_t* szFile,
 ```
 
 ```cpp
-HRESULT LoadFromDDSMemoryEx( const void* pSource, size_t size,
+HRESULT LoadFromDDSMemoryEx( const uint8_t* pSource, size_t size,
     DDS_FLAGS flags,
     TexMetadata* metadata, DDSMetaData* ddPixelFormat, ScratchImage& image );
 
@@ -71,6 +71,8 @@ HRESULT LoadFromDDSMemoryEx( const std::byte* pSource, size_t size,
     DDS_FLAGS flags,
     TexMetadata* metadata, DDSMetaData* ddPixelFormat, ScratchImage& image );
 ```
+
+The memory functions accept ``const uint8_t*`` or, when ``__cpp_lib_byte`` is defined (C++17 or later), ``const std::byte*``; there is no ``const void*`` overload.
 
 # SaveToDDSMemory, SaveToDDSFile
 Saves a single image or a set of images to a ``.DDS`` file.
@@ -124,6 +126,8 @@ These functions are marked `noexcept`, and do not throw C++ exceptions.
 * ``DDS_FLAGS_BAD_DXTN_TAILS`` is used for loading some legacy Direct3D 8 era DXTn (aka BC1, BC2, BC3) ``.DDS`` files. These older files have partial blocks for mipmap surfaces smaller than 4x4. Using this flag, the last 4x4 blocks are replicated to the smaller blocks and the slightly shorter file length is tolerated. A normal load that results in ``HRESULT_FROM_WIN32( ERROR_HANDLE_EOF )`` might indicate this scenario. Use of this flag for correctly written DDS files is not recommended. This flag only impacts block-compressed formats.
 
 * ``DDS_FLAGS_PERMISSIVE`` is used for loading some variants of DDS files that have unusual values in the header. For example, the *Unreal Tournament 2004* game has a writer that uses a value of '0' instead of '32' as the size of the ``DDPIXELFORMAT`` structure. Some files even use '24'. In both cases, the full header data size is correct. In other cases, the mipcount in the header is set to a value that is too large for the actual size of the top-level image. This flag allows these variant legacy DX9 DDS files to be loaded instead of rejected as malformed.
+
+  It also accepts a DX10 header with a zero resource dimension by treating it as a 2D texture. For DX10 cubemaps whose pixel data is too short for the declared cube count, the load functions retry interpreting the count as a face count. This data-dependent correction is not performed by metadata-only functions.
 
 * ``DDS_FLAGS_IGNORE_MIPS`` is used to load only the first mip-level from a DDS file even if it specifies a mipchain. This is useful for loading some otherwise invalid files that are missing data.
 
@@ -207,7 +211,15 @@ Many older Direct3D 9 formats that do not directly map to DXGI formats are conve
 | D3DFMT_A4L4 | DXGI_FORMAT_B4G4R4A4_UNORM |
 | D3DFMT_UYVY | DXGI_FORMAT_YUY2 |
 
-> There's no DXGI format equivalent or obvious conversion for ``D3DFMT_CxV8U8``, ``D3DFMT_L6V5U5``, ``D3DFMT_X8L8V8U8``, or ``D3DFMT_A2W10V10U10``.
+Legacy mixed signed/unsigned channel formats are loaded as UNORM, with the originally signed channels biased into the UNORM range:
+
+| D3DFMT | Conversion |
+|--------|------------|
+| D3DFMT_L6V5U5 | DXGI_FORMAT_R8G8B8A8_UNORM (LUVA) |
+| D3DFMT_X8L8V8U8 | DXGI_FORMAT_R8G8B8A8_UNORM (LUVA) |
+| D3DFMT_A2W10V10U10 | DXGI_FORMAT_R10G10B10A2_UNORM (UVWA) |
+
+> There's no DXGI format equivalent or supported conversion for ``D3DFMT_CxV8U8``.
 
 Note that for Direct3D 11.1 video formats, only ``DXGI_FORMAT_YUY2`` is supported by Direct3D 9. Legacy ``DDS`` files containing FourCC "UYVY" are converted to YUY2 at load-time.
 

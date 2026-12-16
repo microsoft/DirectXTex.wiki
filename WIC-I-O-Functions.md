@@ -9,7 +9,7 @@ These functions use the Windows Imaging Component (WIC) to read or write an imag
 Returns the [[TexMetadata]] metadata from a WIC-supported bitmap file.
 
 ```cpp
-HRESULT GetMetadataFromWICMemory( const void* pSource, size_t size,
+HRESULT GetMetadataFromWICMemory( const uint8_t* pSource, size_t size,
     WIC_FLAGS flags,
     TexMetadata& metadata,
     std::function<void(IWICMetadataQueryReader*)> getMQR = nullptr );
@@ -33,7 +33,7 @@ HRESULT GetMetadataFromWICMemory( const std::byte* pSource, size_t size,
 Loads a WIC-supported bitmap file.
 
 ```cpp
-HRESULT LoadFromWICMemory( const void* pSource, size_t size,
+HRESULT LoadFromWICMemory( const uint8_t* pSource, size_t size,
     WIC_FLAGS flags,
     TexMetadata* metadata, ScratchImage& image,
     std::function<void(IWICMetadataQueryReader*)> getMQR = nullptr );
@@ -47,11 +47,13 @@ HRESULT LoadFromWICFile( const wchar_t* szFile,
 For C++17 or later:
 
 ```cpp
-HRESULT LoadFromWICMemory( const uint8_t* pSource, size_t size,
+HRESULT LoadFromWICMemory( const std::byte* pSource, size_t size,
     WIC_FLAGS flags,
     TexMetadata* metadata, ScratchImage& image,
     std::function<void __cdecl(IWICMetadataQueryReader*)> getMQR = nullptr );
 ```
+
+The memory functions accept ``const uint8_t*`` or, when ``__cpp_lib_byte`` is defined (C++17 or later), ``const std::byte*``; there is no ``const void*`` overload.
 
 # SaveToWICMemory, SaveToWICFile
 Saves a single image or a set of images to a WIC-supported bitmap file. The caller provides the desired WIC container format to use via _guidContainerFormat_ (see [[GetWICCodec]] for a helper). There is an optional _targetFormat_ to specify a desired WIC pixel format (which will result in an ``E_FAIL`` if not supported by the WIC codec)

@@ -36,7 +36,7 @@ The _mipLevels_ parameter behavior depends on its input value:
 
 # Algorithm
 
-The maximum number of mipmap levels is calculated by repeatedly halving each dimension (width, height, and depth for 3D) until at least one dimension reaches 1 pixel. The total number of levels includes the original base level plus all reduced levels.
+The maximum number of mipmap levels is calculated by repeatedly halving each dimension greater than 1 (width, height, and depth for 3D) until all dimensions reach 1 pixel. Each halving rounds down, and dimensions that reach 1 remain at 1. The total number of levels includes the original base level plus all reduced levels.
 
 For example:
 * A 256×256 texture can have up to 9 mipmap levels: 256×256, 128×128, 64×64, 32×32, 16×16, 8×8, 4×4, 2×2, 1×1

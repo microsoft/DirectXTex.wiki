@@ -37,6 +37,10 @@ The file-name parameter indicates the file(s) to diagnose using ``dds``, ``tga``
 
 **dumpdds**: Writes out each individual frame of a complex DDS file.
 
+**help**: Displays the full help text.
+
+**feedback**: Opens the project's GitHub issues page in the default browser.
+
 
 # Optional Switches Description
 

@@ -111,7 +111,7 @@ _The majority of these functions cannot operate on planar or palettized formats.
 * [[Compress]] - Compresses an image or set of images to a BC format
 * [[Decompress]] - Decompresses a BC format to a non-BC format image
 * [[ComputeNormalMap]] - Converts a height-map to a normal-map
-* [[CopyRectangle]] - Copies a rectangle from a source image to a destination image. Does not support block compressed formats
+* [[CopyRectangle]] - Copies a rectangle from a source image to a destination image, including whole BC blocks when the formats match
 * [[ComputeMSE]] - Computes the mean-squared error for each component based on two input images
 * [[EvaluateImage]] - Evaluates a user-defined function for an input image
 * [[TransformImage]] - Create a new image from an existing image with a user-defined function

@@ -46,7 +46,9 @@ See the [Visual C++ Team Blog](https://devblogs.microsoft.com/cppblog/flexible-p
 
 ## Using NuGet package manager
 
-Alternatively you can use [NuGet](https://docs.microsoft.com/nuget/what-is-nuget) to install one of the DirectXTex packages. Use *Project / Manage NuGet Packages...* then select "Online" and search for "DirectXTex".
+The ``directxtex_desktop_win10`` and ``directxtex_uwp`` NuGet packages are deprecated. Use the vcpkg integration below for the latest library.
+
+For existing projects using [NuGet](https://docs.microsoft.com/nuget/what-is-nuget), these packages remain listed below.
 
 <table>
  <tr>

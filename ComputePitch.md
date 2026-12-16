@@ -37,17 +37,17 @@ A non-standard pitch can computed by the use of the _flags_ parameter:
 
 * ``CP_FLAGS_8BPP`` used for computing pitch of 8bpp DDS files
 
-* ``CP_FLAGS_LIMIT_4GB`` used to limit maximum pixel block allocation to 4 GB.
+* ``CP_FLAGS_LIMIT_4GB`` is used by ``ScratchImage`` initialization to limit the total pixel allocation to 4 GB. It does not impose a 4 GB limit on ``ComputePitch`` itself.
 
-_These flags only effect standard color formats. They have no effect on BC, packed, or planar format._
+_The alignment and bits-per-pixel override flags only affect standard color formats, not BC, packed, or planar formats. ``CP_FLAGS_BAD_DXTN_TAILS`` specifically affects BC formats._
 
 # Returns
 
 In most cases the function returns ``S_OK`` and valid output parameters ``rowPitch`` and ``slicePitch``.
 
-If the input DXGI format is unknown, then it can return ``E_INVALIDARG``, which only happens if ``BitsPerPixel`` returns 0.
+The function returns ``E_INVALIDARG`` for an unknown format or when ``BitsPerPixel`` returns 0. It also rejects odd heights for formats requiring an even height: ``NV12``, ``420_OPAQUE``, ``P010``, ``P016``, and ``V208``.
 
-In 32-bit builds, the function will return ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)`` if either of the computed pitch values exceed the range of ``size_t``.
+The function returns ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)`` if its intermediate multiplications overflow 64 bits, or, in a 32-bit build, if either computed pitch exceeds the range of ``size_t``. Both output pitches are set to 0 on these overflow paths.
 
 # Exceptions
 

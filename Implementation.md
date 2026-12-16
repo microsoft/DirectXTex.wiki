@@ -2,6 +2,8 @@
 
 The project includes an `.editorconfig` file which enforces basic editor and formatting conventions. There is a GitHub Action running GitHub's *super-linter* to run editorconfig-checker, yamllint, markdownlint, and other tools.
 
+Source formatting is also checked with clang-format as part the GitHub Super-linter pipeline. See the [README formatting instructions](https://github.com/microsoft/DirectXTex/blob/main/README.md) for details.
+
 # Compiler conformance
 
 The public headers support C++11/C++14, and the library uses C++11/C++14 features and Standard Library. Command-line tools use C++17 for access to <filesystem> to properly implement long path names. Avoid all use of ``auto_ptr``, ``random_shuffle``, and other deprecated features. The library does not make use of newer C++17 language & library features such as ``string_view``, ``static_assert`` without a message, etc. although that may change in the future. The projects make use of ``/Wall``, ``/permissive-``, ``/Zc:__cplusplus``, and ``/analyze`` to ensure a high-level of C++ conformance.
@@ -81,7 +83,7 @@ The ``std::function`` is used for callbacks as a general pattern so that client 
     HRESULT __cdecl SaveWICTextureToFile( /*...*/,
         std::function<void __cdecl(IPropertyBag2*)> setCustomProps
             = nullptr );
-```            
+```
 
 # DirectXMath Parameter Conventions
 The library uses the [DirectXMath](https://docs.microsoft.com/windows/win32/dxmath/pg-xnamath-internals#Call_Conventions) calling convention types to improve parameter passing of ``XMVECTOR`` and ``XMMATRIX`` types.
@@ -94,5 +96,5 @@ For classes, the primary method is to export the whole class via `class DIRECTX_
 Note you do not dllexport `=default` or `=delete` methods.
 
 # Further Reading
-[Dual-use Coding Techniques for Games](https://aka.ms/Fo3su4)  
+[Dual-use Coding Techniques for Games](https://aka.ms/Fo3su4)
 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)

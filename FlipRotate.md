@@ -7,7 +7,7 @@ Flip and/or rotate an image.
 HRESULT FlipRotate( const Image& srcImage, TEX_FR_FLAGS flags, ScratchImage& image );
 
 HRESULT FlipRotate( const Image* srcImages, size_t nimages,
-    const TexMetadata& metadata
+    const TexMetadata& metadata,
     TEX_FR_FLAGS flags, ScratchImage& result );
 ```
 
@@ -41,6 +41,8 @@ These functions are marked `noexcept`, and do not throw C++ exceptions.
 This function does not operate directly on block compressed images. See [[Decompress]] and [[Compress]].
 
 This function cannot operate directly on a planar format image. See [[ConvertToSinglePlane]] for a method for converting planar data to a format that is supported by this routine.
+
+The non-WIC path, used on non-Windows platforms or with ``TEX_FR_FORCE_NON_WIC``, also excludes packed, palettized, and sub-byte formats such as ``DXGI_FORMAT_R1_UNORM``. It requires a fixed, whole number of bytes per pixel and moves pixels without format conversion.
 
 # Example
 

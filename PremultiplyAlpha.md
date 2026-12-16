@@ -19,7 +19,7 @@ HRESULT PremultiplyAlpha( const Image* srcImages, size_t nimages,
 # Parameters
 
 _flags_: Combination of options to apply
-* *``PMALPHA_IGNORE_SRGB``* Ignore any sRGB colorspace conversions
+* *``TEX_PMALPHA_IGNORE_SRGB``* Ignore any sRGB colorspace conversions
 
 * *``TEX_PMALPHA_REVERSE``* If set to true, then the conversion goes from premultipled alpha to nonpremultipled alpha (a.k.a. straight alpha).
 

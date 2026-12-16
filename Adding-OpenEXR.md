@@ -42,7 +42,7 @@ Note that OpenEXR is subject to its own [license](https://github.com/openexr/ope
 Returns the _TexMetadata_ from a ``.EXR`` file.
 
 ```cpp
-HRESULT GetMetadataFromEXRFile( wchar_t* szFile, TexMetadata& metadata );
+HRESULT GetMetadataFromEXRFile( const wchar_t* szFile, TexMetadata& metadata );
 ```
 
 ## LoadFromEXRMemory

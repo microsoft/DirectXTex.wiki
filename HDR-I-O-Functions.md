@@ -7,7 +7,7 @@ The [Radiance RGBE](https://wikipedia.org/wiki/RGBE_image_format) (``.HDR``) for
 Returns the _TexMetadata_ metadata from a ``.HDR`` file.
 
 ```cpp
-HRESULT GetMetadataFromHDRMemory( const void* pSource, size_t size,
+HRESULT GetMetadataFromHDRMemory( const uint8_t* pSource, size_t size,
     TexMetadata& metadata );
 
 HRESULT GetMetadataFromHDRFile( const wchar_t* szFile,
@@ -25,7 +25,7 @@ HRESULT GetMetadataFromHDRMemory( const std::byte* pSource, size_t size,
 Loads a ``.HDR`` file.
 
 ```cpp
-HRESULT LoadFromHDRMemory( const void* pSource, size_t size,
+HRESULT LoadFromHDRMemory( const uint8_t* pSource, size_t size,
     TexMetadata* metadata, ScratchImage& image );
 
 HRESULT LoadFromHDRFile( const wchar_t* szFile,
@@ -41,6 +41,8 @@ For C++17 or later:
 HRESULT LoadFromHDRMemory( const std::byte* pSource, size_t size,
     TexMetadata* metadata, ScratchImage& image );
 ```
+
+The memory functions accept ``const uint8_t*`` or, when ``__cpp_lib_byte`` is defined (C++17 or later), ``const std::byte*``; there is no ``const void*`` overload.
 
 # SaveToHDRMemory, SaveToHDRFile
 Saves an image to a ``.HDR`` file.

@@ -5,9 +5,11 @@ Helper functions for creating your own 'magic value' + ``DDS_HEADER`` structure.
 
 ```cpp
 HRESULT EncodeDDSHeader( const TexMetadata& metadata, DDS_FLAGS flags,
-    void* pDestination, size_t maxsize,
+    uint8_t* pDestination, size_t maxsize,
     size_t& required);
 ```
+
+When ``__cpp_lib_byte`` is defined (C++17 or later), overloads also accept ``std::byte*`` or ``std::nullptr_t`` as the destination. The latter supports querying the required header size with ``nullptr``. There is no ``void*`` overload.
 
 # Parameters
 The _flags_ parameter is one of the ``DDS_FLAGS``. By default use ``DDS_FLAGS_NONE``. See [[DDS-I-O-Functions]] for more information about these flags.

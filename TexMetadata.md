@@ -18,9 +18,10 @@ struct TexMetadata
 
     size_t ComputeIndex(size_t mip, size_t item, size_t slice) const;
     bool IsCubemap() const;
-    bool IsPMAlpha();
+    bool IsPMAlpha() const;
     void SetAlphaMode(TEX_ALPHA_MODE mode);
-    bool IsVolumemap();
+    TEX_ALPHA_MODE GetAlphaMode() const;
+    bool IsVolumemap() const;
     uint32_t CalculateSubresource(size_t mip, size_t item) const;
     uint32_t CalculateSubresource(size_t mip, size_t item, size_t plane) const;
 }

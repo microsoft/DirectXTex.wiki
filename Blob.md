@@ -9,7 +9,9 @@ The **Blob** class is a simple container for binary data, typically used as the 
 
 * **Release**: Releases the memory owned by the blob.
 
-* **GetBufferPointer**: Returns a ``void*`` pointer to the blob's data memory.
+* **GetBufferPointer**: Returns a ``uint8_t*`` pointer to the blob's data memory.
+
+* **GetConstBufferPointer**: Returns a ``const uint8_t*`` pointer to the blob's data memory.
 
 * **GetBufferSize**: Returns the size of the blob's data memory in bytes.
 

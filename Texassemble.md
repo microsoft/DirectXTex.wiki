@@ -52,7 +52,11 @@ The file-name parameter indicates the file(s) to use to create the assembled ima
 
 **from-mips**: create a 2D mipmapped texture with custom mip images.
 
-**cube-from-mips**: create a cubemap texture with custom mip images.
+**cube-from-mips**: Creates a cubemap texture with custom mip images. Requires at least 12 input files, with a multiple of six files and the same number of mip images per face. Group the inputs by face in the same order as **cube** (positive-x, negative-x, positive-y, negative-y, positive-z, negative-z), with each face's mip images ordered from largest to smallest.
+
+**help**: Displays the full help text.
+
+**feedback**: Opens the project's GitHub issues page in the default browser.
 
 # Optional Switches Description
 

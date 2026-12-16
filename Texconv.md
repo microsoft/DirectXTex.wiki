@@ -25,6 +25,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 > The command-line parsing uses Windows-style `-` or `/` for options. It also has some POSIX-like behavior: it supports ``--version`` and ``--help`` command-line options, and the use of ``--`` disables further options parsing to support filenames that begin with `-` or `/` characters. There are 'GNU long options' style command-line parameters that use ``--`` as well.
 
+``texconv help`` displays the full help text. ``texconv feedback`` opens the project's GitHub issues page in the default browser.
+
 # Optional Switches Description
 
 ## File options
@@ -166,6 +168,8 @@ The file-name parameter indicates the file(s) to convert using ``dds``, ``tga``,
 
 **--swizzle _rgbamask_**: Swizzles image channels using an [HLSL-style](https://docs.microsoft.com/windows/win32/direct3dhlsl/dx9-graphics-reference-asm-ps-registers-modifiers-source-register-swizzling) mask (``rgba``, ``rrra``, ``r``, ``a``, ``xy``, etc.). The mask is 1 to 4 characters in length. A ``0`` indicates setting that channel to zero, a ``1`` indicates setting that channel to maximum.
 
+For BC4/BC5 inputs, texconv decompresses to four channels when needed by subsequent operations such as Z reconstruction, channel swizzling, or legacy DXT5 normal-map output.
+
 
 ## Windows Image Component (WIC) options
 
@@ -267,6 +271,7 @@ The tool supports writing some special variant cases when provided as the output
 
 * `-f BC3n` or `-f DXT5nm`: This is a DXT5 variant which swaps color channels to improve normal-map compression before BC4/BC5 was widely available. See the article *Real-Time Normal Map DXT Compression* (2008) for details.
 * `-f RXGB -dx9`: This is a custom FourCC with another legacy DXT5 variant style for normal-maps which requires less reconstruction required in the shader.
+* `-f RGB24 -dx9`: Writes a legacy 24bpp ``D3DFMT_R8G8B8`` DDS file. Processing uses ``DXGI_FORMAT_B8G8R8X8_UNORM``, and the unused fourth byte is omitted when saving. The ``-dx9`` option is required for 24bpp DDS output; see the [writer flag selection](https://github.com/microsoft/DirectXTex/blob/main/Texconv/texconv.cpp#L3904-L3924).
 
 # Further reading
 
